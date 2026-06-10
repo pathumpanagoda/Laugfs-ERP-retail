@@ -1,0 +1,750 @@
+﻿
+@{
+    ViewBag.Title = "Goods Received Notes";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        @*<div class="kt-portlet__head-actions">
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <!-- Add Supplier Filter Here -->
+                    <div class="col-lg-4">
+                        <select id="cmbSupplier" class="form-control form-control-sm kt-select2">
+                            <option value="">All Suppliers</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="settlementDocumentsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="contactFormModalLabel">Settlement Documents</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="kt-portlet__body mt-4">
+                    <!--begin: Datatable -->
+                    <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="linesContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+	$(function () {
+		let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+		let loggedInUserId = parseInt($("#hiddenUserId").val());
+		let client = '@System.Configuration.ConfigurationManager.AppSettings["Client"]';
+
+		let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+        let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+        // Add variable to store selected supplier
+        let selectedSupplierId = "";
+
+		@*$("#btnNew").click(function () {
+			window.location = "@Url.Action("New", "PurchaseReqNotes")"
+		});*@
+
+		// predefined ranges
+		var start = moment().subtract(29, 'days');
+		var end = moment();
+
+		let startDateString = start.format("YYYY-MM-DD");
+        let endDateString = end.format("YYYY-MM-DD");
+
+
+        // Update selectedSupplierId on supplier change
+        $("#cmbSupplier").on("change", function () {
+            selectedSupplierId = $(this).val() || ""; // Update selected supplier ID, default to empty string
+            bindDataGrid(); // Refresh grid with new supplier filter
+        });
+
+
+		$('.reportrange').daterangepicker({
+			buttonClasses: ' btn',
+			applyClass: 'btn-primary',
+			cancelClass: 'btn-secondary',
+
+			startDate: start,
+			endDate: end,
+			ranges: {
+			   'Today': [moment(), moment()],
+			   'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+			   'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+			   'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+			   'This Month': [moment().startOf('month'), moment().endOf('month')],
+			   'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+			}
+		}, function(start, end, label) {
+				$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+				startDateString = start.format("YYYY-MM-DD");
+				endDateString = end.format("YYYY-MM-DD");
+		});
+		$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+        bindSupplierList(); // Load suppliers on page load
+        bindDataGrid();
+
+		$("#btnView").on("click", function () {
+			bindDataGrid();
+		});
+
+		function bindDataGrid() {
+            // Convert empty supplierId to 0 for "All Suppliers"
+            let supplierIdParam = selectedSupplierId === "" ? 0 : selectedSupplierId;
+
+            // Use the new GetAllBySupplier endpoint
+            let apiUrlWithParams = apiUrl + "Inventory/GoodsReceivedNotes/GetAllBySupplier?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString + "&supplierId=" + supplierIdParam;
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrlWithParams,
+                key: "goodsReceiveNoteId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+        columns: [
+            {
+                dataField: "docNumber",
+                caption: "GRN No",
+                width: 100,
+            },
+            {
+                dataField: "docDate",
+                caption: "Date",
+                dataType: "date",
+                format: "yyyy-MM-dd",
+                width: 100,
+            },
+            {
+                dataField: "supplierName",
+                caption: "Supplier",
+            },
+            {
+                dataField: "finalValue",
+                caption: "GRN Value",
+                format: "#,##0.00",
+                width: 100,
+            },
+            {
+                dataField: "statusName",
+                caption: "Status",
+                width: 120,
+                alignment: "center",
+                cellTemplate: function (container, options) {
+                    var html = "";
+                    if (options.data.statusEnum != null) {
+                        var status = {
+                            1: { 'title': 'Ongoing', 'class': 'kt-badge--success' }, // Changed 'New' to 'Ongoing' to match image
+                            2: { 'title': 'Submitted', 'class': 'kt-badge--info' },
+                            3: { 'title': 'Sent To QC', 'class': 'kt-badge--primary' },
+                            4: { 'title': 'Cancelled', 'class': 'kt-badge--danger' },
+                            5: { 'title': 'Completed', 'class': 'kt-badge--success' },
+                            6: { 'title': 'Reversed', 'class': 'kt-badge--dark' },
+                            7: { 'title': 'Approved', 'class': 'kt-badge--success' },
+                            8: { 'title': 'Rejected', 'class': 'kt-badge--dark' },
+                            9: { 'title': 'Pending Approval', 'class': 'kt-badge--brand' },
+                            10: { 'title': 'Converted to SC', 'class': 'kt-badge--warning' },
+                        };
+                        var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>';
+                    } else {
+                        html = "";
+                    }
+                    container.html(html);
+                }
+            },
+            {
+                dataField: "expiryDate",
+                caption: "Actions",
+                width: 180,
+                allowSorting: false,
+                allowFiltering: false,
+                cellTemplate: function (container, options) {
+                    if (options.data.statusEnum == 1) {
+                        if (canUpdate) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-edit",
+                                type: "normal",
+                                hint: "Edit",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                text: "",
+                                onClick: function (e) {
+                                    window.location = "@Url.Action("Edit", "GRNS")/" + options.data.goodsReceiveNoteId;
+                                }
+                            }).appendTo(container);
+
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-arrow-right",
+                                type: "normal",
+                                hint: "Submit",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    submitGRN(options.data.goodsReceiveNoteId);
+                                }
+                            }).appendTo(container);
+                        }
+
+                        if (canDelete) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-remove",
+                                type: "normal",
+                                hint: "Cancel",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    cancelGRN(options.data.goodsReceiveNoteId);
+                                }
+                            }).appendTo(container);
+                        }
+                    }
+                    if (options.data.statusEnum == 7) {
+                        $("<div class='ml-2'/>").dxButton({
+                            icon: "la la-arrow-right",
+                            type: "normal",
+                            hint: "Submit",
+                            elementAttr: {
+                                class: "btn btn-xs"
+                            },
+                            onClick: function (e) {
+                                submitGRN(options.data.goodsReceiveNoteId);
+                            }
+                        }).appendTo(container);
+                    }
+                    if (options.data.statusEnum == 2) {
+                        $("<div class='ml-2'/>").dxButton({
+                            icon: "la la-backward",
+                            type: "normal",
+                            hint: "Reverse",
+                            elementAttr: {
+                                class: "btn btn-xs"
+                            },
+                            onClick: function (e) {
+                                reverseGRN(options.data.goodsReceiveNoteId);
+                            }
+                        }).appendTo(container);
+                    }
+                    if (options.data.statusEnum == 2 || options.data.statusEnum == 3) {
+                        if (canUpdate) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-arrow-circle-right",
+                                type: "normal",
+                                hint: "Send to QC",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    convertToShipmentQC(options.data.goodsReceiveNoteId);
+                                }
+                            }).appendTo(container);
+                        }
+                    }
+                    if (options.data.statusEnum > 1) {
+                        if (canUpdate) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-bars",
+                                type: "normal",
+                                hint: "Details",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                text: "",
+                                onClick: function (e) {
+                                    window.location = "@Url.Action("Edit", "GRNS")/" + options.data.goodsReceiveNoteId;
+                                }
+                            }).appendTo(container);
+                        }
+
+                        $("<div class='ml-2'/>").dxButton({
+                            icon: "la la-tasks",
+                            stylingMode: "contained",
+                            type: "normal",
+                            hint: "Settlement Documents",
+                            elementAttr: {
+                                class: "btn btn-xs"
+                            },
+                            onClick: function (e) {
+                                bindSettlementDocumentsGrid(options.data.goodsReceiveNoteId);
+                                $("#settlementDocumentsModal").modal("show");
+                            }
+                        }).appendTo(container);
+                    }
+                    if (options.data.statusEnum == 2 || options.data.statusEnum == 3 || options.data.statusEnum == 5) {
+                        $("<div class='ml-2'/>").dxButton({
+                            icon: "la la-print",
+                            stylingMode: "contained",
+                            type: "default",
+                            hint: "Print GRN",
+                            elementAttr: {
+                                class: "btn btn-xs"
+                            },
+                            onClick: function (e) {
+                                printGRN(options.data.goodsReceiveNoteId);
+                            }
+                        }).appendTo(container);
+
+                        if (options.data.isGeneratedFromInboundSubContractOrder) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-print",
+                                stylingMode: "contained",
+                                type: "success",
+                                hint: "Print Barcodes",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    printBarcodes(options.data.goodsReceiveNoteId);
+                                }
+                            }).appendTo(container);
+                        }
+                    }
+                }
+            },
+        ],
+        selection: {
+            mode: "multiple",
+            showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+        },
+        "export": {
+            enabled: true,
+            fileName: "GRNs",
+            allowExportSelectedData: true
+        },
+        paging: {
+            pageSize: 10
+        },
+        pager: {
+            showPageSizeSelector: true,
+            allowedPageSizes: [10, 20],
+            showInfo: true
+        },
+        groupPanel: {
+            visible: true
+        },
+        searchPanel: {
+            visible: false
+        },
+        filterRow: {
+            visible: true
+        },
+        showBorders: true,
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        onExporting: function (e) {
+            e.component.beginUpdate();
+            e.component.columnOption("expiryDate", "visible", false); // hide column not needed for export
+        },
+        onExported: function (e) {
+            e.component.columnOption("expiryDate", "visible", true);
+            e.component.endUpdate();
+        }
+    }).dxDataGrid("instance");
+}
+
+		function bindSettlementDocumentsGrid(grnId) {
+            $("#linesContainer").dxDataGrid({ dataSource: [] });
+            $("#linesContainer").dxDataGrid({
+                dataSource: `${apiUrl}Inventory/GoodsReceivedNotes/SettlementDocuments/${grnId}`,
+                key: "serviceInvoiceId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "docNumber",
+                    },
+                    {
+                        dataField: "docDate",
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "amount",
+                        caption: "Paid Amount",
+                        format: "#,##0.0000"
+                    }
+                ],
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "SettlementDocuments",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+            }).dxDataGrid("instance");
+        }
+
+		function cancelGRN(grnId) {
+			const swalWithBootstrapButtons = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success',
+					cancelButton: 'btn btn-danger'
+				},
+				buttonsStyling: false
+			});
+
+			swalWithBootstrapButtons.fire({
+				title: 'Are you sure?',
+				text: "The GRN will be cancelled!",
+				type: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes',
+				cancelButtonText: 'No',
+				reverseButtons: true
+			}).then((result) => {
+				if (result.value) {
+					$.ajax({
+						url: apiUrl + "Inventory/GoodsReceivedNotes/" + grnId + "/User/" + loggedInUserId,
+						method: "DELETE",
+						success: function () {
+							toastr.success("Record cancelled.");
+						},
+						error: function (jqXHR, textStatus, errorThrown) {
+							toastr.error(jqXHR.responseText);
+						},
+						complete: function () {
+							bindDataGrid();
+						}
+					});
+				} else if (result.dismiss === Swal.DismissReason.cancel) {
+				}
+			});
+        }
+
+
+        function bindSupplierList() {
+            $("#cmbSupplier").empty().append('<option value="">All Suppliers</option>'); // Clear and add default option
+            $.ajax({
+                url: apiUrl + "Procurement/Supplier/ShortList/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbSupplier").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText || "Failed to load suppliers.");
+                }
+            });
+        }
+
+		function submitGRN(grnId) {
+			const swalWithBootstrapButtons = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success',
+					cancelButton: 'btn btn-danger'
+				},
+				buttonsStyling: false
+			});
+
+			swalWithBootstrapButtons.fire({
+				title: 'Are you sure?',
+				text: "The GRN will be submitted!",
+				type: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes',
+				cancelButtonText: 'No',
+				reverseButtons: true
+			}).then((result) => {
+				if (result.value) {
+					let vm = {
+						goodsReceiveNoteId: grnId,
+						modifiedUserId: loggedInUserId,
+						action: "submit"
+					};
+
+					$.ajax({
+						url: apiUrl + "Inventory/GoodsReceivedNotes/",
+						method: "PUT",
+						data: JSON.stringify(vm),
+						contentType: "application/json; charset=utf-8",
+						success: function (result) {
+							if (result == 1) {
+								window.location = "@Url.Action("Index", "ShipmentQualityControl")";
+							} else {
+								toastr.success("Record submitted.");
+							}
+						},
+						error: function (jqXHR, textStatus, errorThrown) {
+							toastr.error(jqXHR.responseText);
+						},
+						complete: function () {
+							bindDataGrid();
+						}
+					});
+				} else if (result.dismiss === Swal.DismissReason.cancel) {
+				}
+			});
+		}
+
+		function reverseGRN(grnId) {
+			const swalWithBootstrapButtons = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success',
+					cancelButton: 'btn btn-danger'
+				},
+				buttonsStyling: false
+			});
+
+			swalWithBootstrapButtons.fire({
+				title: 'Are you sure?',
+				text: "The GRN will be reversed!",
+				type: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes',
+				cancelButtonText: 'No',
+				reverseButtons: true
+			}).then((result) => {
+				if (result.value) {
+					let vm = {
+						goodsReceiveNoteId: grnId,
+						modifiedUserId: loggedInUserId,
+						action: "reverse"
+					};
+
+					$.ajax({
+						url: apiUrl + "Inventory/GoodsReceivedNotes/",
+						method: "PUT",
+						data: JSON.stringify(vm),
+						contentType: "application/json; charset=utf-8",
+						success: function () {
+							toastr.success("Record reversed.");
+						},
+						error: function (jqXHR, textStatus, errorThrown) {
+							toastr.error(jqXHR.responseText);
+						},
+						complete: function () {
+							bindDataGrid();
+						}
+					});
+				} else if (result.dismiss === Swal.DismissReason.cancel) {
+				}
+			});
+		}
+
+        function sendForApproval(rowData) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The record will be sent for approval!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    rowData.modifiedUserId = loggedInUserId;
+                    rowData.companyId = defaultCompanyId;
+                    rowData.action = "send for approval";
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/GoodsReceivedNotes",
+                        method: "PUT",
+                        data: JSON.stringify(rowData),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record sent for approval.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+        // Function to convert GRN to Shipment Quality Control
+		function convertToShipmentQC(grnId) {
+			const swalWithBootstrapButtons = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success',
+					cancelButton: 'btn btn-danger'
+				},
+				buttonsStyling: false
+			});
+
+			swalWithBootstrapButtons.fire({
+				title: 'Are you sure?',
+				text: "The GRN will be sent to shipment quality control!",
+				type: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes',
+				cancelButtonText: 'No',
+				reverseButtons: true
+			}).then((result) => {
+				if (result.value) {
+					let vm = {
+						goodsReceiveNoteId: grnId,
+						modifiedUserId: loggedInUserId,
+						action: "convert to SQC"
+					};
+
+					$.ajax({
+						url: apiUrl + "Inventory/GoodsReceivedNotes/",
+						method: "PUT",
+						data: JSON.stringify(vm),
+						contentType: "application/json; charset=utf-8",
+						success: function (shipmentQCId) {
+							 swal.fire({
+								"title": "Success",
+								"text": "GRN sent to shipment quality control.",
+								"type": "success",
+								"confirmButtonClass": "btn btn-secondary",
+								"onClose": function (e) {
+									window.location = "@Url.Action("Edit", "ShipmentQualityControl")/" + shipmentQCId;
+								}
+							});
+						},
+						error: function (jqXHR, textStatus, errorThrown) {
+							toastr.error(jqXHR.responseText);
+						},
+						complete: function () {
+						}
+					});
+				} else if (result.dismiss === Swal.DismissReason.cancel) {
+				}
+			});
+        }
+
+        function printGRN(id) {
+            window.open("@Url.Action("ReceiptTemplate", "GRNS")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+        }
+
+        function printBarcodes(id) {
+			window.open("@Url.Action("Barcodes", "GRNS")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+        }
+	});
+    </script>
+}

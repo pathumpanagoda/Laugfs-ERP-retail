@@ -1,0 +1,649 @@
+﻿
+@{
+    ViewBag.Title = "Permissions";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Administration
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Authorization
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New Permission</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbRoles" class="form-control-label">Role </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbRoles">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbModule" class="form-control-label">Module </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbModule">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label></label>
+                        <div class="kt-checkbox-inline">
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="cbInsert"> Insert
+                                <span></span>
+                            </label>
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="cbUpdate"> Update
+                                <span></span>
+                            </label>
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="cbDelete"> Delete
+                                <span></span>
+                            </label>
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="cbRetrieve"> Retrieve
+                                <span></span>
+                            </label>
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="cbApprove"> Approve/Reject
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div id="resourceContainer" style="width:100%"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            let linesGrid = null;
+            let resourceLines = [];
+
+            bindRoleList();
+            bindModuleList();
+
+            $("#cmbRoles").change(function () {
+                getResources();
+            });
+
+            $("#cmbModule").change(function () {
+                getResources();
+            });
+
+            $("#cbInsert").change(() => {
+                let isInsert = $("#cbInsert").is(":checked");
+
+                setAllResourcePermissions(1, isInsert);
+            });
+
+            $("#cbUpdate").change(() => {
+                let isUpdate = $("#cbUpdate").is(":checked");
+
+                setAllResourcePermissions(2, isUpdate);
+            });
+
+            $("#cbDelete").change(() => {
+                let isDelete = $("#cbDelete").is(":checked");
+
+                setAllResourcePermissions(3, isDelete);
+            });
+
+            $("#cbRetrieve").change(() => {
+                let isRetrieve = $("#cbRetrieve").is(":checked");
+
+                setAllResourcePermissions(4, isRetrieve);
+            });
+
+            $("#cbApprove").change(() => {
+                let isApprove = $("#cbApprove").is(":checked");
+
+                setAllResourcePermissions(5, isApprove);
+            });
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Administration/Permissions/" + defaultCompanyId,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "roleName",
+                        sortIndex: 0,
+                        sortOrder: "asc"
+
+                    },
+                    {
+                        dataField: "moduleName",
+                        sortIndex: 1,
+                        sortOrder: "asc"
+                    },
+                    {
+                        dataField: "resourceName",
+                        sortIndex: 2,
+                        sortOrder: "asc"
+                    },
+                    {
+                        dataField: "insert",
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2' />").dxCheckBox({
+                                value: options.value,
+                                readOnly : true
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "update",
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2' />").dxCheckBox({
+                                value: options.value,
+                                readOnly : true
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "delete",
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2' />").dxCheckBox({
+                                value: options.value,
+                                readOnly : true
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "retrieve",
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2' />").dxCheckBox({
+                                value: options.value,
+                                readOnly : true
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "approve",
+                        caption: "Approve/Reject",
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2' />").dxCheckBox({
+                                value: options.value,
+                                readOnly : true
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Delete",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        deletePermission(options.data.permissionId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Permissions",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+            }).dxDataGrid("instance");
+
+            function deletePermission(permissionId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The permission will be deleted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Administration/Permissions/" + permissionId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Record deleted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON.exceptionMessage);
+                            },
+                            complete: function () {
+                                dataGrid.refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                getResources();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let moduleId = parseInt($("#cmbModule").val());
+                let roleId = parseInt($("#cmbRoles").val());
+
+                if (isNaN(roleId)) {
+                    toastr.error("Please select role.");
+                    return;
+                }
+                if (isNaN(moduleId)) {
+                    toastr.error("Please select a module.");
+                    return;
+                }
+
+                if (resourceLines.length == 0) {
+                    toastr.error("Resources not found.");
+                    return;
+                }
+
+                savePermissionData();
+            });
+
+            function savePermissionData() {
+                $.ajax({
+                    url: apiUrl + "Administration/Permissions",
+                    method: "POST",
+                    data: JSON.stringify(resourceLines),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Permissions saved successfully.");
+                        //$('#formModal').modal('hide');
+                        dataGrid.refresh();
+                        getResources();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#cmbRoles").val("").trigger("change");
+                $("#cmbModule").val("").trigger("change");
+                //$("#txtName").val("");
+                $("#cbInsert").prop('checked', false);
+                $("#cbUpdate").prop('checked', false);
+                $("#cbDelete").prop('checked', false);
+                $("#cbRetrieve").prop('checked', false);
+                $("#cbApprove").prop('checked', false);
+
+                $("#formModalLabel").text("New Permission");
+            }
+
+            function bindRoleList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Roles/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbRoles").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindModuleList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Modules/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbModule").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getResources() {
+                resourceLines = [];
+
+                let moduleId = parseInt($("#cmbModule").val());
+                let roleId = parseInt($("#cmbRoles").val());
+
+                if (moduleId && roleId) {
+                    $.ajax({
+                        url: apiUrl + "Administration/Resources/ForPermission/company/" + defaultCompanyId + "/module/" + moduleId + "/role/" + roleId,
+                        method: "GET",
+                        success: function (result) {
+                            resourceLines = result;
+
+                            bindResourcesGrid();
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        }
+                    });
+                }
+                else
+                    bindResourcesGrid();
+            }
+
+            function bindResourcesGrid() {
+                linesGrid = $("#resourceContainer").dxDataGrid({
+                    dataSource: resourceLines,
+                    key: "resourceId",
+                    allowColumnReordering: false,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "resourceName",
+                            sortIndex: 0
+                        },
+                        {
+                            dataField: "insert",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxCheckBox({
+                                    value: options.value,
+                                    onOptionChanged: function (data) {
+                                        saveLine(options, data.value);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "update",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxCheckBox({
+                                    value: options.value,
+                                    onOptionChanged: function (data) {
+                                        saveLine(options, data.value);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "delete",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxCheckBox({
+                                    value: options.value,
+                                    onOptionChanged: function (data) {
+                                        saveLine(options, data.value);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "retrieve",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxCheckBox({
+                                    value: options.value,
+                                    onOptionChanged: function (data) {
+                                        saveLine(options, data.value);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "approve",
+                            caption: "Approve/Reject",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxCheckBox({
+                                    value: options.value,
+                                    onOptionChanged: function (data) {
+                                        saveLine(options, data.value);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "crudPermission",
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function saveLine(lineData, fieldValue) {
+
+                if (lineData.column.dataField == "insert") {
+                    lineData.data.insert = fieldValue;
+                    if (fieldValue) {
+                        lineData.data.crudPermission += 1;
+                    }
+                    else {
+                        lineData.data.crudPermission -= 1;
+                    }
+                }
+                if (lineData.column.dataField == "update") {
+                    lineData.data.update = fieldValue;
+                    if (fieldValue) {
+                        lineData.data.crudPermission += 2;
+                    }
+                    else {
+                        lineData.data.crudPermission -= 2;
+                    }
+                }
+                if (lineData.column.dataField == "delete") {
+                    lineData.data.delete = fieldValue;
+                    if (fieldValue) {
+                        lineData.data.crudPermission += 4;
+                    }
+                    else {
+                        lineData.data.crudPermission -= 4;
+                    }
+                }
+                if (lineData.column.dataField == "retrieve") {
+                    lineData.data.retrieve = fieldValue;
+                    if (fieldValue) {
+                        lineData.data.crudPermission += 8;
+                    }
+                    else {
+                        lineData.data.crudPermission -= 8;
+                    }
+                }
+                if (lineData.column.dataField == "approve") {
+                    lineData.data.approve = fieldValue;
+                    if (fieldValue) {
+                        lineData.data.crudPermission += 16;
+                    }
+                    else {
+                        lineData.data.crudPermission -= 16;
+                    }
+                }
+
+                linesGrid.refresh();
+            }
+
+            function setAllResourcePermissions(permissionType, permissionValue) {
+                resourceLines.forEach(function (r) {
+                    switch (permissionType) {
+                        case 1:
+                            r.insert = permissionValue;
+                            r.crudPermission = permissionValue ? (r.crudPermission + 1) : (r.crudPermission - 1);
+                            break;
+                        case 2:
+                            r.update = permissionValue;
+                            r.crudPermission = permissionValue ? (r.crudPermission + 2) : (r.crudPermission - 2);
+                            break;
+                        case 3:
+                            r.delete = permissionValue;
+                            r.crudPermission = permissionValue ? (r.crudPermission + 4) : (r.crudPermission - 4);
+                            break;
+                        case 4:
+                            r.retrieve = permissionValue;
+                            r.crudPermission = permissionValue ? (r.crudPermission + 8) : (r.crudPermission - 8);
+                            break;
+                        case 5:
+                            r.approve = permissionValue;
+                            r.crudPermission = permissionValue ? (r.crudPermission + 16) : (r.crudPermission - 16);
+                            break;
+                    }
+                });
+
+                linesGrid.refresh();
+            }
+        });
+    </script>
+}

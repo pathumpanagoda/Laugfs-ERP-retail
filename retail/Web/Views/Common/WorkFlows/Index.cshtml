@@ -1,0 +1,343 @@
+﻿
+@{
+    ViewBag.Title = "Work Flows";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-grid kt-grid--desktop kt-grid--ver kt-grid--ver-desktop kt-app">
+            <div class="kt-grid__item kt-grid__item--fluid kt-app__content">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="kt-portlet">
+                            <div class="kt-portlet__head kt-portlet__head--lg">
+                                <div class="kt-portlet__head-label">
+                                    <h3 class="kt-portlet__head-title">
+                                        Manage your @ViewBag.Title
+                                    </h3>
+                                </div>
+                                <div class="kt-portlet__head-toolbar">
+                                    <div class="kt-portlet__head-wrapper">
+                                        <div class="kt-portlet__head-actions">
+                                            @{
+                                                if (ViewBag.CanCreate)
+                                                {
+                                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                                        <i class="la la-plus"></i>
+                                                        New Record
+                                                    </button>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kt-portlet__body">
+                                <!--begin: Datatable -->
+                                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="gridContainer" class=""></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--end: Datatable -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+        
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "WorkFlows")"
+            });
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Common/WorkFlows/" + companyId + "/user/" + loggedInUserId,
+                key: "workFlowId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "workFlowNumber",
+                    },
+                    {
+                        dataField: "docType",
+                        caption: "Applicable Txn Type"
+                    },
+                    {
+                        dataField: "docStatus",
+                        caption: "Applicable Txn Status"
+                    },
+                    {
+                        dataField: "designation",
+                    },
+                    {
+                        dataField: "statusEnum",
+                        caption: "Status",
+                        width: 110,
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            var html = "";
+
+                            if (options.data.statusEnum != null) {
+                                var status = {
+                                    1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                    2: { 'title': 'Submitted', 'class': ' kt-badge--success' },
+                                    3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' }
+                                };
+
+                                var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                            }
+                            else {
+                                html = "";
+                            }
+
+                            container.html(html);
+                        }
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 120,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.data.statusEnum == 1) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "WorkFlows")/" + options.data.workFlowId;
+                                        }
+                                    }).appendTo(container);
+
+                                     $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-arrow-right",
+                                        type: "normal",
+                                        hint: "Submit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            submitWorkFlow(options.data.workFlowId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.workFlowId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + "Common/WorkFlowLines/" + options.key.workFlowId,
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                columnAutoWidth: true,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+
+                                columns: [
+                                    {
+                                        dataField: "sequenceNumber"
+                                    },
+                                    {
+                                        dataField: "designationName",
+                                        caption: "Designation"
+                                    },
+                                    {
+                                        dataField: "userName",
+                                        caption: "User"
+                                    },
+                                    {
+                                        dataField: "combinationName"
+                                    }
+                                ],
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "WorkFlows"
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+
+            function toggleActivation(workFlowId) {
+                $.ajax({
+                    url: apiUrl + "Common/WorkFlows/" + workFlowId + "/User/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                       $("#gridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            function submitWorkFlow(workFlowId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The work flow will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            workFlowId: workFlowId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Common/WorkFlows",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                $("#gridContainer").dxDataGrid("instance").refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+        });
+    </script>
+}

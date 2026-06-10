@@ -1,0 +1,659 @@
+﻿@model Web.Models.TransactionDocumentViewModel
+
+@{
+    ViewBag.Title = "Suppliers";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-grid kt-grid--desktop kt-grid--ver kt-grid--ver-desktop kt-app">
+            <div class="kt-grid__item kt-grid__item--fluid kt-app__content">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="kt-portlet">
+                            <div class="kt-portlet__head kt-portlet__head--lg">
+                                <div class="kt-portlet__head-label">
+                                   
+                                </div>
+                                <div class="kt-portlet__head-toolbar">
+                                    <div class="kt-portlet__head-wrapper">
+                                        <div class="kt-portlet__head-actions">
+                                            @{
+                                                if (ViewBag.CanCreate)
+                                                {
+                                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                                        <i class="la la-plus"></i>
+                                                        New Record
+                                                    </button>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kt-portlet__body">
+                                <!--begin: Datatable -->
+                                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="gridContainer" class=""></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--end: Datatable -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--begin:: Contact Modal-->
+<div class="modal fade" id="contactFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="contactFormModalLabel">Manage Contacts</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form id="frmContact">
+                            <input id="hiddenSupplierId" value="0" type="hidden" />
+                            <input id="hiddenContactId" value="0" type="hidden" />
+                            <div class="form-group">
+                                <label for="txtContactPersonName" class="form-control-label">Contact Person Name </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm" id="txtContactPersonName">
+                            </div>
+                            <div class="form-group">
+                                <label for="txtContactNo" class="form-control-label">Contact No</label>
+                                <input type="text" class="form-control form-control-sm" id="txtContactNo" name="txtContactNo">
+                            </div>
+                            <div class="form-group">
+                                <label for="txtEmail" class="form-control-label">Email</label>
+                                <input class="form-control form-control-sm" id="txtEmail" name="txtEmail">
+                            </div>
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnContactSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kt-portlet__body mt-4">
+                    <!--begin: Datatable -->
+                    <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="contactGridContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::UploadModal-->
+<div class="modal fade" id="uploadModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadModalLabel">Document Upload </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            @using (Html.BeginForm("UploadDocumentSave", "Suppliers", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+        <div class="modal-body">
+            
+            <div class="row" id="dvUploadMessage">
+                @{
+                    if (ViewBag.Error == "1")
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            Error! @ViewBag.Message
+                        </div>
+                    }
+                    else if (ViewBag.Error == "0")
+                    {
+                        <div class="alert alert-success" role="alert">
+                            Uploaded successfully.
+                        </div>
+                    }
+                }
+            </div>
+            <div class="row">
+                <div class="col-md-12 form-group">
+                    @Html.TextBoxFor(model => model.Files, "", new { type = "file", multiple = "multiple", @class = "form-control" })
+                    @Html.HiddenFor(model => model.TransactionId)
+                    @Html.HiddenFor(model => model.CompanyId)
+                    @Html.HiddenFor(model => model.CreatedUserId)
+
+                    <p class="help-block">user can upload single/ multiple files </p>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="docGridContainer" class=""></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="submit" class="btn btn-primary" value="Upload" />
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+            }
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+        $(function () {
+            let purchaseOrderDocumentUpload = 3;
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var docGrid = null;
+
+            $("#CompanyId").val(companyId);
+            $("#CreatedUserId").val(modifiedUserId);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "Suppliers")"
+            });
+
+            bindGrid();
+
+            if (@ViewBag.Error.ToString() == "0" || @ViewBag.Error.ToString() == "1") {
+                $("#dvUploadMessage").show();
+                bindDocGrid();
+                $('#uploadModal').modal('show');
+            }
+
+            function showUploadModal(data) {
+                $("#TransactionId").val(data.data.supplierId);
+                $("#dvUploadMessage").hide();
+
+                bindDocGrid();
+
+                $('#uploadModal').modal('show');
+            }
+
+            function bindGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/Supplier/Company/" + companyId,
+                    key: "supplierId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "supplierCode",
+                        },
+                        {
+                            dataField: "supplierName",
+                            caption: "Supplier Description"
+                        },
+                        {
+                            caption: "Contact Person",
+                            dataField: "localAgent",
+                        },
+                        {
+                            caption:"VAT Number",
+                            dataField: "vatNo",
+                        },
+                        {
+                            caption:"Contact Number",
+                            dataField: "tempId",
+                        },
+                        {
+                            dataField: "creditPeriodId",
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 120,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "fa fa-upload",
+                                            type: "normal",
+                                            hint: "Upload",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                showUploadModal(options);
+
+                                            }
+                                        }).appendTo(container);
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "Suppliers")/" + options.data.supplierId;
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "fas fa-address-book",
+                                        type: "normal",
+                                        hint: "Contacts",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenSupplierId").val(options.data.supplierId);
+                                            bindContactGridContainer();
+                                            $('#contactFormModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: options.value == null ? "la la-remove" : "la la-check",
+                                        type: "normal",
+                                        hint: options.value == null ? "Deactivate" : "Activate",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            toggleActivation(options.data.supplierId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }],
+                    onSelectionChanged: function (info) {
+                        console.log(info.selectedRowKeys);
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Suppliers",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function toggleActivation(supplierId) {
+                $.ajax({
+                    url: apiUrl + "Procurement/Supplier/" + supplierId + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            function bindContactGridContainer() {
+                $("#contactGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/SupplierContacts/" + $("#hiddenSupplierId").val(),
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "supplierId"
+                        },
+                        {
+                            dataField: "contact.fullName",
+                            caption: "Contact Person Name"
+                        },
+                        {
+                            dataField: "contact.mobile",
+                            caption: "Contact No"
+                        },
+                        {
+                            dataField: "contact.email"
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenContactId").val(options.data.contactId);
+                                            $("#txtContactNo").val(options.data.contact.mobile);
+                                            $("#txtEmail").val(options.data.contact.email);
+                                            $("#txtContactPersonName").val(options.data.contact.fullName);
+                                        }
+                                    }).appendTo(container);
+                                }
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        contactActivation(options.data.supplierId, options.data.contactId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                });
+            }
+
+            $("#btnContactSave").on("click", function () {
+                let supplierId = parseInt($("#hiddenSupplierId").val());
+                let contactId = parseInt($("#hiddenContactId").val());
+                let mobile = $("#txtContactNo").val();
+                let email = $("#txtEmail").val();
+                let fullName = $("#txtContactPersonName").val();
+
+                if (!fullName) {
+                    toastr.error("Please enter a contact person name.");
+                    return;
+                }
+
+                if (!mobile && !email) {
+                    toastr.error("Please enter at least one contact method.");
+                    return;
+                }
+                if (email && !$("#txtEmail").valid())
+                    return;
+                //if (mobile && !$("#txtContactNo").valid())
+                //	return;
+
+                let supplierContact = {
+                    supplierId,
+                    contactId,
+                    modifiedUserId,
+                    contact: {
+                        contactId,
+                        mobile,
+                        email,
+                        fullName,
+                        modifiedUserId,
+                        companyId
+                    }
+                };
+
+                saveSupplierContactData(supplierContact);
+            });
+
+            function saveSupplierContactData(supplierContact) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplierContacts",
+                    method: "POST",
+                    data: JSON.stringify(supplierContact),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Contact details saved successfully.");
+                        $("#contactGridContainer").dxDataGrid("instance").refresh();
+                        clearContactFormFields();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            $("#btnCancel").on("click", function () {
+                clearContactFormFields();
+            });
+
+            function clearContactFormFields() {
+                $("#hiddenContactId").val(0);
+                $("#txtContactNo").val("");
+                $("#txtEmail").val("");
+                $("#txtContactPersonName").val("");
+            }
+
+            $("#frmContact").validate({
+                rules: {
+                    txtEmail: {
+                        required: false,
+                        customEmail: true
+                    },
+                    //txtContactNo: {
+                    //	required: false,
+                    //	phone: true
+                    //}
+                }
+            });
+
+            function contactActivation(supplierId, contactId) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplierContacts/" + supplierId + "/Contact/" + contactId + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        $("#contactGridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            // #endregion
+     
+            function bindDocGrid() {
+                let supplierId = $("#TransactionId").val();
+
+                docGrid = $("#docGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Common/DocumentUpload/TransactionDocs/3/company/" + companyId + "/" + supplierId,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "fileName"
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Download",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $('<a>Download</a>')
+                                    .attr('href', "/assets/transRefDocs/" + options.data.fileName)
+                                    .attr('target', '_blank')
+                                    .appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Delete",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        deleteDoc(options.data.transactionDocumentId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: false
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function deleteDoc(docId) {
+                $.ajax({
+                    url: apiUrl + "Common/DocumentUpload/" + docId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Document Deleted.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        docGrid.refresh();
+                    }
+                });
+            }
+        });
+    </script>
+}

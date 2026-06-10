@@ -1,0 +1,326 @@
+﻿
+@{
+    ViewBag.Title = "Product vs Die Mapping";
+}
+
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Manufacturing
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                <i class="kt-font-brand flaticon2-line-chart"></i>
+            </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                            <i class="la la-plus"></i>
+                            New Record
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">Product vs Die Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbDie" class="form-control-label">Die *</label>
+                        <select class="form-control kt-select2 form-control-sm" id="cmbDie">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbProduct" class="form-control-label">Product *</label>
+                        <select class="form-control kt-select2 form-control-sm" id="cmbProduct" multiple>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            var dataGrid = null;
+
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            bindDataGrid();
+            bindProductList();
+            bindDieList();
+
+            function bindDataGrid() {
+                dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/ProductDies/" + companyId,
+                    key: "productDieId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "dieName",
+                            sortOrder: "asc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "productCode",
+                        },
+                        {
+                            dataField: "productName",
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Delete",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            deleteRecord(options.data.productDieId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }],
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Export",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            $("#btnSave").on("click", function () {
+                let dieId = parseInt($("#cmbDie").val());
+                let productIds = $("#cmbProduct").val();
+
+                if (!dieId) {
+                    toastr.error("Please select a die.");
+                    return;
+                }
+                if (productIds.length == 0) {
+                    toastr.error("Please select products.");
+                    return;
+                }
+
+                let vm = {
+                    dieId,
+                    productIds,
+                    companyId,
+                    modifiedUserId: loggedInUserId,
+                };
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/ProductDies",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        bindProductList();
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            });
+
+            function deleteRecord(id) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The record will be deleted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Manufacturing/ProductDies/" + id,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Record deleted successfully.");
+                                bindProductList();
+                                dataGrid.refresh();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#cmbDie").val("").trigger("change");
+                $("#cmbProduct").val("").trigger("change");
+            }
+
+            function bindDieList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/44/Company/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbDie").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindProductList() {
+                $("#cmbProduct").empty();
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/ShortListForDieAssign/Company/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+        });
+    </script>
+}

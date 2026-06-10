@@ -1,0 +1,434 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "ShipmentQualityControlReturns")' class="kt-subheader__breadcrumbs-link">
+                        Shipment QC Returns
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Doc Number</label>
+                                <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Ref Number</label>
+                                <input type="text" class="form-control form-control-sm" id="txtReferenceNumber" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Document Date </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Supplier</label>
+                                <input type="text" class="form-control form-control-sm" id="txtSupplier" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Delivery Address</label>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="txtDeliveryAddress" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Supplier Address</label>
+                                <input type="text" class="form-control form-control-sm" id="txtSupplierAddress" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Remarks</label>
+                                <textarea id="txtRemarks" class="form-control form-control-sm"></textarea>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Requested Department </label> <span class="require">*</span>
+                                <select id="cmbDepartment" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Line Details
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "ShipmentQualityControlReturns")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let vm = {};
+
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+            const shipmentQCReturnId = @ViewBag.Id;
+            
+            let linesGrid = null;
+            initModel();
+
+            $("#btnSave").click(function () {
+                saveFormData();
+            });
+
+            function initModel() {
+                $.ajax({
+                    url: apiUrl + "Inventory/ShipmentQualityControlReturns/Single/" + shipmentQCReturnId,
+                    method: "GET",
+                    success: function (result) {
+                        vm = result;
+                        getLineData(false);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getLineData(isRefresh) {
+                $.ajax({
+                    url: apiUrl + "Inventory/ShipmentQualityControlLineReturns/" + shipmentQCReturnId + "/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        vm.shipmentQualityControlReturnLines = result;
+
+                        if (isRefresh) { //lines grid update
+                            bindLinesGrid();
+                        }
+                        else
+                            bindControls();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindControls() {
+                console.log(vm);
+
+                $("#hiddenId").val(vm.shipmentQualityControlReturnId);
+                $("#hiddenCreationDate").val(vm.creationDate);
+                $("#hiddenCreatedUserId").val(vm.createdUserId);
+                $("#txtCode").val(vm.docNumber);
+                $("#txtReferenceNumber").val(vm.refDocNumber);
+                $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+                $("#txtRemarks").val(vm.remarks);
+                $("#txtDeliveryAddress").val(vm.deliveryAddress);
+                $("#txtSupplierAddress").val(vm.supplierAddress);
+                $("#txtSupplier").val(vm.supplierCode + " - " + vm.supplierName);
+
+                if (vm.statusEnum == 2) {
+                    $("#btnSave").hide();
+                }
+
+                bindDepartmentList();
+                bindLinesGrid();   
+                
+            }
+
+            function bindLinesGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.shipmentQualityControlReturnLines,
+                    key: "shipmentQualityControlReturnLineId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productName"
+                        },
+                        {
+                            dataField: "quantity",
+                            format: "#,##0",
+                            width: 60
+                        },
+                        {
+                            dataField: "rejectedQuantity",
+                            format: "#,##0",
+                            width: 60,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "rejectReasonId",
+                            caption: "Reject Reason",
+                            width: 150,
+                            cellTemplate: function (container, options) {
+                                let isAll = true;
+
+                                $("<div class='ml-2' />").dxSelectBox({
+                                    dataSource: new DevExpress.data.CustomStore({
+                                        loadMode: "raw",
+                                        key: "id",
+                                        load: function () {
+                                            return $.getJSON(apiUrl + "Common/SupportData/ShortList/10/company/" + defaultCompanyId + "/IsAll/" + isAll);
+                                        }
+                                    }),
+                                    valueExpr: "id",
+                                    displayExpr: "description",
+                                    value: options.data.rejectReasonId,
+                                    onValueChanged: function (e) {
+                                        saveLineData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "baseUnitOfMeasureName",
+                            caption: "Default UOM",
+                            width: 100
+                        },
+                        {
+                            dataField: "docUnitOfMeasureName",
+                            caption: "Requesting UOM",
+                            width: 100
+                        },
+                        {
+                            dataField: "serialNumber",
+                            width: 100
+                        },
+                        {
+                            dataField: "batchNumber",
+                            width: 100
+                        },
+                        {
+                            dataField: "productExpiryDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100
+                        },
+                        {
+                            dataField: "onHandQuantity"
+                        },
+                        {
+                            dataField: "allocatedQuantity"
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindDepartmentList() {
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (vm.shipmentQualityControlReturnId == 0)
+                            bindDefaultDepartment();
+                        else
+                            $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDefaultDepartment() {
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/DefaultDepartment/User/" + loggedInUserId + "/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        if (result != null)
+                            $("#cmbDepartment").val(result.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+
+            function saveFormData() {
+                console.log(vm.shipmentQualityControlReturnLines);
+
+                $.ajax({
+                    url: apiUrl + 'Inventory/ShipmentQualityControlReturnLines/List',
+                    method: 'POST',
+                    data: JSON.stringify(vm.shipmentQualityControlReturnLines),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "ShipmentQualityControlReturns")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function saveLineData(lineData, fieldValue) {
+                if (lineData.column.dataField == 'rejectedQuantity') {
+                    //console.log(fieldValue);
+                    fieldValue = parseInt(fieldValue);
+                    if (isNaN(fieldValue) || fieldValue < 0) {
+                        toastr.error('Not a valid value.');
+                        linesGrid.refresh();
+                        return;
+                    }
+
+                    if (fieldValue == lineData.data.rejectedQuantity)
+                        return;
+
+                    lineData.data.rejectedQuantity = fieldValue;
+                }
+                if (lineData.column.dataField.includes('rejectReasonId')) {
+                    if (fieldValue == lineData.data.rejectReasonId)
+                        return;
+
+                    lineData.data.rejectReasonId = fieldValue == 0 ? null : fieldValue;
+                }
+
+                lineData.data.modifiedUserId = loggedInUserId;
+
+                //$.ajax({
+                //    url: apiUrl + 'Inventory/ShipmentQualityControlLines',
+                //    method: 'POST',
+                //    data: JSON.stringify(lineData.data),
+                //    contentType: "application/json; charset=utf-8",
+                //    success: function () {
+                //        toastr.success('Record saved successfully.');
+                //        getLineData(true);
+
+                //    },
+                //    error: function (jqXHR, textStatus, errorThrown) {
+                //        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                //        getLineData(true);
+                //    }
+                //});
+            }
+        });
+    </script>
+}

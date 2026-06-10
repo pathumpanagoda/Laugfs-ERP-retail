@@ -1,0 +1,527 @@
+﻿@{
+    ViewBag.Title = "Daily Production Plan";
+}﻿
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Manufacturing
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end:: Subheader -->
+
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        <button class="btn btn-brand btn-elevate btn-icon-sm bg-primary" id="btnProcess">
+                            Process Daily Plan
+                        </button>
+                    </div>
+                </div>
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <div class="form-group row">
+                <div class="col-lg-3 col-md-9 col-sm-9 input-group">
+                    <input class="form-control" id="startTime" readonly placeholder="Select time" type="text" />
+                </div><!-- /input-group -->
+                <div class="col-md-3">
+                    <button type="button" id="btnView" class="btn btn-primary">View</button>
+                </div>
+            </div>
+
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="scheduleContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @*<script src="~/assets/js/pages/crud/forms/widgets/bootstrap-timepicker.js" type="text/javascript"></script>*@
+
+    <script>
+        $(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let currentDateString = getFormattedDate(new Date());
+            let startDateString = getFormattedDate(new Date());
+            let endDateString = getFormattedDate(new Date());
+            let productionPlanLines = [];
+            let machines = [];
+            let otherActivities = [];
+
+            let startTime = 7;
+            let endTime = startTime + 24;
+
+            $('#startTime').timepicker({
+                minuteStep: 1,
+                defaultTime: '07:00',
+                showSeconds: false,
+                showMeridian: false,
+                snapToStep: true
+            });
+
+            $("#btnView").click(function () {
+                let timeValue = $("#startTime").val();
+
+                let timeValues = timeValue.split(':');
+
+                let start = moment(currentDateString);
+                start.add(timeValues[0], 'hours');
+                start.add(timeValues[1], 'minute');
+
+                startDateString = start.format("YYYY-MM-DD HH:mm");
+                endDateString = start.format("YYYY-MM-DD HH:mm");
+
+                startTime = parseInt(timeValues[0]);
+                endTime = startTime + 24;
+
+                getProductionPlan();
+            });
+
+            $("#btnProcess").click(function () {
+                sendDailyPlan();
+                //getRecordsFromPOMS().done(() => { sendDailyPlan(); });
+            });
+
+            function getRecordsFromPOMS() {
+                $.ajax({
+                    //url: "http://172.16.15.100:3001/get",
+                    url: "http://203.115.11.66:3001/activeschedules",
+                    method: "GET",
+                    success: function (result) {
+                        console.log(result);
+
+                        $.ajax({
+                            url: apiUrl + "Sales/ProductionPlans/Update?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId,
+                            method: "POST",
+                            data: JSON.stringify(result),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Records updated from POMS");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function sendDailyPlan() {
+                let timeValue = $("#startTime").val();
+
+                let timeValues = timeValue.split(':');
+
+                let start = moment(currentDateString);
+                start.add(timeValues[0], 'hours');
+                start.add(timeValues[1], 'minute');
+
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines/SendDailyPlan?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + start.format("YYYY-MM-DD HH:mm"),
+                    method: "GET",
+                    success: function () {
+                        toastr.success("Daily plan sent");
+                        //console.log(result);
+
+                        //$.ajax({
+                        //    //url: "http://172.16.15.100:3001/create",
+                        //    url: "http://203.115.11.66:3001/activeschedules/create?&callback=callbackFnc",
+                        //     headers: {
+                        //        'Access-Control-Allow-Origin': '*'
+                        //    },
+                        //    method: "POST",
+                        //    data: JSON.stringify(result),
+                        //    dataType: 'JSONP',
+                        //    jsonpCallback: 'callbackFnc',
+                        //    jsonp: 'callback',
+                        //    async: false,
+                        //    crossDomain: true,
+                        //    //contentType: "application/json; charset=utf-8",
+                        //    success: function (result) {
+                        //        if (result == "success")
+                        //            toastr.success("Daily plan sent");
+                        //        else
+                        //            toastr.error(result);
+                        //    },
+                        //    error: function (jqXHR, textStatus, errorThrown) {
+                        //        toastr.error(jqXHR.responseText);
+                        //    }
+                        //});
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            getMachines();
+
+            function getMachines() {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Machines/" + defaultCompanyId + "?action=Active",
+                    method: "GET",
+                    success: function (result) {
+                        machines = result.filter(r => r.typeEnum == 2); // get only press machines
+
+                        getOtherActivities().done(() => { getProductionPlan(); });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getProductionPlan() {
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines?companyId=" + defaultCompanyId + "&action=Headers" + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    method: "GET",
+                    success: function (result) {
+                        productionPlanLines = result;
+
+                        bindScheduler();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getOtherActivities() {
+
+                return $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/40/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        otherActivities = result;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindScheduler() {
+                $("#scheduleContainer").dxScheduler({
+                    dataSource: productionPlanLines,
+                    views: ["timelineDay"],
+                    //views: ["day"],
+                    currentView: "timelineDay",
+                    currentDate: new Date(currentDateString),
+                    startDayHour: startTime,
+                    endDayHour: endTime,
+                    cellDuration: 60,
+                    height: 3500,
+                    editing: {
+                        allowAdding: false,
+                        allowDeleting: false,
+                        allowUpdating: false,
+                        allowResizing: false,
+                        allowDragging: false
+                    },
+                    groups: ["machineId"],
+                    resources: [
+                        {
+                            fieldExpr: "machineId",
+                            allowMultiple: false,
+                            dataSource: machines,
+                            label: "Machine"
+                        }
+                    ],
+                    onAppointmentFormOpening: function (data) {
+                        let form = data.form;
+                        form.option("colCount", 1);
+                        form.option("readOnly", data.appointmentData.salesOrderLineId ? true : false);
+
+                        if (data.appointmentData.productionPlanLineId) {
+                            form.option("items",
+                                [
+                                    {
+                                        dataField: 'salesOrderLineId',
+                                        visible: false,
+                                    },
+                                    {
+                                        dataField: 'productId',
+                                        visible: false,
+                                    },
+                                    {
+                                        label: {
+                                            text: "Quantity"
+                                        },
+                                        name: "quantity",
+                                        dataField: "quantity",
+                                        editorType: "dxNumberBox",
+                                        editorOptions: {
+                                            readOnly: true,
+                                        },
+                                        visible: !data.appointmentData.activityId,
+                                    },
+                                    {
+                                        dataField: "startDate",
+                                        editorType: "dxDateBox",
+                                        editorOptions: {
+                                            width: "100%",
+                                            type: "datetime",
+                                        }
+                                    },
+                                    {
+                                        dataField: "endDate",
+                                        editorType: "dxDateBox",
+                                        editorOptions: {
+                                            width: "100%",
+                                            type: "datetime",
+                                            readOnly: true,
+                                        }
+                                    },
+                                    {
+                                        label: {
+                                            text: "Activity"
+                                        },
+                                        dataField: "activityId",
+                                        editorType: "dxSelectBox",
+                                        editorOptions: {
+                                            displayExpr: "description",
+                                            valueExpr: "id",
+                                            dataSource: otherActivities,
+                                        },
+                                        visible: data.appointmentData.activityId ? true : false,
+                                    },
+                                ]);
+                        } else {
+
+                            form.option("items",
+                                [
+                                    {
+                                        dataField: 'salesOrderLineId',
+                                        visible: false,
+                                    },
+                                    {
+                                        dataField: "startDate",
+                                        editorType: "dxDateBox",
+                                        editorOptions: {
+                                            width: "100%",
+                                            type: "datetime",
+                                        }
+                                    },
+                                    {
+                                        label: {
+                                            text: "Activity"
+                                        },
+                                        dataField: "activityId",
+                                        editorType: "dxSelectBox",
+                                        editorOptions: {
+                                            displayExpr: "description",
+                                            valueExpr: "id",
+                                            dataSource: otherActivities,
+                                        }
+                                    }
+                                ]);
+
+                        }
+
+                    },
+                    onAppointmentAdding: function (e) {
+                        //console.log({ e });
+                        let startDate = moment(e.appointmentData.startDate);
+                        let model = {
+                            machineId: e.appointmentData.machineId,
+                            startDateString: startDate.format("YYYY-MM-DD HH:mm"),
+                            activityId: e.appointmentData.activityId,
+                            action: "Save"
+                        };
+
+                        if (!model.activityId) {
+                            toastr.error("Please select a activity.");
+                            e.cancel = true;
+                            return;
+                        }
+
+                        //console.log(model);
+                        saveProductionPlanLine(model);
+                    },
+                    onAppointmentAdded: function (e) {
+                        productionPlanLines.splice(productionPlanLines.length - 1);
+                        e.component.getDataSource().reload();
+                    },
+                    onAppointmentDblClick: function (e) {
+                        e.cancel = true;
+                    },
+                    onAppointmentDeleting: function (e) {
+                        deleteProductionPlanLine(e.appointmentData.productionPlanLineId);
+                    },
+                    onAppointmentUpdating: function (e) {
+                        if (!e.newData.activityId && e.oldData.machineId != e.newData.machineId) {
+                            toastr.warning("Cannot be produced on the selected machine");
+                            e.cancel = true;
+                            return;
+                        }
+
+                        let startDate = moment(e.newData.startDate);
+
+                        if (e.newData.startDate == e.oldData.startDate && e.newData.machineId == e.oldData.machineId) {
+                            return;
+                        }
+
+                        console.log(e);
+
+                        let model = {
+                            productionPlanLineId: e.newData.productionPlanLineId,
+                            machineId: e.newData.machineId,
+                            cavityId: e.newData.cavityId,
+                            dayLightNo: e.newData.dayLightNo,
+                            activityId: e.newData.activityId || null,
+                            productId: e.newData.productId || null,
+                            startDateString: startDate.format("YYYY-MM-DD HH:mm"),
+                            productionPlanCode: e.oldData.productionPlanCode,
+                            refDocLineId: e.newData.salesOrderLineId,
+                            action: "Save"
+                        };
+
+                        saveProductionPlanLine(model);
+                    },
+                    onOptionChanged: function (e) {
+                        if (e.name == "currentDate") {
+                            let startDate = moment(e.value);
+
+                            currentDateString = startDate.format("YYYY-MM-DD");
+                            startDateString = startDate.format("YYYY-MM-DD");
+                            endDateString = startDate.format("YYYY-MM-DD");
+
+                            getProductionPlan();
+                        }
+                    },
+                    onContentReady: function (e) {
+                        let popupConfig = e.component._popupConfig;
+
+                        e.component._popupConfig = function () {
+                            let popupOptions = popupConfig.apply(e.component, arguments)
+                            let newWidth = $(window).width() - 5 /*small padding*/;
+
+                            return $.extend(popupOptions, {
+                                maxWidth: newWidth,
+                                width: newWidth,
+                                height: "60%"
+                            });
+                        }
+
+                        //var currentTime = new Date();
+                        //e.component.scrollToTime(currentTime.getHours(), 0, currentTime);
+                    },
+                }).dxScheduler("instance");
+            }
+
+            function saveProductionPlanLine(productionPlanLine) {
+                //console.log(productionPlanLine);
+                productionPlanLine.companyId = defaultCompanyId;
+                productionPlanLine.modifiedUserId = loggedInUserId;
+
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines",
+                    method: "POST",
+                    data: JSON.stringify(productionPlanLine),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    },
+                    complete: function () { getProductionPlan(); }
+                });
+            }
+
+            function updateProductionPlanLine(productionPlanLine) {
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines",
+                    method: "PUT",
+                    data: JSON.stringify(productionPlanLine),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                        getProductionPlan();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function deleteProductionPlanLine(productionPlanLineId) {
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines/" + productionPlanLineId + "/User/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                        getProductionPlan();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+}

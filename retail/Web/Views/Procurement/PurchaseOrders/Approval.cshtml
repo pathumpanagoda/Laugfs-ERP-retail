@@ -1,0 +1,550 @@
+﻿
+@{
+    ViewBag.Title = "Supplier PO";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Purchase Orders
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+ 
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet__head-actions d-flex justify-content-end">
+            <button class="btn btn-brand btn-elevate btn-icon-sm m-2" id="btnApprove">
+              
+                Approve Supply PO
+            </button>
+            <button class="btn btn-brand btn-elevate btn-icon-sm m-2" id="btnReject">
+              
+                Reject
+            </button>
+        </div>
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <!--<div class="kt-portlet__head kt-portlet__head--lg">-->
+            @*<div class="kt-portlet__head-label">*@
+            @*<span class="kt-portlet__head-icon">
+                <i class="kt-font-brand flaticon2-line-chart"></i>
+            </span>*@
+            @*<h3 class="kt-portlet__head-title">
+                Manage your purchase order approvals
+            </h3>*@
+            @*</div>*@
+            <!--<div class="kt-portlet__head-toolbar">
+            <div class="kt-portlet__head-wrapper">-->
+            @*<div class="kt-portlet__head-actions">
+                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                    <i class="la la-plus"></i>
+                    New Record
+                </button>
+            </div>*@
+            <!--</div>
+            </div>
+        </div>-->
+
+            <div class="kt-portlet__body">
+                @*<div class="form-group row">*@
+                <!--<div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                    <input type='text' class="form-control" readonly placeholder="Select date range" />
+                    <div class="input-group-append">
+                        <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                    </div>
+                </div>
+            </div>-->
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label>PO Number</label>
+                        <input type="text" class="form-control form-control-sm" id="txtCode" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label>Date-From</label>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label for="" class="form-control-label">Supplier</label>
+                        <select id="" class="form-control form-control-sm kt-select2">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- /input-group -->
+                @*<div class="col-md-3">
+                    <button type="button" id="btnView" class="btn btn-primary">View</button>
+                </div>*@
+                @*</div>*@
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    @*<div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>*@
+
+                    <div class="col-sm-12">
+
+                        <div id="gridContainer"></div>
+
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_TxnWorkFlowStatusLines")
+
+@section scripts{
+
+    <script>
+        $(function () {
+            let dummyData = [
+                {
+                    purchaseOrderId: 1,
+                    "docNumber": "ITM001",
+                    "description": "Laptop",
+                    "supplier": 10,
+                    "grossTotal": 8,
+                    "netTotal": 1000,
+                    "sellingPrice": 1200,
+                    "grossPrice": 1300,
+                    "vat": 100,
+                    "total": 1400,
+                  
+                },
+                {
+                    purchaseOrderId: 2,
+                    "docNumber": "ITM002",
+                    "description": "Keyboard",
+                    "supplier": 20,
+                    "grossTotal": 18,
+                    "netTotal": 200,
+                    "sellingPrice": 250,
+                    "grossPrice": 270,
+                    "vat": 20,
+                    "total": 290
+                },
+                {
+                    purchaseOrderId: 3,
+                    "docNumber": "ITM005",
+                    "description": "Printer",
+                    "supplier": 5,
+                    "grossTotal": 4,
+                    "netTotal": 800,
+                    "sellingPrice": 950,
+                    "grossPrice": 1000,
+                    "vat": 80,
+                    "total": 1080
+                },
+                {
+                    purchaseOrderId: 4,
+                    "docNumber": "ITM003",
+                   "description": "Mouse",
+                   "supplier": 15,
+                   "grossTotal": 12,
+                   "netTotal": 150,
+                   "sellingPrice": 180,
+                   "grossPrice": 200,
+                   "vat": 18,
+                   "total": 218
+                },
+                {
+                    purchaseOrderId: 5,
+                    "docNumber": "ITM004",
+                    "description": "Monitor",
+                    "supplier": 8,
+                    "grossTotal": 7,
+                    "netTotal": 500,
+                    "sellingPrice": 600,
+                    "grossPrice": 650,
+                    "vat": 50,
+                    "total": 700
+                }
+            ];
+
+            if (!$("#gridContainer").length) {
+                console.error("gridContainer element is missing from the DOM.");
+                return;
+            }
+
+            function bindDataGrid() {
+                console.log("bindDataGrid() function started");
+
+                let $gridContainer = $("#gridContainer");
+
+                if ($gridContainer.hasClass("dx-widget")) {
+                    console.log("🟡 dxDataGrid already initialized. Reconfiguring...");
+                    let gridInstance = $gridContainer.dxDataGrid("instance");
+                    if (gridInstance) {
+                        gridInstance.option("dataSource", dummyData);
+                        console.log("Grid instance updated:", gridInstance);
+                        applyHeaderStyling();
+                        return;
+                    }
+                }
+
+                console.log("Initializing dxDataGrid");
+                $gridContainer.dxDataGrid({
+                    dataSource: dummyData,
+                    keyExpr: "purchaseOrderId",
+                    selection: { mode: "multiple", showCheckBoxesMode: "always" },
+                    columns: [
+                        { type: "selection", width: 50 },
+                        { dataField: "docNumber", caption: "Item Code" },
+                        { dataField: "description", caption: "Description" },
+                        { dataField: "supplier", caption: "PO Qty" },
+                        { dataField: "grossTotal", caption: "Edited Qyt" },
+                        { dataField: "netTotal", caption: "Cost" },
+                        { dataField: "sellingPrice", caption: "Selling Price" },
+                        { dataField: "grossPrice", caption: "Gross Price" },
+                        { dataField: "vat", caption: "VAT" },
+                        { dataField: "total", caption: "Total" }
+                    ],
+                    paging: { pageSize: 10 },
+                    filterRow: { visible: true },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    onSelectionChanged: function (e) {
+                        console.log("Selected Rows:", e.selectedRowsData);
+                    },
+                    onContentReady: function () {
+                        applyHeaderStyling();
+                    }
+                });
+
+                applyHeaderStyling();
+            }
+
+            function applyHeaderStyling() {
+                $(".dx-header-row > td").css({
+                    "background-color": "#5867DD",
+                    "color": "white",
+                    "font-weight": "bold"
+                });
+            }
+
+            bindDataGrid();
+        });
+
+
+    </script>
+    @*<script>
+
+            $(function () {
+                let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+                let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+                // predefined ranges
+                var start = moment().subtract(29, 'days');
+                var end = moment();
+
+                let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+                let canDelete = @Json.Encode(ViewBag.CanDelete);
+                let canApprove = @Json.Encode(ViewBag.CanApprove);
+
+                let startDateString = start.format("YYYY-MM-DD");
+                let endDateString = end.format("YYYY-MM-DD");
+
+                $('.reportrange').daterangepicker({
+                    buttonClasses: ' btn',
+                    applyClass: 'btn-primary',
+                    cancelClass: 'btn-secondary',
+
+                    startDate: start,
+                    endDate: end,
+                    ranges: {
+                        'Today': [moment(), moment()],
+                        'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                        'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                        'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                        'This Month': [moment().startOf('month'), moment().endOf('month')],
+                        'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                    }
+                }, function (start, end, label) {
+                    $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                    startDateString = start.format("YYYY-MM-DD");
+                    endDateString = end.format("YYYY-MM-DD");
+                });
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                bindDataGrid();
+
+                $("#btnView").on("click", function () {
+                    bindDataGrid();
+                });
+
+                function bindDataGrid() {
+                    var dataGrid = $("#gridContainer").dxDataGrid({
+                        dataSource: apiUrl + "Procurement/PurchaseOrders/ForApproval?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString + "&typeEnum=1",
+                        key: "purchaseOrderId",
+                        allowColumnReordering: true,
+                        allowColumnResizing: true,
+                        columnAutoWidth: true,
+                        onContentReady: function () {
+                            $(".dx-datagrid-table").addClass("table");
+                            $(".dx-header-row").addClass("table-active");
+                        },
+                        columns: [
+                            {
+                                dataField: "docNumber",
+                                width: 100,
+                                sortOrder: "desc",
+                                sortIndex: 1
+                            },
+                            {
+                                dataField: "docDate",
+                                dataType: "date",
+                                format: "yyyy-MM-dd",
+                                width: 100
+                            },
+                            {
+                                dataField: "supplierName",
+                                width: 200
+                            },
+                            {
+                                dataField: "versionNo",
+                                width: 70,
+                            },
+                            {
+                                dataField: "netValue",
+                                format: "#,##0.0000",
+                                width: 100
+                            },
+                            {
+                                dataField: "expiryDate",
+                                caption: "Actions",
+                                width: 150,
+                                allowSorting: false,
+                                allowFiltering: false,
+                                cellTemplate: function (container, options) {
+                                    if (options.data.txnWorkFlowId) {
+                                        if (canApprove) {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-check",
+                                                type: "normal",
+                                                hint: "Approve",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    updateStatus(options.data, 2);
+                                                }
+                                            }).appendTo(container);
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-remove",
+                                                type: "normal",
+                                                hint: "Reject",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    updateStatus(options.data, 3);
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                    }
+
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "PurchaseOrders")/" + options.data.purchaseOrderId
+                                            }
+                                        }).appendTo(container);
+                                    }
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-life-ring",
+                                        type: "normal",
+                                        hint: "Approval Status",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            showApprovalStatusModal(options.data);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        ],
+                        wordWrapEnabled: true,
+                        masterDetail: {
+                            enabled: true,
+                            template: function (container, options) {
+                                $("<div>")
+                                    .dxDataGrid({
+                                        dataSource: apiUrl + "Procurement/PurchaseOrderLines/" + options.key.purchaseOrderId + "/company/" + defaultCompanyId,
+                                        allowColumnReordering: true,
+                                        allowColumnResizing: true,
+                                        columnAutoWidth: true,
+                                        rowAlternationEnabled: true,
+                                        showRowLines: true,
+                                        showBorders: true,
+                                        onContentReady: function () {
+                                            $(".dx-datagrid-table").addClass("table");
+                                            $(".dx-header-row").addClass("table-active");
+                                        },
+                                        columns: [
+                                            {
+                                                dataField: "productName",
+                                                width: 200,
+                                            },
+                                            {
+                                                dataField: "baseUnitOfMeasureName",
+                                                caption: "Default UOM",
+                                                width: 100,
+                                            },
+                                            {
+                                                dataField: "docUnitOfMeasureName",
+                                                caption: "Requested UOM",
+                                                width: 100,
+                                            },
+                                            {
+                                                dataField: "quantity",
+                                                format: "#,##0",
+                                                width: 60,
+                                            },
+                                            {
+                                                dataField: "price",
+                                                format: "#,##0.0000",
+                                                width: 80,
+                                            },
+                                            {
+                                                dataField: "netValue",
+                                                format: "#,##0.0000",
+                                                width: 80,
+                                            },
+                                            {
+                                                dataField: "remarks",
+                                            },
+                                            {
+                                                dataField: "warrantyPeriod",
+                                            }
+                                        ],
+                                        paging: {
+                                            pageSize: 10
+                                        },
+                                        pager: {
+                                            showPageSizeSelector: true,
+                                            allowedPageSizes: [10, 20],
+                                            showInfo: true
+                                        },
+                                        groupPanel: {
+                                            visible: true
+                                        },
+                                        searchPanel: {
+                                            visible: false
+                                        },
+                                        filterRow: {
+                                            visible: true
+                                        },
+                                    }).appendTo(container);
+                            }
+                        },
+                        selection: {
+                            mode: "multiple",
+                            showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                        },
+                        "export": {
+                            enabled: true,
+                            fileName: "PurchaseOrders_Approval",
+                            allowExportSelectedData: true
+                        },
+                        paging: {
+                            pageSize: 10
+                        },
+                        pager: {
+                            showPageSizeSelector: true,
+                            allowedPageSizes: [10, 20],
+                            showInfo: true
+                        },
+                        groupPanel: {
+                            visible: true
+                        },
+                        searchPanel: {
+                            visible: false
+                        },
+                        filterRow: {
+                            visible: true
+                        },
+                        showBorders: true,
+                        rowAlternationEnabled: true,
+                        showRowLines: true,
+                        onExporting: function (e) {
+                            e.component.beginUpdate();
+                            e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                        },
+                        onExported: function (e) {
+                            e.component.columnOption("expiryDate", "visible", true);
+                            e.component.endUpdate();
+                        }
+                    }).dxDataGrid("instance");
+                }
+
+                function updateStatus(purchaseOrder, statusEnum) {
+                    purchaseOrder.action = "update work flow";
+                    purchaseOrder.statusEnum = statusEnum;
+                    purchaseOrder.modifiedUserId = loggedInUserId;
+
+                    $.ajax({
+                        url: apiUrl + "Procurement/purchaseOrders",
+                        method: "PUT",
+                        data: JSON.stringify(purchaseOrder),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Status updated.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                }
+            });
+
+        </script>*@
+
+    @Scripts.Render("~/Scripts/txnWorkFlowStatusLines.js");
+
+}

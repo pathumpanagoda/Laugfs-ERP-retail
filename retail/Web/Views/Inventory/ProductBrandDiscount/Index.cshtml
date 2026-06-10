@@ -1,0 +1,252 @@
+﻿
+@{
+    ViewBag.Title = "Product Brand Discount";
+}
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">Add Product Specification</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Product</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbProduct">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtGrossWeight" class="form-control-label">Gross Weight</label>
+                        <input type="number" value="0" class="form-control form-control-sm" id="txtGrossWeight">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNetWeight" class="form-control-label">Net Weight</label>
+                        <input type="number" value="0" class="form-control form-control-sm" id="txtNetWeight">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDesign" class="form-control-label">Design</label>
+                        <input type="text" class="form-control form-control-sm" id="txtDesign">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtMeasure" class="form-control-label">Measure</label>
+                        <input type="text" class="form-control form-control-sm" id="txtMeasure">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtRimSize" class="form-control-label">Rim Size</label>
+                        <input type="text" class="form-control form-control-sm" id="txtRimSize">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtStructure" class="form-control-label">Structure</label>
+                        <input type="text" class="form-control form-control-sm" id="txtStructure">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNoOfTyresPerPallet" class="form-control-label">No Of Tyres Per Pallet</label>
+                        <input class="form-control form-control-sm" id="txtNoOfTyresPerPallet" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNoOfTyresPerBox" class="form-control-label">No Of Tyres Per Box</label>
+                        <input class="form-control form-control-sm" id="txtNoOfTyresPerBox" value="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let productArray = [];
+            let vm = {};
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/ProductBrandDiscount/GetAll/" + companyId,
+                key: "productBrandDiscountId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "productBrandDiscountId",
+                    },
+                    {
+                        dataField: "brandName",
+                        caption: "Product Brand Name",
+                        width: 300,
+                    },
+                    {
+                        dataField: "stockCountSheetDiscountPct",
+                        caption: "Stock Count Sheet Discount Pct",
+                        width: 200,
+                        cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Export",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");;
+            
+
+            function saveLineData(lineData, fieldValue) {
+                if (lineData.column.dataField == 'stockCountSheetDiscountPct') {
+                    console.log(fieldValue);
+                    fieldValue = parseFloat(fieldValue);
+                    if (isNaN(fieldValue) || fieldValue < 0) {
+                        toastr.error('Not a valid value.');
+                        dataGrid.refresh();
+                        return;
+                    }
+                    else {
+                        vm.companyId = companyId;
+                        vm.productBrandDiscountId = lineData.data.productBrandDiscountId;
+                        vm.productBrandId = lineData.data.productBrandId;
+                        vm.stockCountSheetDiscountPct = fieldValue;
+
+                        console.log(JSON.stringify(vm));
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductBrandDiscount",
+                            method: "POST",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                toastr.success("Updated.");
+                                dataGrid.refresh();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error("Update Error.");
+                                dataGrid.refresh();
+                            }
+                        });
+                    }
+                }
+            }
+
+
+            // #endregion
+        });
+    </script>
+}
+

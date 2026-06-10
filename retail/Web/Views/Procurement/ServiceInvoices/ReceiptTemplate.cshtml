@@ -1,0 +1,46 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Service Invoice Print Preview</title>
+
+    @Html.DevExpress().GetStyleSheets(
+    new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+)
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.Report }
+    )
+</head>
+<body>
+    <div>
+        @{
+            if (ViewBag.Client == "Nemsui")
+            {
+                @Html.DevExpress().WebDocumentViewer(settings =>
+                {
+                    settings.Name = "WebDocumentViewer";
+                }).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ServiceInvoiceReceipt_Nemsui(@ViewBag.Id))).GetHtml()
+            }
+            else
+            {
+                @Html.DevExpress().WebDocumentViewer(settings =>
+                {
+                    settings.Name = "WebDocumentViewer";
+                }).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new ServiceInvoiceReceipt(@ViewBag.Id))).GetHtml()
+            }
+        }
+
+
+    </div>
+</body>
+</html>

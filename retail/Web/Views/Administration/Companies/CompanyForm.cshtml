@@ -1,0 +1,366 @@
+﻿﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Companies")' class="kt-subheader__breadcrumbs-link">
+                        Outlets
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Outlet Information
+                            </h3>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="userForm">
+                        <div class="kt-portlet__body">
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label>Outlet Name</label> <span class="require">*</span>
+                                    <input type="text" id="txtName" name="CompanyName" class="form-control form-control-sm" maxlength="50">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>Outlet Code </label> <span class="require">*</span>
+                                    <input type="text" id="txtCode" name="CompanyCode" class="form-control form-control-sm" maxlength="50">
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                               
+                                <div class="col-lg-6">
+                                    <label>Sub Group Id</label> <span class="require">*</span>
+                                    <input type="number" id="sgId" name="SubGroupId" class="form-control form-control-sm" maxlength="50">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                              
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="dvOpUnitMapping" style="display:none">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Company Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewCompanyMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="companyGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Department Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewDepartmentMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="departmentGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Division Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewDivisionMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="divisionGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::userCompanyModal-->
+<div class="modal fade" id="userCompanyModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel">Add Company Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenUserCompanyId" value="0" type="hidden" />
+                    @*<input id="hiddenCreationDate" type="hidden" />*@
+                    <div class="form-group">
+                        <label for="cmbCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDesignation" class="form-control-label">Role</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDesignation">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="v" class="form-control-label">Supervisors</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbSupervisors" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Default Company</label>
+                        <div class="kt-checkbox-list">
+                            <label class="kt-checkbox kt-checkbox--tick kt-checkbox--success">
+                                <input type="checkbox" id="cbIsDefault">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveCompanyMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::userDepartmentModal-->
+<div class="modal fade" id="userDepartmentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formDepartmentModalLabel">Add Department Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDeptCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDepartment" class="form-control-label">Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDepartment" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDefautlDepartment" class="form-control-label">Default Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDefautlDepartment">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveDepartmentMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::userDivisionModal-->
+<div class="modal fade" id="userDivisionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formDivisionModalLabel">Add Division Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbDivCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDivDepartment" class="form-control-label">Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivDepartment">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDivision" class="form-control-label">Division</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivision" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDefautlDivision" class="form-control-label">Default Division</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDefautlDivision">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                  
+                </form>
+               
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveDivisionMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+
+        $(document).ready(function () {
+            $("#btnSave").click(function () {
+                saveCompanyData();
+
+            });
+            function saveCompanyData() {
+
+    var companyData = {
+        CompanyName: $("#txtName").val(),
+        CompanyCode: $("#txtCode").val(),
+        SubGroupId: parseInt($("#sgId").val())
+    };
+
+    // Validate data
+    if (!companyData.CompanyName || !companyData.CompanyCode) {
+        toastr.error("Company Name and Company Code are required!");
+        return;
+    }
+                console.log("Sending data:", JSON.stringify(companyData));
+    // Send AJAX request to save data
+    $.ajax({
+        url: apiUrl+"Administration/Companies",
+        type: 'POST',
+        data: JSON.stringify(companyData),
+        contentType: 'application/json',
+        success: function(response) {
+            if (response.success) {
+                toastr.success("✅ Company information saved successfully!");
+            } else {
+                toastr.error("❌ " + (response.message || "An unknown error occurred."));
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error:', error);
+            toastr.error("❌ An error occurred while saving the data. Please try again.");
+        }
+    });
+}});
+    </script>
+}

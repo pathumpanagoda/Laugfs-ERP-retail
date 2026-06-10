@@ -1,0 +1,143 @@
+@{
+    ViewBag.Title = "Wastage List Report";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Wastage List Report</h3>
+
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            <iframe id="wastagePdfViewer" width="100%" height="600px" style="border: 1px solid #ccc;"></iframe>
+            <div id="wastageNoDataMessage" style="display: none; align-items: center; justify-content: center; height: 600px; border: 1px solid #ccc; background-color: #f8f9fa;">
+                <h4 class="text-muted">No Records Found</h4>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card p-3">
+                <h5>Generate Wastage Report</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Date From:</label>
+                        <input type="date" id="wastageDateFrom" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date To:</label>
+                        <input type="date" id="wastageDateTo" class="form-control" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Issue Location:</label>
+                        <select id="wastageLocation" class="form-control selectpicker" data-live-search="true">
+                            <option value="ALL">ALL</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-primary px-4" onclick="generateWastageReport()">
+                        <i class="fas fa-file-pdf"></i> Generate Report
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4" onclick="resetWastageForm()">
+                        <i class="fas fa-sync-alt"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="GenerateWastageReportUrl" value="@Url.Action("GenerateWastageReport", "Reports")" />
+    <input type="hidden" id="GetDepartmentFiltersUrl" value="@Url.Action("GetDepartmentFilters", "Reports")" />
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch(document.getElementById("GetDepartmentFiltersUrl").value, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        populateDropdown("wastageLocation", data.data.Departments);
+                    } else {
+                        console.error("Failed to load filters: " + data.message);
+                    }
+                })
+                .catch(error => console.error("Error fetching filters:", error));
+        });
+
+
+        function populateDropdown(elementId, items) {
+            var select = document.getElementById(elementId);
+
+            // Clear existing options except "ALL"
+            select.innerHTML = '<option value="ALL">ALL</option>';
+
+            items.forEach(item => {
+                var option = document.createElement("option");
+                option.value = item;
+                option.text = item;
+                select.appendChild(option);
+            });
+
+            // Refresh the bootstrap-select plugin
+            $('.selectpicker').selectpicker('refresh');
+        }
+
+        function generateWastageReport() {
+            const startDate = document.getElementById("wastageDateFrom").value;
+            const endDate = document.getElementById("wastageDateTo").value;
+            const department = document.getElementById("wastageLocation").value;
+            const reportUrl = document.getElementById("GenerateWastageReportUrl").value;
+
+            if (!startDate || !endDate) {
+                alert("Please select both start and end dates.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("startDate", startDate);
+            formData.append("endDate", endDate);
+            formData.append("departmentName", department);
+
+            fetch(reportUrl, {
+                method: "POST",
+                body: formData
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Failed to generate report.");
+                    return response.blob();
+                })
+                .then(blob => {
+                    if (blob.size === 0) {
+                        document.getElementById("wastagePdfViewer").style.display = "none";
+                        document.getElementById("wastageNoDataMessage").style.display = "flex";
+                    } else {
+                        const url = URL.createObjectURL(blob);
+                        document.getElementById("wastagePdfViewer").src = url;
+                        document.getElementById("wastagePdfViewer").style.display = "block";
+                        document.getElementById("wastageNoDataMessage").style.display = "none";
+                    }
+                })
+                .catch(error => {
+                    console.error("Error generating report:", error);
+                    alert("Error generating report.");
+                });
+        }
+
+        function resetWastageForm() {
+            document.getElementById("wastageDateFrom").value = "";
+            document.getElementById("wastageDateTo").value = "";
+            document.getElementById("wastageLocation").value = "ALL";
+
+            $('.selectpicker').selectpicker('refresh');
+
+            document.getElementById("wastagePdfViewer").src = "";
+            document.getElementById("wastagePdfViewer").style.display = "none";
+            document.getElementById("wastageNoDataMessage").style.display = "flex";
+        }
+    </script>
+    }

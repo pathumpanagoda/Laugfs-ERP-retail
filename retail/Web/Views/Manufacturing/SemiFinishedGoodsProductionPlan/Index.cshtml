@@ -1,0 +1,315 @@
+﻿
+@{
+    ViewBag.Title = "Compound Production Plan";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                    <i class="kt-font-brand flaticon2-line-chart"></i>
+                </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="pivotgrid" class=""></div>
+                            <div id="popover"></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let currentDateString = getFormattedDate(new Date());
+
+                        // predefined ranges
+            var start = moment().subtract(6, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            bindDataGrid();
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                   'Today': [moment(), moment()],
+                   'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                   'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                   'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                   'This Month': [moment().startOf('month'), moment().endOf('month')],
+                   'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function(start, end, label) {
+                    $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                    startDateString = start.format("YYYY-MM-DD");
+                    endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+                var pivotGrid = $("#pivotgrid").dxPivotGrid({
+                    showBorders: true,
+                    allowExpandAll: true,
+                    fieldChooser: {
+                        enabled: false
+                    },
+                    scrolling: {
+                        mode: "standard"
+                    },
+                    export: {  
+                        enabled: true,  
+                        fileName: "@ViewBag.Title"  
+                    },  
+                    fieldPanel: {
+                        visible: true
+                    },
+                    dataSource: {
+                        store: {
+                            type: "odata",
+                            url: apiUrl + "Manufacturing/SemiFinishedGoodsProductionPlans/startDate/" + startDateString + "/endDate/" + endDateString + "/company/" + defaultCompanyId,
+                            key: "productName",
+                        },
+                        fields: [
+                            {
+                                dataField: "id",
+                                width: 100,
+                                area: "row",
+                                expanded: true,
+                            },
+                            {
+                                dataField: "productCode",
+                                width: 100,
+                                area: "row",
+                                expanded: true,
+                            },
+                            {
+                                dataField: "productName",
+                                width: 120,
+                                sortOrder: "desc",
+                                area: "row",
+                                sortIndex: 1,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "unitOfMeasureName",
+                                caption: "UOM",
+                                area: "row",
+                                width: 100,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "typeName",
+                                caption: "Type",
+                                area: "row",
+                                width: 100,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "startDateTime",
+                                caption: "Date",
+                                area: "column",
+                                dataType: "date",
+                                format: "yyyy-MM-dd",
+                                width: 200,
+                            },
+                            {
+                                dataField: "requiredQuantity",
+                                caption: "Required Quantity",
+                                area: "data",
+                                width: 140,
+                                summaryType: "sum",
+                                dataType: "number",
+                            },
+                            {
+                                dataField: "productionQuantity",
+                                caption: "Production Quantity",
+                                width: 100,
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            },
+                            {
+                                dataField: "productionBatchCount",
+                                caption: "No Of Production batches",
+                                width: 100,
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            },
+                            {
+                                dataField: "producedQuantity",
+                                caption: "Produced Quantity",
+                                width: 100,
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            },
+                            {
+                                dataField: "producedBatchCount",
+                                caption: "No Of Produced batches",
+                                width: 100,
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            }
+                        ],
+                        retrieveFields: false,
+                    },
+                    onCellClick: function (e) {
+                        if (e.area == 'data' && e.cell.dataIndex == 1) {
+                            cellValue = e.cell.value;
+                            cellData = {
+                                row: e.cell.rowPath,
+                                col: e.cell.columnPath
+                            };
+                            popover.option('target', e.cellElement);
+                            popover.show();
+                        }
+                    }
+
+                }).dxPivotGrid("instance");
+                var cellValue,
+                    cellData;
+                var popover = $('#popover').dxPopover({
+                    contentTemplate: function (contentElement) {
+                        $('<div>')
+                            .appendTo(contentElement)
+                            .addClass('myEditor')
+                            .dxTextBox({});
+                        $('<div>')
+                            .appendTo(contentElement)
+                            .dxButton({
+                                text: 'OK',
+                                onClick: function (arg) {
+                                    var newValue = popover
+                                        .content()
+                                        .find('.myEditor')
+                                        .dxTextBox('instance')
+                                        .option('value');
+                                    //Send newValue and cellData to your data service and update data according to your requirements
+                                    updateCellData(cellData, newValue);
+                                    popover.hide();
+                                    bindDataGrid();
+                                }
+                            });
+                    },
+                    onShowing: function (e) {
+                        e.component.content()
+                            .find('.myEditor')
+                            .dxTextBox({
+                                value: cellValue
+                            });
+                    }
+                }).dxPopover('instance');
+
+                pivotGrid.option('showColumnGrandTotals', false);
+                pivotGrid.option('showRowGrandTotals', false);
+                pivotGrid.option('showColumnTotals', false);
+                pivotGrid.option('showRowTotals', false);
+            }
+
+            function updateCellData(cellData, newValue) {
+                var sdate = cellData.col[0];
+                var date = getFormattedDate(sdate);
+                var id = cellData.row[0];
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/SemiFinishedGoodsProductionPlans/" + id + "/Date/" + date + "/Quantity/" + newValue,
+                    method: "PUT",
+                    success: function (result) {
+                        bindDataGrid();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+
+            };
+
+            function getFormattedDate(date) {
+                var str = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate() + " " +  date.getHours() + ":" + date.getMinutes() + ":" + date.getSeconds();
+
+                return str;
+            }
+        });
+    </script>
+}

@@ -1,0 +1,152 @@
+@{
+    ViewBag.Title = "Goods Transfer List Report";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Goods Transfer List Report</h3>
+
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            <iframe id="transferPdfViewer" width="100%" height="600px" style="border: 1px solid #ddd;"></iframe>
+            <div id="transferNoDataMessage" style="display: none; align-items: center; justify-content: center; height: 600px; border: 1px solid #ddd; background: #f8f9fa;">
+                <h3 style="color: gray;">No Records Found</h3>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card p-3">
+                <h5>Generate Transfer Report</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Date From:</label>
+                        <input type="date" id="transferDateFrom" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date To:</label>
+                        <input type="date" id="transferDateTo" class="form-control" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Transfer From Location:</label>
+                        <select id="fromLocation" class="form-control selectpicker" data-live-search="true">
+                            
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Transfer To Location:</label>
+                        <select id="toLocation" class="form-control selectpicker" data-live-search="true">
+                            
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-primary px-4" onclick="generateTransferReport()">
+                        <i class="fas fa-file-alt"></i> Generate Report
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4" onclick="resetTransferForm()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="GenerateTransferReportUrl" value="@Url.Action("GenerateGoodsTransferReport", "Reports")" />
+    <input type="hidden" id="GetTransferFiltersUrl" value="@Url.Action("GetWarehouseFilters", "Reports")" />
+</div>
+
+@section Scripts{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch(document.getElementById("GetTransferFiltersUrl").value, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        populateDropdown("fromLocation", data.data.Warehouses);
+                        populateDropdown("toLocation", data.data.Warehouses);
+                    } else {
+                        console.error("Failed to load filters: " + data.message);
+                    }
+                })
+                .catch(error => console.error("Error fetching filters:", error));
+        });
+
+
+        function populateDropdown(elementId, items) {
+            var select = document.getElementById(elementId);
+
+            // Clear existing options except "ALL"
+            //select.innerHTML = '<option value="ALL">ALL</option>';
+
+            items.forEach(item => {
+                var option = document.createElement("option");
+                option.value = item;
+                option.text = item;
+                select.appendChild(option);
+            });
+
+            // Refresh the bootstrap-select plugin
+            $('.selectpicker').selectpicker('refresh');
+        }
+
+        function generateTransferReport() {
+            const fromWarehouse = document.getElementById("fromLocation").value;
+            const toWarehouse = document.getElementById("toLocation").value;
+            const startDate = document.getElementById("transferDateFrom").value;
+            const endDate = document.getElementById("transferDateTo").value;
+            const reportUrl = document.getElementById("GenerateTransferReportUrl").value;
+
+            if (!startDate || !endDate || !fromWarehouse || !toWarehouse) {
+                alert("Please fill all fields before generating the report.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("startDate", startDate);
+            formData.append("endDate", endDate);
+            formData.append("fromWarehouse", fromWarehouse);
+            formData.append("toWarehouse", toWarehouse);
+
+            fetch(reportUrl, {
+                method: "POST",
+                body: formData
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Failed to generate report");
+                    return response.blob();
+                })
+                .then(blob => {
+                    if (blob.size === 0) {
+                        document.getElementById("transferPdfViewer").style.display = "none";
+                        document.getElementById("transferNoDataMessage").style.display = "flex";
+                    } else {
+                        const url = URL.createObjectURL(blob);
+                        document.getElementById("transferPdfViewer").src = url;
+                        document.getElementById("transferPdfViewer").style.display = "block";
+                        document.getElementById("transferNoDataMessage").style.display = "none";
+                    }
+                })
+                .catch(error => {
+                    console.error("Error generating report:", error);
+                    alert("Error generating report.");
+                });
+        }
+
+        function resetTransferForm() {
+            document.getElementById("fromLocation").selectedIndex = 0;
+            document.getElementById("toLocation").selectedIndex = 0;
+            document.getElementById("transferDateFrom").value = "";
+            document.getElementById("transferDateTo").value = "";
+
+            document.getElementById("transferPdfViewer").src = "";
+            document.getElementById("transferPdfViewer").style.display = "none";
+            document.getElementById("transferNoDataMessage").style.display = "flex";
+        }
+    </script>
+    }

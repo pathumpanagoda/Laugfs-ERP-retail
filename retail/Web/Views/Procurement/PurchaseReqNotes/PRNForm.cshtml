@@ -1,0 +1,1210 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "PurchaseReqNotes")' class="kt-subheader__breadcrumbs-link">
+                        Purchase Requisition Notes
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+        <!-- Right-Aligned Action Buttons (Above PRN Header) -->
+        <div class="d-flex justify-content-end mb-4">
+            <!-- Flex container to push buttons right -->
+            <button type="button" class="btn btn-primary mr-2" id="btnApprove" style="display: none;">
+                <i class="la la-check"></i> Approve
+            </button>
+            <button type="button" class="btn btn-danger mr-2" id="btnReject" style="display: none;">
+                <i class="la la-times"></i> Reject
+            </button>
+            <button type="button" class="btn btn-primary" id="btnPrint" style="display: none;">
+                <i class="la la-print"></i> Print
+            </button>
+        </div>
+
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <!--begin::Form-->
+                        <form class="kt-form" id="form">
+                            <div class="kt-portlet__body">
+                                <div class="form-group row" id="dvCode">
+                                    <div class="col-lg-6">
+                                        <label>PR Number </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Date </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" disabled />
+                                    </div>
+                                    <div class="col-lg-6" hidden>
+                                        <label>Expected Delivery Date </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm js-datepicker" id="deDeliveryDate" readonly />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Outlet </label> <span class="require">*</span>
+                                        <select id="cmbDepartment" class="form-control form-control-sm kt-select2" disabled>
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6" hidden>
+                                        <label>Details</label>
+                                        <textarea id="txtDetails" class="form-control form-control-sm"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6" hidden>
+                                        <label>Requester </label> <span class="require">*</span>
+                                        <select id="cmbEmployee" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>PR Type </label> <span class="require">*</span>
+                                        <select id="cmbRequestReason" class="form-control form-control-sm kt-select2" disabled>
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <input id="hiddenId" value="0" type="hidden" />
+                                <input id="hiddenCreationDate" type="hidden" />
+                                <input id="hiddenCreatedUserId" value="0" type="hidden" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions" hidden>
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                        <i class="la la-plus"></i>
+                                        Add PRN Line
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+
+                            <div class="form-group row mt-5 justify-content-end">
+                                <label class="col-lg-2 col-form-label">Total Requested</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtGrossValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+
+                            <div class="form-group row justify-content-end">
+                                <label class="col-lg-2 col-form-label">Total Approved</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtNetValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+
+                            <!-- Rejection Section (Hidden by default) -->
+                            <div id="rejectionSection" style="display: none;">
+                                <div class="form-group row mt-2">
+                                    <label class="col-lg-2 col-form-label text-danger">Reasons for Rejection</label>
+                                </div>
+                                <div class="form-group row">
+                                    <textarea id="txtRejectionReasons" class="form-control form-control-sm" rows="3" style="width: 50%;"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "PurchaseReqNotes")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lineModalLabel">Add PRN Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbProduct" class="form-control-label">Product </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbProduct" disabled>
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group" hidden>
+                        <label for="cmbWarehouse" class="form-control-label">Supplier</label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbWarehouse">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group" hidden>
+                        <label for="cmbUOM" class="form-control-label">Requesting UOM </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbUOM">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity </label> <span class="require">*</span>
+                        <input type="number" id="txtQty" min="1" class="form-control form-control-sm" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Requested Quantity</label>
+                        <textarea id="txtRemarks" class="form-control form-control-sm" disabled></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Approved Quantity</label>
+                        <input type="text" id="txtWarrantyPeriod" class="form-control form-control-sm">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit Price</label> <span class="require">*</span>
+                        <input type="number" id="txtUnitPrice" min="0" value="0" class="form-control form-control-sm">
+                    </div>
+
+                    <div class="form-group" hidden>
+                        <label>Expected Delivery Date </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="deLineDeliveryDate" />
+                    </div>
+
+                    <input type="hidden" id="hiddenGeneratedId" value="" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            const actionType = "@ViewBag.ActionType"; // Get from controller
+            let dateChangeCount = 1;
+            let backDateEnabledUserIds = [@ViewBag.BackDateEnabledUserIds];
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+            console.log("Logged EID", loggedInUserId);
+
+            //$("#btnPrint").hide();
+            //$("#btnApprove").hide();
+            //$("#btnReject").hide();
+
+            let vm = {
+                statusEnum: 1,
+                purchaseRequisitionNoteId: 0,
+                purchaseRequisitionNoteLines: []
+            };
+
+            let selectedDocUOMId = 0;
+            let linesGrid = null;
+
+            if (@ViewBag.Id > 0) {
+                initModel();
+            }
+            else {
+                $('#deDocDate').datepicker('update', getCurrentDate());
+
+                bindEmployeeList();
+                bindRequestReasonList();
+                bindLinesGrid();
+                bindProductList();
+                bindWarehouseList();
+            }
+
+            $("#btnNewLine").on("click", function () {
+                clearFields();
+                $("#deLineDeliveryDate").val($("#deDeliveryDate").val());
+
+                $('#lineModal').modal('show');
+            });
+
+            $("#cmbEmployee").change(function () {
+                bindDepartmentList();
+            });
+
+            $("#cmbProduct").change(function () {
+                selectedDocUOMId = 0;
+                //getProductDetails();
+            });
+
+            //$("#deDeliveryDate").change(function () {
+            //    let value = $(this).val();
+            //    var today = getFormattedDate(new Date().toISOString());
+
+            //    if (value < today) {
+            //        $("#btnSave").attr("disabled", "disabled");
+            //        toastr.error("Please select a valid date");
+            //    }
+            //    else {
+            //        $("#btnSave").removeAttr("disabled");
+            //    }
+
+            //    if (dateChangeCount == 1) {
+            //        if (linesGrid) {
+            //            vm.purchaseRequisitionNoteLines.forEach(function (s) {
+            //                s.expectedDeliveryDate = value;
+            //            });
+
+            //            linesGrid.refresh();
+            //        }
+
+            //        dateChangeCount++;
+            //    }
+            //    //else {
+            //    //    if (value < today) {
+            //    //        $("#btnSave").attr("disabled", "disabled");
+            //    //        toastr.error("Please select a valid date");
+            //    //        return;
+            //    //    }
+            //    //    else {
+            //    //        $("#btnSave").removeAttr("disabled");
+            //    //        if (linesGrid) {
+            //    //            vm.purchaseRequisitionNoteLines.forEach(function (s) {
+            //    //                s.expectedDeliveryDate = value;
+            //    //            });
+
+            //    //            linesGrid.refresh();
+            //    //        }
+            //    //    }
+            //    //}
+
+            //});
+
+            $("#btnAddLine").click(function () {
+                addLine();
+            });
+
+            $("#btnSave").click(function () {
+                savePRNData();
+            });
+
+            $("#btnReject").click(function () {
+                $("#rejectionSection").toggle(); // Toggle visibility
+                //$("#txtRejectionReasons").val(""); // Clear any existing text
+                let rejectedReason = $("#txtRejectionReasons").val();
+                if (!rejectedReason) {
+                    toastr.error("Please enter reason(s) for rejection.");
+                    return;
+                }
+                console.log(vm.purchaseRequisitionNoteId);
+                cancelPRN(vm.purchaseRequisitionNoteId, rejectedReason);
+                $("#txtRejectionReasons").val("");
+                $("#rejectionSection").toggle();
+            });
+
+            $("#btnPrint").click(function () {
+                window.location = "@Url.Action("PrintPRNReceiptPreview", "PurchaseReqNotes")/" + @ViewBag.Id;
+            });
+
+            $("#btnApprove").click(function () {
+                console.log(vm.purchaseRequisitionNoteId);
+                submitPRN(vm.purchaseRequisitionNoteId);
+            });
+
+            function initModel() {
+                let id = @ViewBag.Id;
+
+                $("#dvCode").show();
+
+                $.ajax({
+                    url: apiUrl + "Procurement/PurchaseReqNotes/Single/" + id,
+                    method: "GET",
+                    success: function (result) {
+                        console.log("ID from ViewBag:", id);
+                        vm.docNumber = result.docNumber;
+                        vm.purchaseRequisitionNoteId = id;
+                        vm.docDate = result.docDate;
+                        vm.statusEnum = result.statusEnum;
+                        vm.employeeId = result.employeeId;
+                        vm.departmentId = result.departmentId;
+                        vm.expectedDeliveryDate = result.expectedDeliveryDate;
+                        vm.requestReasonId = result.requestReasonId;
+                        vm.remarks = result.remarks;
+                        vm.modifiedUserId = result.modifiedUserId;
+                        vm.companyId = result.companyId;
+                        vm.creationDate = result.creationDate;
+                        vm.createdUserId = result.createdUserId;
+                        vm.departmentId = result.departmentId;
+                        console.log("ID from ViewBag:", vm);
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNoteLines/" + id,
+                            method: "GET",
+                            success: function (result) {
+                                console.log("after", id);
+                                vm.purchaseRequisitionNoteLines = result;
+
+                                $.each(vm.purchaseRequisitionNoteLines, function (index, value) {
+                                    value.generatedId = generateUUID();
+                                });
+
+                                bindControls();
+                                updateHeaderValues();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                console.log("error", vm);
+                                toastr.error(jqXHR.responseText);
+                                toastr.error("Error Fetching PRN Lines");
+                            }
+                        });
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error Fetching PRN");
+                    }
+                });
+            }
+
+            function bindControls() {
+                $("#hiddenId").val(vm.purchaseRequisitionNoteId);
+                $("#txtCode").val(vm.docNumber);
+                $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+                $("#deDeliveryDate").datepicker('update', getFormattedDate(vm.expectedDeliveryDate));
+                $("#txtDetails").val(vm.remarks);
+
+
+                if (!backDateEnabledUserIds.includes(loggedInUserId))
+                    $("#deDocDate").attr("disabled", true);
+                else
+                    $("#deDocDate").removeAttr("disabled", true);
+
+                if (vm.statusEnum === 1 && actionType == "approve") {
+                    $("#btnApprove").toggle();
+                    $("#btnReject").toggle();
+                }
+
+                if (actionType == "view" || actionType == "approve" || vm.statusEnum > 1) {
+                    $("#btnNewLine").hide();
+                    $("#btnSave").hide();
+                }
+
+                if (actionType == "print") {
+                    $("#btnPrint").toggle();
+                }
+
+                //bindEmployeeList();
+                bindRequestReasonList();
+                bindLinesGrid();
+                bindProductList();
+                bindDepartmentList();
+                //bindWarehouseList();
+            }
+
+            function addLine() {
+                let productId = parseInt($("#cmbProduct").val());
+                let warehouseId = parseInt($("#cmbWarehouse").val());
+                let docUnitOfMeasureId = parseInt($("#cmbUOM").val());
+                let quantity = parseFloat($("#txtQty").val());
+                let price = parseFloat($("#txtUnitPrice").val());
+                let warrantyPeriod = $("#txtWarrantyPeriod").val();
+                let expectedDeliveryDate = $("#deLineDeliveryDate").val();
+                let remarks = $("#txtRemarks").val();
+                let hiddenGeneratedId = $("#hiddenGeneratedId").val();
+                let modifiedUserId = loggedInUserId;
+
+                //warehouseId = 13;
+                //docUnitOfMeasureId = 1;
+
+
+                if (isNaN(productId)) {
+                    toastr.error("Please select a product.");
+                    return;
+                }
+                //if (isNaN(docUnitOfMeasureId)) {
+                //    toastr.error("Please select a requesting UOM.");
+                //    return;
+                //}
+                if (isNaN(quantity) || quantity < 0) {
+                    toastr.error("Please enter a valid quantity.");
+                    return;
+                }
+                if (isNaN(price) || price < 0) {
+                    toastr.error("Please enter a valid price.");
+                    return;
+                }
+                if (!expectedDeliveryDate) {
+                    toastr.error("Please select a expected delivery date.");
+                    return;
+                }
+
+                //check for duplicate item
+                var duplicateItem = false;
+
+                console.log("Hidden Generated Id: ", hiddenGeneratedId);
+                if (!hiddenGeneratedId) {
+                    vm.purchaseRequisitionNoteLines.forEach(function (s) {
+                        if (s.productId == productId)
+                            duplicateItem = true;
+                    });
+                }
+
+                if (duplicateItem) {
+                    toastr.error("Product already added.");
+                    return;
+                }
+
+                let line;
+
+                if (hiddenGeneratedId) {
+                    let indexToRemove = vm.purchaseRequisitionNoteLines.findIndex(i => i.generatedId == hiddenGeneratedId);
+
+                    let deletedLine = vm.purchaseRequisitionNoteLines[indexToRemove];
+                    console.log("Deleted Line: ", deletedLine);
+
+                    vm.purchaseRequisitionNoteLines.splice(indexToRemove, 1);
+
+                    line = { ...deletedLine };
+
+                    const parsedValue = parseInt(warrantyPeriod);
+                    line.allocatedQuantity = !isNaN(parsedValue) ? parsedValue : (deletedLine.allocatedQuantity || 0);
+                    line.price = price;
+                    line.remarks = remarks;
+                    line.warrantyPeriod = warrantyPeriod;
+                    line.modifiedUserId = modifiedUserId;
+                }
+
+                $("#btnAddLine").attr("disabled", "disabled");
+
+                //let line = {
+                //    productId,
+                //    docUnitOfMeasureId,
+                //    warehouseId,
+                //    quantity,
+                //    price,
+                //    remarks,
+                //    warrantyPeriod,
+                //    expectedDeliveryDate,
+                //    modifiedUserId
+                //};
+
+                console.log("Line: ", line);
+
+                //vm.purchaseRequisitionNoteLines.push(line);
+                //linesGrid.refresh();
+                //clearFields();
+                //updateHeaderValues();
+                ////$("#btnAddLine").removeAttr("disabled");
+                //$('#lineModal').modal('hide');
+
+                $.ajax({
+                    url: apiUrl + "Procurement/PurchaseReqNotes/PurchaseRequisitionNoteLine",
+                    method: "POST",
+                    data: JSON.stringify(line),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        result.generatedId = generateUUID();
+                        console.log("result: ",result);
+                        vm.purchaseRequisitionNoteLines.push(result);
+                        linesGrid.refresh();
+                        clearFields();
+                        updateHeaderValues();
+                        $("#btnAddLine").removeAttr("disabled");
+                        $('#lineModal').modal('hide');
+                        console.log("after adding: ", vm.purchaseRequisitionNoteLines);
+
+                        if ($("#deDeliveryDate").val() < expectedDeliveryDate) {
+                            $("#deDeliveryDate").datepicker('update', getFormattedDate(expectedDeliveryDate));
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Add Line");
+                        $("#btnAddLine").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function bindLinesGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.purchaseRequisitionNoteLines,
+                    key: "generatedId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productCode",
+                            caption: "Item Code"
+                        },
+                        {
+                            dataField: "productName",
+                            caption: "Description"
+                        },
+                        {
+                            dataField: "warehouseName",
+                            caption: "Supplier"
+                        },
+                        {
+                            dataField: "quantity",
+                            caption: "Quantity",
+                            format: "#,##0.###"
+                        },
+
+                        {
+                            dataField: "onHandQuantity",
+                            caption: "Requested Qty"
+                        },
+                        {
+                            dataField: "allocatedQuantity",
+                            caption: "Approved Qty"
+                        },
+                        {
+                            dataField: "price",
+                            caption: "Cost",
+                            format: "#,##0.00"
+                        },
+                        //{
+                        //    dataField: "baseUnitOfMeasureName",
+                        //    caption: "Total (Rs.)"
+                        //},
+                        {
+                            caption: "Total (Rs.)",
+                            calculateCellValue: function (data) {
+                                return (data.quantity || 0) * (data.price || 0);
+                            },
+                            format: "#,##0.00"
+                        },
+                        //{
+                        //    dataField: "remarks",
+                        //    caption: "Remarks"
+                        //},
+                        //{
+                        //    dataField: "expectedDeliveryDate",
+                        //    width: 130,
+                        //    dataType: "date",
+                        //    format: "yyyy-MM-dd"
+                        //},
+                        {
+                            dataField: "generatedId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (!(actionType == "view" || actionType == "approve") && vm.statusEnum == 1) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            console.log("hgid: ",options.data.generatedId);
+                                            console.log("value: ",options.value);
+                                            $("#hiddenGeneratedId").val(options.value);
+                                            $("#cmbProduct").val(options.data.productId).change();
+                                            $("#cmbWarehouse").val(options.data.warehouseId).change();
+                                            selectedDocUOMId = options.data.docUnitOfMeasureId;
+                                            $("#txtQty").val(options.data.quantity);
+                                            $("#txtUnitPrice").val(options.data.price ? options.data.price : 0);
+                                            $("#txtWarrantyPeriod").val(options.data.allocatedQuantity);
+                                            $("#txtRemarks").val(options.data.onHandQuantity);
+                                            $("#deLineDeliveryDate").val(getFormattedDate(options.data.expectedDeliveryDate));
+
+                                            $("#lineModalLabel").text("Edit PRN line");
+                                            $('#lineModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options.data.generatedId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    "export": {
+                        enabled: false,
+                        fileName: "User_companies",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+                console.log(vm.purchaseRequisitionNoteLines);
+            }
+
+            function bindEmployeeList() {
+                $.ajax({
+                    url: apiUrl + "HR/Employees/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbEmployee").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (!loggedInEmployeeId && !vm.employeeId) return;
+
+                        if (vm.purchaseRequisitionNoteId == 0)
+                            $("#cmbEmployee").val(loggedInEmployeeId).trigger("change");
+                        else
+                            $("#cmbEmployee").val(vm.employeeId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Binding Employees");
+                    }
+                });
+            }
+
+            function bindDepartmentList() {
+                let employeeId = parseInt($("#cmbEmployee").val());
+
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                //if (isNaN(employeeId))
+                //    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Companies",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.companyId).html(item.companyName)
+                            );
+                        });
+
+                        if (vm.purchaseRequisitionNoteId == 0)
+                            bindDefaultDepartment();
+                        else
+                            $("#cmbDepartment").val(vm.companyId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Binding Departments");
+                    }
+                });
+            }
+
+            function bindDefaultDepartment() {
+                let employeeId = parseInt($("#cmbEmployee").val());
+
+                $.ajax({
+                    url: apiUrl + "HR/Employees/" + employeeId + "/defaultdepartment/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        if (result != null)
+                            $("#cmbDepartment").val(result.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Binding Default Department");
+                    }
+                });
+            }
+
+            function bindRequestReasonList() {
+                //$.ajax({
+                //    url: apiUrl + "common/SupportData/ShortList/22/Company/" + defaultCompanyId,
+                //    method: "GET",
+                //    success: function (result) {
+                //        $.each(result, function (index, item) {
+                //            $("#cmbRequestReason").append(
+                //                $("<option></option>").val(item.id).html(item.description)
+                //            );
+                //        });
+
+                $("#cmbRequestReason").append(
+                    $("<option></option>").val(1).html("Standard")
+                );
+
+                $("#cmbRequestReason").append(
+                    $("<option></option>").val(2).html("On Demand")
+                );
+
+                if (vm.purchaseRequisitionNoteId > 0)
+                    if (vm.requestReasonId == 49 || vm.requestReasonId == 50) {
+                        $("#cmbRequestReason").val(1).trigger("change");
+                    } else {
+                        $("#cmbRequestReason").val(2).trigger("change");
+                    }
+                //    },
+                //    error: function (jqXHR, textStatus, errorThrown) {
+                //        toastr.error(jqXHR.responseText);
+                //        toastr.error("Error at Binding Reason List");
+                //    }
+                //});
+            }
+
+            function bindProductList() {
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Binding Product List");
+                    }
+                });
+            }
+
+            function bindWarehouseList() {
+                $.ajax({
+                    url: apiUrl + "Inventory/Warehouses/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbWarehouse").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at Binding Warehouse list");
+                    }
+                });
+            }
+
+            function getProductDetails() {
+                let productId = parseInt($("#cmbProduct").val());
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        if (result.categoryEnum == 6) { //service product
+                            $("#cmbWarehouse").val("");
+                            $("#cmbWarehouse").attr("disabled", true).change();
+
+                            $("#txtQty").val("1");
+                            $("#txtQty").attr("disabled", true);
+                        }
+                        else {
+                            if (vm.purchaseRequisitionNoteId == 0)
+                                $("#cmbWarehouse").val(result.defaultWarehouseId);
+
+                            $("#cmbWarehouse").attr("disabled", false).change();
+                            $("#txtQty").attr("disabled", false);
+                        }
+
+                        bindUOMList(result.defaultUnitOfMeasureId);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at getting product details");
+                    }
+                });
+            }
+
+            function bindUOMList(defaultUnitOfMeasureId) {
+                let productId = parseInt($("#cmbProduct").val());
+
+                $("#cmbUOM").empty();
+                $("#cmbUOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (selectedDocUOMId > 0)
+                            $("#cmbUOM").val(selectedDocUOMId).change();
+                        else if (defaultUnitOfMeasureId)
+                            $("#cmbUOM").val(defaultUnitOfMeasureId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        toastr.error("Error at binding UOM List");
+                    }
+                });
+            }
+
+            function removeLine(generatedId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        var indexToRemove = -1;
+                        $.each(vm.purchaseRequisitionNoteLines, function (index, item) {
+                            if (item.generatedId == generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            vm.purchaseRequisitionNoteLines.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+                            updateHeaderValues();
+                            linesGrid.refresh();
+                        }
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            function clearFields() {
+                $("#cmbProduct").val("").trigger("change");
+                $("#cmbWarehouse").val("").trigger("change");
+                $("#cmbUOM").val("").trigger("change");
+                $("#txtQty").val("0");
+                $("#txtUnitPrice").val("0");
+                $("#txtWarrantyPeriod").val("");
+                $("#txtRemarks").val("");
+                $("#deLineDeliveryDate").val("");
+                $("#hiddenGeneratedId").val("");
+                $("#lineModalLabel").text("Add PRN line");
+                selectedDocUOMId = 0;
+            }
+
+            function savePRNData() {
+                let purchaseRequisitionNoteId = parseInt($("#hiddenId").val());
+                let docDate = $("#deDocDate").val();
+                //let employeeId = parseInt($("#cmbEmployee").val());
+                let departmentId = parseInt($("#cmbDepartment").val());
+                let expectedDeliveryDate = $("#deDeliveryDate").val();
+                let requestReasonId = vm.requestReasonId;
+                let remarks = $("#txtDetails").val();
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+
+                if (docDate == "") {
+                    toastr.error("Please select a document date.");
+                    return;
+                }
+                //if (isNaN(employeeId)) {
+                //    toastr.error("Please select a requester.");
+                //    return;
+                //}
+                if (isNaN(departmentId)) {
+                    toastr.error("Please select a department.");
+                    return;
+                }
+                //if (expectedDeliveryDate == "") {
+                //    toastr.error("Please select an expected delivery date.");
+                //    return;
+                //}
+                //if (isNaN(requestReasonId)) {
+                //    toastr.error("Please select a request reason.");
+                //    return;
+                //}
+                if (vm.purchaseRequisitionNoteLines.length == 0) {
+                    toastr.error("Please enter lines.");
+                    return;
+                }
+
+                $("#btnSave").attr("disabled", "disabled");
+
+                vm.purchaseRequisitionNoteId = purchaseRequisitionNoteId;
+                vm.docDate = docDate;
+                //vm.employeeId = employeeId;
+                vm.departmentId = departmentId;
+                //vm.expectedDeliveryDate = expectedDeliveryDate;
+                vm.requestReasonId = requestReasonId;
+                vm.remarks = remarks;
+                vm.modifiedUserId = modifiedUserId;
+                vm.companyId = companyId;
+
+                console.log(JSON.stringify(vm));
+
+                $.ajax({
+                    url: apiUrl + "Procurement/PurchaseReqNotes",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "PurchaseReqNotes")";
+                            }
+                        });
+                        console.log("after saving: ", vm.purchaseRequisitionNoteLines);
+                        console.log("after saving vm: ", vm);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function updateHeaderValues() {
+                var grossValue = 0;
+                var netValue = 0;
+
+            vm.purchaseRequisitionNoteLines.forEach(function (s) {
+                grossValue += s.price*s.onHandQuantity;
+                netValue += s.price*s.allocatedQuantity
+            });
+
+            var formattedValue = grossValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtGrossValue").val(formattedValue);
+
+            var formattedValue = netValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtNetValue").val(formattedValue);
+            }
+
+            function submitPRN(purchaseRequisitionNoteId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            purchaseRequisitionNoteId: purchaseRequisitionNoteId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNotes",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                swal.fire({
+                                            "title": "Success",
+                                            "text": "Record submitted!",
+                                            "type": "success",
+                                            "confirmButtonClass": "btn btn-secondary",
+                                            "onClose": function (e) {
+                                                window.location = "@Url.Action("Index", "PurchaseReqNotes")";
+                                             }
+                                    });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                swal.fire({
+                                    "title": "Error",
+                                    "text": jqXHR.responseText,
+                                    "type": "error",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                    }
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function cancelPRN(purchaseRequisitionNoteId, remarks) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNotes/" + purchaseRequisitionNoteId + "/User/" + loggedInUserId + "?remarks=" + encodeURIComponent(remarks),
+                            method: "DELETE",
+                            success: function () {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record cancelled!",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Index", "PurchaseReqNotes")";
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                swal.fire({
+                                    "title": "Error",
+                                    "text": jqXHR.responseText,
+                                    "type": "error",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                    }
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+        });
+    </script>
+}

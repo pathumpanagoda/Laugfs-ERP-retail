@@ -1,0 +1,333 @@
+﻿
+@{
+    ViewBag.Title = "Bill Of Materials";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            @{
+                                if (ViewBag.CanCreate)
+                                {
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "BillOfMaterials")"
+            });
+
+            bindDataGrid();
+
+            function bindDataGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/BillOfMaterials/Company/" + defaultCompanyId + "/User/" + loggedInUserId,
+                    key: "billOfMaterialId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "bomcode",
+                            width: 120,
+                            sortOrder: "desc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "bomdescription",
+                            caption: "BOM Description",
+                            width: 200,
+                        },
+                        {
+                            dataField: "categoryName",
+                            caption: "Category",
+                            width: 190,
+                        },
+                        {
+                            dataField: "productCode",
+                            width: 100
+                        },  
+                        {
+                            dataField: "productName",
+                            width: 200
+                        },  
+                        {
+                            dataField: "quantity",
+                            format: "#,##0",
+                             width: 100
+                        },
+                        {
+                            dataField: "packagePrice",
+                            caption: "Package Price",
+                            format: "#,##0",
+                             width: 100
+                        },  
+                        {
+                            dataField: "commission",
+                            caption: "Commission",
+                            format: "#,##0",
+                             width: 100
+                        },
+                        {
+                            dataField: "duration",
+                            caption: "Duration",
+                            width: 100
+                        },   
+                        {
+                            dataField: "totalMaterialCost",
+                            caption: "Total Material Cost",
+                            format: "#,##0.00",
+                             width: 100
+                        },                        
+                        {
+                            dataField: "scrap",
+                             width: 250
+                        },                        
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "BillOfMaterials")/" + options.data.billOfMaterialId;
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: options.value == null ? "la la-remove" : "la la-check",
+                                        type: "normal",
+                                        hint: options.value == null ? "Deactivate" : "Activate",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            toggleActivation(options.data.billOfMaterialId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + `Manufacturing/BillOfMaterialLines/${options.data.billOfMaterialId}`,
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                wordWrapEnabled: true,
+                                columnAutoWidth: false,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+                                columns: [
+                                    {
+                                        dataField: "productCode",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "productName",
+                                        caption: "Product Name",
+                                        width: 250
+                                    },
+                                    {
+                                        dataField: "unitOfMeasure",
+                                        caption: "UOM",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "quantity",
+                                        format: "#,##0",
+                                        width: 150
+                                    },
+                                    {
+                                        dataField: "secondaryUnitOfMeasureName",
+                                        caption: "Secondary UOM",
+                                        width: 150
+                                    },
+                                    {
+                                        dataField: "materialCost",
+                                        width: 150
+                                    },
+                                    {
+                                        dataField: "isMandatoryProduct",
+                                        caption: "Mandatory Product",
+                                        width: 150
+                                    },
+                                    {
+                                        dataField: "productCategoryName",
+                                        caption: "Product Category",
+                                        width: 150
+                                    }
+                                ],
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                    wordWrapEnabled: true,
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Bill Of Materials",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function toggleActivation(billOfMaterialId) {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfMaterials/" + billOfMaterialId + "/User/" + loggedInUserId + "/Company/" + defaultCompanyId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+        });
+    </script>
+}

@@ -1,0 +1,233 @@
+@{
+    ViewBag.Title = "PO Listing Report";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">PO Listing Report</h3>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 mb-4">
+                <iframe id="poPdfViewer" width="100%" height="600px" style="border: 1px solid #ddd;"></iframe>
+                <div id="poNoDataMessage" style="display: none; align-items: center; justify-content: center; height: 600px; border: 1px solid #ddd; background: #f8f9fa;">
+                    <h3 style="color: gray;">No Records Found</h3>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card p-3">
+                    <h5>Generate PO Listing Report</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Supplier:</label>
+                            <select id="poSupplier" class="form-control selectpicker" data-live-search="true">
+                                <option value="ALL">ALL</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Date From:</label>
+                            <input type="date" id="poDateFrom" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date To:</label>
+                            <input type="date" id="poDateTo" class="form-control" />
+                        </div>
+
+                        <div class="col-md-12">
+    <label class="form-label">Status:</label>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="status" value="Pending" id="statusPending">
+        <label class="form-check-label" for="statusPending">Pending</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="status" value="Approved" id="statusApproved">
+        <label class="form-check-label" for="statusApproved">Approved</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="status" value="Rejected" id="statusRejected">
+        <label class="form-check-label" for="statusRejected">Rejected</label>
+    </div>
+</div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="button" class="btn btn-primary px-4" onclick="generatePOListingReport()">
+                            <i class="fas fa-file-alt"></i> Generate Report
+                        </button>
+                        <button type="button" class="btn btn-secondary px-4" onclick="resetPOForm()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button type="button" class="btn btn-info px-4 mt-2" onclick="runDiagnostics()" style="display: none;" id="diagnosticButton">
+    <i class="fas fa-stethoscope"></i> Run Diagnostics
+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="GeneratePOReportUrl" value="@Url.Action("POListingReport", "Reports")" />
+    <input type="hidden" id="GetPOFiltersUrl" value="@Url.Action("GetSupplierFilters", "Reports")" />
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('keydown', function(e) {
+        // Show diagnostic button when Ctrl+Shift+D is pressed
+        if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+            document.getElementById('diagnosticButton').style.display = 'inline-block';
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+            fetch(document.getElementById("GetPOFiltersUrl").value, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    populateDropdown("poSupplier", data.data.Suppliers);
+                } else {
+                    console.error("Failed to load filters: " + data.message);
+                }
+            })
+            .catch(error => console.error("Error fetching filters:", error));
+        });
+
+
+    function populateDropdown(elementId, items) {
+    var select = document.getElementById(elementId);
+    
+    // Clear existing options except "ALL"
+    select.innerHTML = '<option value="ALL">ALL</option>';
+
+    items.forEach(item => {
+        var option = document.createElement("option");
+        option.value = item;
+        option.text = item;
+        select.appendChild(option);
+    });
+
+    // Refresh the bootstrap-select plugin
+    $('.selectpicker').selectpicker('refresh');
+    }
+
+    function runDiagnostics() {
+    fetch('/Reports/DiagnosePOReport', {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const diagInfo = data.diagnostics.join('\n');
+            console.log("Diagnostic Results:", diagInfo);
+            alert("Diagnostic Results (see console for details):\n\n" + diagInfo);
+        } else {
+            alert("Diagnostic Failed: " + data.message);
+        }
+    })
+    .catch(error => {
+        alert("Diagnostic Error: " + error.message);
+    });
+}
+
+// Modify the existing generatePOListingReport function to add better error handling
+function generatePOListingReport() {
+    const startDate = $('#poDateFrom').val();
+    const endDate = $('#poDateTo').val();
+    const supplierName = $('#poSupplier').val();
+    
+    // Get selected status values - keep this for future use
+    const selectedStatuses = [];
+    $('input[name="status"]:checked').each(function() {
+        selectedStatuses.push($(this).val());
+    });
+
+    if (!startDate || !endDate) {
+        alert("Start Date and End Date are required.");
+        return;
+    }
+
+    // Show loading indicator
+    document.getElementById("poPdfViewer").style.display = "none";
+    document.getElementById("poNoDataMessage").style.display = "flex";
+    document.getElementById("poNoDataMessage").innerHTML = '<h3 style="color: gray;">Loading report...</h3>';
+
+    const formData = new URLSearchParams();
+    formData.append("startDate", startDate);
+    formData.append("endDate", endDate);
+    formData.append("supplierName", supplierName);
+    
+    // We'll keep this for future enhancement
+    if (selectedStatuses.length > 0) {
+        selectedStatuses.forEach((status, index) => {
+            formData.append(`statuses[${index}]`, status);
+        });
+    }
+
+    console.log(`Submitting report request with: StartDate=${startDate}, EndDate=${endDate}, SupplierName=${supplierName}`);
+
+    fetch($('#GeneratePOReportUrl').val(), {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: formData
+    })
+    .then(async response => {
+        const contentType = response.headers.get("Content-Type");
+        console.log("Response content type:", contentType);
+
+        if (contentType === "application/pdf") {
+            const blob = await response.blob();
+            console.log(`Received PDF blob of size: ${blob.size} bytes`);
+            const blobUrl = URL.createObjectURL(blob);
+            document.getElementById("poPdfViewer").src = blobUrl;
+            document.getElementById("poPdfViewer").style.display = "block";
+            document.getElementById("poNoDataMessage").style.display = "none";
+        } else {
+            const errorText = await response.text();
+            console.error("Error response:", errorText);
+            
+            try {
+                const errorData = JSON.parse(errorText);
+                alert("Error: " + (errorData.message || "Unknown error"));
+            } catch (e) {
+                console.error("Failed to parse error response:", e);
+                alert("Error parsing response: " + errorText);
+            }
+
+            document.getElementById("poPdfViewer").src = "";
+            document.getElementById("poPdfViewer").style.display = "none";
+            document.getElementById("poNoDataMessage").innerHTML = '<h3 style="color: gray;">No Records Found</h3>';
+            document.getElementById("poNoDataMessage").style.display = "flex";
+        }
+    })
+    .catch(error => {
+        console.error("Fetch error:", error);
+        alert("Fetch Error: " + error.message);
+        document.getElementById("poPdfViewer").src = "";
+        document.getElementById("poPdfViewer").style.display = "none";
+        document.getElementById("poNoDataMessage").innerHTML = '<h3 style="color: gray;">No Records Found</h3>';
+        document.getElementById("poNoDataMessage").style.display = "flex";
+    });
+}
+
+    function resetPOForm() {
+        document.getElementById("poSupplier").value = "ALL";
+        document.getElementById("poDateFrom").value = "";
+        document.getElementById("poDateTo").value = "";
+
+        document.getElementById("poPdfViewer").src = "";
+        document.getElementById("poPdfViewer").style.display = "none";
+        document.getElementById("poNoDataMessage").style.display = "flex";
+    }
+</script>
+}

@@ -1,0 +1,693 @@
+﻿
+@{
+    ViewBag.Title = "Wastage Issues";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            @{
+                                if (ViewBag.CanCreate)
+                                {
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+
+                    <div class="col-lg-4 col-md-9 col-sm-9 input-group">
+                        <select class="form-control  kt-select2 form-control-sm" id="cmbDepartment">
+                            <option value="all">Select Issue Location</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(function () {
+            let realData = [];
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            bindDepartmentList();
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "InternalOrders")"
+            });
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+           
+
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            loadRealData().then(function () {
+                bindDataGrid();
+            });
+
+            $("#btnView").on("click", function () {
+                loadRealData().then(function () {
+                    filterDataByComboBoxes();
+                    bindDataGrid();
+                });
+            });
+
+            function loadRealData() {
+                console.log("Load Real Data:", realData);
+                return $.ajax({
+                    url: apiUrl + "Inventory/InternalOrders?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    method: "GET",
+                    success: function (result) {
+                        // Map the API response
+                        console.log("Result:", result);
+                        realData = result;
+                        console.log("Mapped:", realData);
+                        // Filter data based on status
+                    },
+                    error: function (e) {
+                        console.log("Error loading data:", e.responseText);
+                        realData = [];
+                    }
+                });
+            }
+
+            function bindDataGrid() {
+
+                console.log("Bind Data Grid:", realData);
+                let $gridContainer = $("#gridContainer");
+
+                if ($gridContainer.hasClass("dx-widget")) {
+                    let gridInstance = $gridContainer.dxDataGrid("instance");
+                    if (gridInstance) {
+                        gridInstance.option("dataSource", realData);
+                        //applyHeaderStyling(); // Apply styling when data changes
+                        return;
+                    }
+                }
+
+                console.log("Data Grid:", realData);
+
+                $gridContainer.dxDataGrid({
+                    dataSource: realData,
+                    key: "internalOrderId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            caption: "WIN Number",
+                            width: 100,
+                        },
+                        {
+                            dataField: "docDate",
+                            caption: "Date",
+                            dataType: "date",
+                            width: 125,
+                            format: "yyyy-MM-dd"
+                        },
+                        {
+                            dataField: "departmentName",
+                            caption: "Issue Location",
+                            width: 175,
+                        },
+                        {
+                            dataField: "remarks",
+                            caption: "Total",
+                            width: 150,
+                        },
+                        {
+                            dataField: "employeeName",
+                            caption: "Created By",
+                            width: 350,
+                        },
+                        //{
+                        //    dataField: "requestReasonName",
+                        //},
+
+                        //{
+                        //    dataField: "submittedDate",
+                        //    dataType: "date",
+                        //    width: 100,
+                        //    format: "yyyy-MM-dd",
+                        //    cellTemplate: function (container, options) {
+                        //        let submittedDate = options.value || options.data.expiryDate;
+                        //
+                        //       if (submittedDate) {
+                        //            container.text(getFormattedDate(submittedDate));
+                        //        }
+                        //    }
+                       // },
+                       // {
+                       //     dataField: "statusName",
+                       //     caption: "Status",
+                       //     alignment: "center",
+                       //     cellTemplate: function (container, options) {
+                       //         var html = "";
+                        //
+                        //        if (options.data.statusEnum != null) {
+                        //            var status = {
+                        //                1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                        //                2: { 'title': 'Submitted', 'class': ' kt-badge--primary' },
+                        //                3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                         //               5: { 'title': 'Converted', 'class': 'kt-badge--brand' },
+                         //           };
+                         //
+                         //           var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                         //       }
+                         //       else {
+                         //           html = "";
+                        //        }
+        //
+                       //         container.html(html);
+                        //    }
+                      //  },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 150,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+
+                                if (options.data.statusEnum == 3) {
+                                    var status = {
+                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                        2: { 'title': 'Submitted', 'class': ' kt-badge--primary' },
+                                        3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                        5: { 'title': 'Converted', 'class': 'kt-badge--brand' },
+                                    };
+
+                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+
+
+                                    container.html(html);
+                                }
+
+                                if (options.data.statusEnum == 1) {
+
+                                    @*if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "InternalOrders")/" + options.data.internalOrderId
+                                            }
+                                        }).appendTo(container);*@
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Submit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitInternalOrder(options.data.internalOrderId);
+                                            }
+                                        }).appendTo(container);
+                                    
+
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Cancel",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cancelInternalOrder(options.data.internalOrderId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum == 2) {
+                                    //if (options.data.typeEnum == 1) {
+                                    //    $("<div class='ml-2'/>").dxButton({
+                                    //        icon: "la la-arrow-circle-right",
+                                    //        type: "normal",
+                                    //        hint: "Send to Production Plan",
+                                    //        elementAttr: {
+                                    //            class: "btn btn-xs"
+                                    //        },
+                                    //        onClick: function (e) {
+                                    //            sendToProductionPlan(options.data.internalOrderId);
+                                    //        }
+                                    //    }).appendTo(container);
+                                    //} else if (options.data.typeEnum == 2 || options.data.typeEnum == 3) {
+                                    //    $("<div class='ml-2'/>").dxButton({
+                                    //        icon: "la la-arrow-circle-right",
+                                    //        type: "normal",
+                                    //        hint: "Convert to Production Plan",
+                                    //        elementAttr: {
+                                    //            class: "btn btn-xs"
+                                    //        },
+                                    //        onClick: function (e) {
+                                    //            convertSemiFinishedInternalOrderToProductionPlan(options.data.internalOrderId);
+                                    //        }
+                                    //    }).appendTo(container);
+                                    //}
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-bars",
+                                        type: "normal",
+                                        hint: "Details",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "InternalOrders")/" + options.data.internalOrderId
+                                        }
+                                    }).appendTo(container);
+
+                                    
+                                }
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template: function (container, options) {
+                            $("<div>")
+                                .dxDataGrid({
+                                    dataSource: apiUrl + "Inventory/InternalOrderLines/" + options.key.internalOrderId + "/company/" + defaultCompanyId,
+                                    allowColumnReordering: true,
+                                    allowColumnResizing: true,
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showBorders: true,
+                                    onContentReady: function () {
+                                        $(".dx-datagrid-table").addClass("table");
+                                        $(".dx-header-row").addClass("table-active");
+                                    },
+
+                                    columns: [
+                                        {
+                                            dataField: "productName"
+                                        },
+                                        //{
+                                        //    dataField: "batchNumber",
+                                        //},
+                                        //{
+                                        //    dataField: "billOfMaterialName",
+                                        //    caption: "BOM"
+                                        //},
+                                        //{
+                                        //    dataField: "baseUnitOfMeasureName"
+                                        //},
+                                        {
+                                            dataField: "docUnitOfMeasureName",
+                                        },
+                                        {
+                                            dataField: "warehouseName",
+                                        },
+                                        {
+                                            dataField: "quantity",
+                                            format: "#,##0"
+                                        },
+                                        {
+                                            dataField: "balanceQuantity",
+                                            caption: "Unit Price",
+                                            format: "#,##0"
+                                        },
+                                        {
+                                            dataField: "remarks",
+                                            caption: "Total"
+                                        },
+                                        //{
+                                        //    dataField: "allowStockAllocation",
+                                        //}
+                                    ],
+                                    paging: {
+                                        pageSize: 10
+                                    },
+                                    pager: {
+                                        showPageSizeSelector: true,
+                                        allowedPageSizes: [10, 20],
+                                        showInfo: true
+                                    },
+                                    groupPanel: {
+                                        visible: true
+                                    },
+                                    searchPanel: {
+                                        visible: false
+                                    },
+                                    filterRow: {
+                                        visible: true
+                                    },
+                                }).appendTo(container);
+                        }
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Internal Orders",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+
+            function cancelInternalOrder(internalOrderId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The wastage issue note will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Inventory/InternalOrders/" + internalOrderId + "/User/" + loggedInUserId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Record cancelled.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                loadRealData().then(function () {
+                                    filterDataByComboBoxes();
+                                    bindDataGrid();
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitInternalOrder(internalOrderId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The wastage issue note will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            internalOrderId: internalOrderId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/InternalOrders/",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                loadRealData().then(function () {
+                                    filterDataByComboBoxes();
+                                    bindDataGrid();
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function sendToProductionPlan(internalOrderId) {
+                $.ajax({
+                    url: `${apiUrl}Inventory/InternalOrderLines/${internalOrderId}/company/${defaultCompanyId}`,
+                    method: "GET",
+                    success: function (internalOrderLines) {
+                        if (internalOrderLines.length == 0) {
+                            toastr.error("Cannot convert without lines.");
+                            return;
+                        }
+
+                        let internalOrderLineIds = internalOrderLines = internalOrderLines.map(li => li.internalOrderLineId);
+
+                        window.location = "@Url.Action("ManualPlan", "ProductionPlan")?salesOrderlines=" + internalOrderLineIds.join(',') + "&docTypeEnum=" + 26; // internal order
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDepartmentList() {
+                //let employeeId = parseInt($("#cmbEmployee").val());
+
+                //$("#cmbDepartment").empty();
+                //$("#cmbDepartment").append(
+                //    $("<option></option>").val("").html("Select an option")
+                //);
+
+                //if (isNaN(employeeId))
+                //    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        console.log("Departments bound");
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        //if (vm.internalOrderId == 0)
+                        //    bindDefaultDepartment();
+                        //else
+                        //    $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function filterDataByComboBoxes() {
+                let locationFilter = $("#cmbDepartment option:selected").text();
+                console.log("loc fil:", locationFilter);
+                if (locationFilter !== "Select Issue Location") {
+                    realData = realData.filter(item => item.departmentName == locationFilter);
+                }
+                console.log("combo:", realData);
+            }
+
+            function convertSemiFinishedInternalOrderToProductionPlan(internalOrderId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The internal Order will be converted to a production plan!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            internalOrderId: internalOrderId,
+                            modifiedUserId: loggedInUserId,
+                            action: "convert"
+                        };
+
+                        $.ajax({
+                            url: `${apiUrl}Inventory/InternalOrders/`,
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record converted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+        });
+    </script>
+}

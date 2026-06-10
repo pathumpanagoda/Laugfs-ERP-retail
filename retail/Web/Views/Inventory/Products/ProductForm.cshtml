@@ -1,0 +1,1668 @@
+﻿﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Products")' class="kt-subheader__breadcrumbs-link">
+                        Items
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Item Details
+                            </h3>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="productForm">
+                        <div class="kt-portlet__body">
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="cmbCategory">Category </label> <span class="require">*</span>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbCategory">
+                                        <option value="">Select an option</option>                                        
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>Item Code </label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm" id="txtCode" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="txtDescription">Item Description </label> <span class="require">*</span>
+                                    <input type="text" id="txtDescription" class="form-control form-control-sm">
+
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="cmbSupplier">Main Supplier</label>
+                                    <select id="cmbSupplier" for="cmbSupplier" class="form-control kt-select2 form-control-sm" multiple>
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="cmbUOM">Base UoM </label> <span class="require" id="defaultUOMRequiredSpan">*</span>
+                                    <select id="cmbUOM" class="form-control kt-select2 form-control-sm">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="erpCode">SAP Code </label>
+                                    <input type="text" id="erpCode"class="form-control form-control-sm" />
+                                </div>
+                                @*<div class="col-lg-6">
+                                    <label for="cmbBrand">Brand</label>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbBrand">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>*@
+                                                        @*<div class="col-lg-6">
+                                    <label for="cmbCostingMethod">Costing Method </label> <span class="require">*</span>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbCostingMethod">
+                                        <option value="">Select an option</option>
+                                        <option value="1">FIFO</option>
+                                        <option value="2">LIFO</option>
+                                        <option value="3">Weighted Average</option>
+                                    </select>
+                                </div>*@
+                            </div>
+                            @*<div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel1">Level 1 </label> <span class="require" id="lvl1RequiredSpan">*</span>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel1">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel2">Level 2 </label> <span class="require" id="lvl2RequiredSpan">*</span>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel2">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel3">Level 3</label>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel3">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel4">Level 4</label>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel4">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel5">Level 5</label>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel5">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="cmbLevel6">Level 6</label>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbLevel6">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="cmbNature">Product Nature </label> <span class="require">*</span>
+                                        <select class="form-control  kt-select2 form-control-sm" id="cmbNature">
+                                            <option value="">Select an option</option>
+                                            <option value="1">General</option>
+                                            <option value="2">Batch</option>
+                                            <option value="3">Serial</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label></label>
+                                        <div id="serialBatchCheck" style="display:none">
+                                            <div class="kt-radio-inline">
+                                                <label class="kt-radio">
+                                                    <input type="radio" name="radioSerialBatchCheck" id="radioSerialBatchCheck1"> Dispatch Only
+                                                    <span></span>
+                                                </label>
+                                                <label class="kt-radio">
+                                                    <input type="radio" name="radioSerialBatchCheck" id="radioSerialBatchCheck2"> Receipt & Dispatch
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+                        <div class="form-group row">
+                            @*<div class="col-lg-6">
+                                <label for="cmbStockManagementMethod">Stock Management Method </label> <span class="require">*</span>
+                                <select class="form-control  kt-select2 form-control-sm" id="cmbStockManagementMethod">
+                                    <option value="">Select an option</option>
+                                    <option value="1">General</option>
+                                    <option value="2">Lot</option>
+                                </select>
+                            </div>*@
+                            <div class="col-lg-6">
+                                <label for="txtExtendedDescription">Extended Description</label>
+                                <textarea type="text" id="txtExtendedDescription" class="form-control form-control-sm" maxlength="200"></textarea>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="txtExtendedDescription">Average Weight</label>
+                                <input type="number" id="txtAvgWeight" class="form-control form-control-sm" value="0">
+                            </div>
+                            @*<div class="col-lg-6">
+                                <label for="cmbDefaultWarehouse">Default Warehouse</label>
+                                <select class="form-control  kt-select2 form-control-sm" id="cmbDefaultWarehouse">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>*@
+                        </div>
+                            @*<div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="txtMaximumLevel">Maximum Level</label>
+                                        <input type="number" id="txtMaximumLevel" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="txtSafetyLevel">Safety Level</label>
+                                        <input type="number" id="txtSafetyLevel" class="form-control form-control-sm">
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="txtReorderLevel">Reorder Level</label>
+                                    <input type="number" id="txtReorderLevel" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="txtReorderQuantity">Reorder Quantity</label>
+                                    <input type="number" id="txtReorderQuantity" class="form-control form-control-sm">
+                                </div>
+                            </div>*@
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="txtBufferStock">MBQ</label>
+                                    <input type="text" id="txtBufferStock" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="txtLeadTime">Lead Time (Days)</label>
+                                    <input type="text" id="txtLeadTime" class="form-control form-control-sm">
+                                </div>
+                            </div>
+                            @*<div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="txtToleranceForGRN">Tolerance For GRN</label>
+                                        <input type="text" id="txtToleranceForGRN" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="txtHSCode">HS Code</label>
+                                        <input type="text" id="txtHSCode" class="form-control form-control-sm">
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="cmbMovementMethod">Movement Method </label> <span class="require">*</span>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbMovementMethod">
+                                        <option value="">Select an option</option>
+                                        <option value="1">FIFO</option>
+                                        <option value="2">FEFO</option>
+                                        <option value="3">LIFO</option>
+                                        <option value="4">Specific</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="cmbBrand">Brand</label>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbBrand">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                            </div>*@
+                            <!--<div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="txtExtendedDescription">Extended Description</label>
+                                    <textarea type="text" id="txtExtendedDescription" class="form-control form-control-sm" maxlength="200"></textarea>
+                                </div>-->
+                            @*<div class="col-lg-6">
+                                    <label for="txtRegistrationName">Registration Name</label> <span class="require">*</span>
+                                    <input type="text" id="txtRegistrationName" class="form-control form-control-sm">
+                                </div>*@
+                            <!--</div>-->
+                            @*<div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="txtExtendedDescription">Average Weight</label>
+                                    <input type="number" id="txtAvgWeight" class="form-control form-control-sm" value="0">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="cmbProductType">Item Type</label>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbProductType">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                            </div>*@
+                            <div class="form-group row">
+                                @*<div class="col-lg-6">
+                                        <label>License Type</label>
+                                        <div class="kt-checkbox-inline">
+                                            <div class="kt-checkbox">
+                                                <label class="kt-checkbox" for="chkLicenseCheck">
+                                                    <input type="checkbox" id="chkLicenseCheck"> Licenced Product
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                            <div class="kt-checkbox">
+                                                <label class="kt-checkbox" for="chkRegisteredProduct">
+                                                    <input type="checkbox" id="chkRegisteredProduct"> Registered Product
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                            <div class="kt-checkbox">
+                                                <label class="kt-checkbox" for="chkNonLicenceProduct">
+                                                    <input type="checkbox" id="chkNonLicenceProduct"> Non Licenced Product
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>*@
+                                <div class="col-lg-6">
+                                    <label class="kt-checkbox" for="chkManufacturedProduct">
+                                        <input type="checkbox" id="chkManufacturedProduct"> Manufactured Product
+                                        <span></span>
+                                    </label>
+                                </div>
+                                @*<div class="col-lg-6">
+                                        <label for="txtHSCode">HS Code</label>
+                                        <input type="text" id="txtHSCode" class="form-control form-control-sm">
+                                    </div>*@
+                            </div>
+                            @*<div class="form-group">
+                                    <div class="col-lg-6">
+                                        <div class="kt-checkbox-list">
+                                            <label class="kt-checkbox" for="chkGRNQualityCheck">
+                                                <input type="checkbox" id="chkGRNQualityCheck"> Disable GRN Quality Check
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>*@
+                            <input id="hiddenCreationDate" type="hidden" />
+                            <input id="hiddenProductCode" value="0" type="hidden" />
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="display:none">
+            <div class="col-md-6">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Map Secondary Units of Measures
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex justify-content-end">
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="gridContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Modal-->
+                    <div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="formModalLabel">New Unit Of Measure</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <input id="hiddenId" value="0" type="hidden" />
+                                    <input id="hiddenCreationDate" type="hidden" />
+                                    <div class="form-group">
+                                        <label for="cmbUOMSecondary">Secondary Unit of Measure </label> <span class="require">*</span>
+                                        <select id="cmbUOMSecondary" class="form-control kt-select2 form-control-sm">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="txtConversion" class="form-control-label">Conversion</label>
+                                        <input type="number" class="form-control form-control-sm" value="1" id="txtConversion">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" id="btnUOMSave" class="btn btn-primary">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end::Modal-->
+                </div>
+            </div>
+            <!-- begin:Packing Method -->
+            <div class="col-md-6">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Map Packing Methods
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex justify-content-end">
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewPackingMethod">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="gridContainerPackingMethod" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Modal-->
+                    <div class="modal fade" id="formPackingMethodModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="formPackingMethodModalLabel">New Packing Method</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <input id="hiddenProductPackingMethodId" value="0" type="hidden" />
+                                    <div class="form-group">
+                                        <label for="cmbPackingMethod">Packing Method </label> <span class="require">*</span>
+                                        <select id="cmbPackingMethod" class="form-control kt-select2 form-control-sm">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="txtUnitQty" class="form-control-label">Quantity</label>
+                                        <input type="number" class="form-control form-control-sm" value="1" id="txtUnitQty">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" id="btnPackingMethodSave" class="btn btn-primary">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end::Modal-->
+                </div>
+            </div>
+            <!-- end::Packing Method -->
+        </div>
+    </div>
+
+
+    @section scripts{
+        <script>
+                $(function () {
+                    const selectedProductId = @ViewBag.SelectedProductId;
+                    const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+                    const modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                    let newProductId = 0;
+                    //let productId = $("#hiddenProductId").val();
+                    // console.log($("#hiddenProductId").val());
+                    if (selectedProductId != undefined || selectedProductId > 0) {
+                        newProductId = selectedProductId;
+                    }
+
+
+                    bindUOMGrid(newProductId);
+                    bindProductPackingGrid(newProductId);
+                    bindPackingMethodList();
+                    bindCategoryList();
+
+                    let hasChildrens = true;
+                    let levelEnum = 1;
+                    let products;
+
+                    if (selectedProductId > 0) {
+                        $("#cmbCostingMethod").prop("disabled", true);
+                        $("#cmbMovementMethod").prop("disabled", true);
+                        initControls();
+                        $("#txtCode").attr("disabled", true);
+                        $("#cmbCategory").attr("disabled", true);
+                    } else {
+                        bindByParent(0, 1);
+                        bindUnitOfMesureList();
+                        bindWarehouseList();
+                        bindSupplierList();
+                        bindProductBrandList();
+                        bindProductTypeList();
+                        bindCategoryList();
+                    }
+
+                    function initControls() {
+                        $.ajax({
+                            url: apiUrl + `Inventory/Products/${selectedProductId}`,
+                            method: "GET",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                //console.log(data);
+                                products = data;
+
+                                $("#txtDescription").val(data.productDescription);
+                                $("#txtCode").val(data.productCode);
+                                $("#cmbCategory").val(data.categoryId).change();
+                                $("#cmbCostingMethod").val(data.costingMethodEnum).change();
+                                $("#cmbMovementMethod").val(data.movementMethodEnum).change();
+                                $("#cmbStockManagementMethod").val(data.stockManagementMethodEnum).change();
+                                $("#cmbDefaultWarehouse").val(data.defaultWarehouseId).change();
+                                $("#cmbNature").val(data.natureEnum).change();
+                                $("#txtMaximumLevel").val(data.maximumLevel);
+                                $("#txtSafetyLevel").val(data.safetyLevel);
+                                $("#txtReorderLevel").val(data.reorderLevel);
+                                $("#txtReorderQuantity").val(data.reorderQuantity);
+                                $("#txtBufferStock").val(data.bufferStock);
+                                $("#txtLeadTime").val(data.leadDays);
+                                $("#txtHSCode").val(data.hscode);
+                                $("#txtToleranceForGRN").val(data.tolerance);
+                                $("#chkGRNQualityCheck").prop('checked', data.isGrnquality);
+                                $("#chkManufacturedProduct").prop('checked', data.isManufacturedProduct);
+                                $("#hiddenCreationDate").val(data.creationDate);
+                                //$("#hiddenProductCode").val(data.productCode);
+                                $("#txtExtendedDescription").val(data.extendedDescription);
+                                $("#txtRegistrationName").val(data.registrationName);
+                                $("#txtAvgWeight").val(data.averageWeight);
+                                $("#erpCode").val(data.erpCode);
+
+                                //if (data.categoryId == 6)
+                                //    $("#cmbNature").prop('disabled', disabled);
+
+                                if (data.categoryId == 6)
+                                    $("#cmbNature").prop('disabled', true);
+
+                                if (data.movementMethodEnum == 4) {
+                                    if (data.serialBatchCheckEnum == 1)
+                                        $("#radioSerialBatchCheck1").prop("checked", true);
+                                    else if (data.serialBatchCheckEnum == 2)
+                                        $("#radioSerialBatchCheck2").prop("checked", true);
+                                }
+
+                                if (data.licenseTypeEnum == 1) {
+                                    $("#chkLicenseCheck").prop("checked", true);
+                                }
+                                else if (data.licenseTypeEnum == 2) {
+                                    $("#chkRegisteredProduct").prop("checked", true);
+                                }
+                                else if (data.licenseTypeEnum == 3) {
+                                    $("#chkNonLicenceProduct").prop("checked", true);
+                                }
+                                else if (data.licenseTypeEnum == 4) {
+                                    $("#chkLicenseCheck").prop("checked", true);
+                                    $("#chkRegisteredProduct").prop("checked", true);
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }, complete: function () {
+                                bindByParent(0, 1);
+                                bindUnitOfMesureList();
+                                bindSupplierList();
+                                bindWarehouseList();
+                                bindProductBrandList();
+                                bindProductTypeList();
+                                bindCategoryList();
+                            }
+                        });
+                    }
+
+                    // #region Hierarchy DropDowns
+                    $("#cmbLevel1").on("change", function () {
+                        resetControls($("#cmbLevel1").val(), [2, 3, 4, 5, 6]);
+                    });
+
+                    $("#cmbLevel2").on("change", function () {
+                        resetControls($("#cmbLevel2").val(), [3, 4, 5, 6]);
+                    });
+                    $("#cmbLevel3").on("change", function () {
+                        resetControls($("#cmbLevel3").val(), [4, 5, 6]);
+                    });
+
+                    $("#cmbLevel4").on("change", function () {
+                        resetControls($("#cmbLevel4").val(), [5, 6]);
+                    });
+
+                    $("#cmbLevel5").on("change", function () {
+                        resetControls($("#cmbLevel5").val(), [6]);
+                    });
+
+                    $("#cmbLevel6").on("change", function () {
+                        resetControls($("#cmbLevel6").val(), []);
+                    });
+
+                    // #region disable controllers if product category is a service
+
+                    $("#cmbCategory").on("change", function () {
+                        let categoryId = parseInt($("#cmbCategory").val());
+
+                        if (categoryId == 1 || categoryId == 2 || categoryId == 8) {
+                            $("#dvCode").show();
+
+                            changeStatusOfControllers(false);
+                            $("#txtRegistrationName").attr("disabled", false);
+                        }
+                        else {
+                            $("#dvCode").hide();
+
+                            if (isServiceCategory(categoryId))
+                                changeStatusOfControllers(true);
+                            else
+                                changeStatusOfControllers(false);
+
+                            if (categoryId == 3) {
+                                $("#txtRegistrationName").attr("disabled", true);
+                            }
+                            else {
+                                $("#txtRegistrationName").attr("disabled", false);
+                            }
+                        }
+                    });
+
+                    function resetControls(parentControllerValue, arrLevel) {
+                        levelEnum = 1;
+                        hasChildrens = true;
+
+                        if (!parentControllerValue) {
+                            arrLevel.forEach(function (item, index) {
+                                let controllerId = "#cmbLevel" + item;
+
+                                $(controllerId).empty();
+                                $(controllerId).append(
+                                    $("<option></option>").val("").html("Select an option")
+                                );
+                            });
+                        } else {
+                            bindByParent(parentControllerValue, arrLevel[0]);
+                        }
+                    }
+
+                    function bindByParent(parentId, level) {
+                        let controllerId = "#cmbLevel" + level;
+                        $(controllerId).empty();
+                        $(controllerId).append(
+                            $("<option></option>").val("").html("Select an option")
+                        );
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductHierarchy/Parent/" + parentId + "/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                hasChildrens = result.data.length ? true : false;
+                                levelEnum = level;
+                                let isHierarchyIdExists = false;
+
+                                $.each(result.data, function (index, item) {
+                                    $(controllerId).append(
+                                        $("<option></option>").val(item.productHierarchyId).html(item.description)
+                                    );
+
+                                    if (selectedProductId > 0 && item.productHierarchyId == products[`productHierarchyId${level}`])
+                                        isHierarchyIdExists = true;
+                                });
+
+                                if (selectedProductId > 0 && isHierarchyIdExists)
+                                    $(controllerId).val(products[`productHierarchyId${level}`]).change();
+                                else
+                                    $(controllerId).val("");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    }
+                    // #endregion
+
+                    $("#cmbNature").on("change", function () {
+                        // visible check boxes for serial movement method
+                        if ($("#cmbNature").val() == 2 || $("#cmbNature").val() == 3) {
+                            $('#serialBatchCheck').show();
+
+                            if (selectedProductId)
+                                $('input[name=radioSerialBatchCheck]').attr("disabled", true);
+                        }
+                        else
+                            $('#serialBatchCheck').hide();
+
+                    });
+
+                    function changeStatusOfControllers(disabled) {
+                        if (disabled) {
+                            $("#cmbNature").val(1).change();
+                            $("#cmbCostingMethod").val("").change();
+                            $("#cmbMovementMethod").val("").change();
+                            $("#cmbStockManagementMethod").val("").change();
+                            $("#cmbDefaultWarehouse").val("").change();
+                            $("#txtMaximumLevel").val("");
+                            $("#txtSafetyLevel").val("");
+                            $("#txtReorderLevel").val("");
+                            $("#txtReorderQuantity").val("");
+                            $("#txtBufferStock").val("");
+                            $("#txtToleranceForGRN").val("");
+                            $("#txtRegistrationName").val("");
+                            $("#chkGRNQualityCheck").prop('checked', false);
+                            $("#chkManufacturedProduct").prop('checked', false);
+                            $("#lvl1RequiredSpan").hide();
+                            $("#lvl2RequiredSpan").hide();
+                            $("#defaultUOMRequiredSpan").hide();
+                        }
+                        else {
+                            $("#lvl1RequiredSpan").show();
+                            $("#lvl2RequiredSpan").show();
+                            $("#defaultUOMRequiredSpan").show();
+                        }
+
+                        $("#cmbNature").prop('disabled', disabled);
+                        $("#cmbCostingMethod").prop('disabled', disabled);
+                        $("#cmbMovementMethod").prop('disabled', disabled);
+                        $("#cmbStockManagementMethod").prop('disabled', disabled);
+                        $("#cmbDefaultWarehouse").prop('disabled', disabled);
+                        $("#txtMaximumLevel").prop('disabled', disabled);
+                        $("#txtSafetyLevel").prop('disabled', disabled);
+                        $("#txtReorderLevel").prop('disabled', disabled);
+                        $("#txtReorderQuantity").prop('disabled', disabled);
+                        $("#txtBufferStock").prop('disabled', disabled);
+                        $("#txtToleranceForGRN").prop('disabled', disabled);
+                        $("#chkGRNQualityCheck").prop('disabled', disabled);
+                        //$("#chkManufacturedProduct").prop('disabled', disabled);
+                        //$("#txtRegistrationName").prop('disabled', disabled);
+                    }
+                    // #endregion
+
+
+                    //console.log("url :", apiUrl + "Procurement/Supplier/QualifiedShortList/Company/" + defaultCompanyId);
+
+                    function bindSupplierList() {
+                        $.ajax({
+                            url: apiUrl + "Procurement/Supplier/QualifiedShortList/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbSupplier").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                let arrSuppliers = [];
+
+                                if (selectedProductId > 0) {
+                                    products.supplierProducts.forEach(function (item) {
+                                        arrSuppliers.push(item.supplierId);
+                                    });
+
+                                    $("#cmbSupplier").val(arrSuppliers).change();
+                                }
+                            }
+                        });
+                    }
+
+
+
+                    //Category List
+
+
+                    function bindCategoryList() {
+                        //let employeeId = parseInt($("#cmbEmployee").val());
+                        let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+                        $("#cmbCategory").empty();
+                        //$("#cmbDepartment").append(
+                        //    $("<option></option>").val("All").html("All")
+                        //);
+
+                        //if (isNaN(employeeId))
+                        //    return;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductHierarchy/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result.data, function (index, item) {
+                                    $("#cmbCategory").append(
+                                        $("<option></option>").val(item.productHierarchyId).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                                toastr.error("Error at Binding Categories");
+                            }
+                        });
+                    }
+
+                    //End Category List
+
+                    function bindWarehouseList() {
+                        $.ajax({
+                            url: apiUrl + "Inventory/Warehouses/ShortList/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbDefaultWarehouse").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                if (selectedProductId > 0)
+                                    $("#cmbDefaultWarehouse").val(products.defaultWarehouseId);
+                            }
+                        });
+                    }
+
+                    function bindUnitOfMesureList() {
+                        $.ajax({
+                            url: apiUrl + "Inventory/UnitOfMeasures/ShortList/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbUOM").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                    $("#cmbSecondaryUOM").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                if (selectedProductId > 0) {
+                                    $("#cmbUOM").val(products.defaultUnitOfMeasureId).change();
+                                    $("#cmbUOM").attr("disabled", true);
+                                    bindSecondaryUnitOfMesureList($("#cmbUOM").val());
+                                }
+                            }
+                        });
+                    }
+
+                    function bindSecondaryUnitOfMesureList(uomId) {
+                        $("#cmbUOMSecondary").empty();
+                        $("#cmbUOMSecondary").append(
+                            $("<option></option>").val("").html("Select an option")
+                        );
+                        $.ajax({
+                            url: apiUrl + "Inventory/UnitOfMeasures/ShortList/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    //if (uomId != item.id) {//because of default UOM saved to ProductsUOMs table.
+
+                                    //}
+                                    $("#cmbUOMSecondary").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    }
+
+                    function bindProductBrandList() {
+                        $.ajax({
+                            url: apiUrl + "Common/SupportData/ShortList/12/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbBrand").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                if (selectedProductId > 0)
+                                    $("#cmbBrand").val(products.brandId).change();
+                            }
+                        });
+                    }
+
+                    function bindProductTypeList() {
+                        $.ajax({
+                            url: apiUrl + "Common/SupportData/ShortList/46/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbProductType").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                if (selectedProductId > 0)
+                                    $("#cmbProductType").val(products.productTypeId).change();
+                            }
+                        });
+                    }
+
+                    $("#btnSave").on("click", function () {
+                        let productId = parseInt(selectedProductId);
+                        let categoryId = parseInt($("#cmbCategory").val());
+                        let productCode = $("#txtCode").val();                        
+
+                        //if (categoryId == 1 || categoryId == 2 || categoryId == 8) {
+                        //    productCode = $("#txtCode").val();
+
+                        //    if (productCode.length < 1) {
+                        //        toastr.error("Please enter a valid code.");
+                        //    return;
+                        //    };
+
+                        //} else {
+                        //    productCode = $("#hiddenProductCode").val();
+                        //}
+
+                        if (newProductId > 0)
+                            productId = newProductId;
+                        let supplierProducts = [];
+                        let companyId = defaultCompanyId;
+                        let licenseTypeEnum = 0;
+
+                        let productDescription = $("#txtDescription").val();
+                        let defaultUnitOfMeasureId = parseInt($("#cmbUOM").val());
+                        let secondoryUnitOfMeasureId = $("#cmbSecondaryUOM").val();
+                        let costingMethodEnum = parseInt($("#cmbCostingMethod").val());
+                        let productHierarchyId1 = parseInt($("#cmbLevel1").val());
+                        let productHierarchyId2 = parseInt($("#cmbLevel2").val());
+                        let productHierarchyId3 = parseInt($("#cmbLevel3").val());
+                        let productHierarchyId4 = parseInt($("#cmbLevel4").val());
+                        let productHierarchyId5 = parseInt($("#cmbLevel5").val());
+                        let productHierarchyId6 = parseInt($("#cmbLevel6").val());
+                        let movementMethodEnum = parseInt($("#cmbMovementMethod").val());
+                        let natureEnum = parseInt($("#cmbNature").val());
+                        let defaultWarehouseId = parseInt($("#cmbDefaultWarehouse").val());
+                        let maximumLevel = parseInt($("#txtMaximumLevel").val());
+                        let safetyLevel = parseInt($("#txtSafetyLevel").val());
+                        let reorderLevel = parseInt($("#txtReorderLevel").val());
+                        let reorderQuantity = parseInt($("#txtReorderQuantity").val());
+                        let bufferStock = parseInt($("#txtBufferStock").val());
+                        let leadDays = parseInt($("#txtLeadTime").val());
+                        let tolerance = parseFloat($("#txtToleranceForGRN").val());
+                        let hsCode = $("#txtHSCode").val();
+                        let registrationName = $("#txtRegistrationName").val();
+                        let isGrnquality = $("#chkGRNQualityCheck").is(':checked');
+                        let isManufacturedProduct = $("#chkManufacturedProduct").is(':checked');
+                        let brandId = parseInt($("#cmbBrand").val()) || null;
+                        let productTypeId = parseInt($("#cmbProductType").val()) || null;
+                        let creationDate = $("#hiddenCreationDate").val() || null;
+                        let suppliers = $("#cmbSupplier").val();
+                        let extendedDescription = $("#txtExtendedDescription").val() || null;
+                        let averageWeight = parseFloat($("#txtAvgWeight").val());
+                        let serialBatchCheckEnum = null;
+                        let erpCode = $("#erpCode").val() || null;
+
+
+                        let isLicensed = $("#chkLicenseCheck").is(':checked');
+                        let isRegistered = $("#chkRegisteredProduct").is(':checked');
+                        let isNonLicenced = $("#chkNonLicenceProduct").is(':checked');
+
+                        if (isLicensed) {
+                            licenseTypeEnum = 1;
+                        }
+                        if (isRegistered) {
+                            licenseTypeEnum = 2;
+                        }
+                        if (isNonLicenced) {
+                            licenseTypeEnum = 3;
+                        }
+                        if (isLicensed && isRegistered) {
+                            licenseTypeEnum = 4;
+                        }
+                        if (isLicensed && isNonLicenced) {
+                            toastr.error("Please Select Valid License Types");
+                            return;
+                        }
+                        if (isRegistered && isNonLicenced) {
+                            toastr.error("Please Select Valid License Types");
+                            return;
+                        }
+
+                        if (selectedProductId == 0)
+                            serialBatchCheckEnum = $('#radioSerialBatchCheck1').is(':checked') ? 1 : $('#radioSerialBatchCheck2').is(':checked') ? 2 : null;
+                        else
+                            serialBatchCheckEnum = products.serialBatchCheckEnum;
+
+                        let stockManagementMethodEnum = parseInt($("#cmbStockManagementMethod").val());
+
+                        // #region validations
+                        if (!productDescription) {
+                            toastr.error("Product description field is required.");
+                            return;
+                        }
+
+                        //if (!registrationName && !isServiceCategory(categoryId) && categoryId != 3) {
+                        //    toastr.error("Registration Name field is required.");
+                        //    return;
+                        //}
+
+                        //if (!suppliers.length) {
+                        //    toastr.error("Please select qualified supplier.");
+                        //    return;
+                        //}
+
+                        if (!defaultUnitOfMeasureId && !isServiceCategory(categoryId)) {
+                            toastr.error("Please select the base unit of measure.");
+                            return;
+                        }
+
+                        //if (secondoryUnitOfMeasureId == defaultUnitOfMeasureId) {
+                        //    toastr.error("Default measurement and secondary measurements cannot be same.");
+                        //    return;
+                        //}
+
+                        if (!categoryId) {
+                            toastr.error("Please select a category.");
+                            return;
+                        }
+
+                        //if (!costingMethodEnum && !isServiceCategory(categoryId)) {
+                        //    toastr.error("Please select a costing method.");
+                        //    return;
+                        //}
+
+                        //if (hasChildrens && categoryId != 6) {
+                        //    toastr.error(`Please select a level ${levelEnum}.`);
+                        //    return;
+                        //}
+
+                        //if (!movementMethodEnum && !isServiceCategory(categoryId)) {
+                        //    toastr.error("Please select a movement method.");
+                        //    return;
+                        //}
+
+                        //if (movementMethodEnum == 4 && !$('#radioSerialBatchCheck1').is(':checked') && !$('#radioSerialBatchCheck2').is(':checked')) {
+                        //    toastr.error("Please check serial batch.");
+                        //    return;
+                        //}
+
+                        //if (!natureEnum) {
+                        //    toastr.error("Please select a product nature.");
+                        //    return;
+                        //}
+
+                        bindSecondaryUnitOfMesureList(defaultUnitOfMeasureId);
+                        // #endregion
+
+                        suppliers.forEach(function (item) {
+                            supplierProducts.push({
+                                productId,
+                                supplierId: parseInt(item),
+                                modifiedUserId
+                            });
+                        });
+
+                        
+                        let product = {
+                            productId,
+                            companyId,
+                            productDescription,
+                            productCode,
+                            defaultUnitOfMeasureId,
+                            secondoryUnitOfMeasureId,
+                            costingMethodEnum,
+                            serialBatchCheckEnum,
+                            productHierarchyId1,
+                            productHierarchyId2,
+                            productHierarchyId3,
+                            productHierarchyId4,
+                            productHierarchyId5,
+                            productHierarchyId6,
+                            movementMethodEnum,
+                            brandId,
+                            productTypeId,
+                            defaultWarehouseId,
+                            stockManagementMethodEnum,
+                            natureEnum,
+                            maximumLevel,
+                            safetyLevel,
+                            reorderLevel,
+                            reorderQuantity,
+                            bufferStock,
+                            leadDays,
+                            tolerance,
+                            hsCode,
+                            isGrnquality,
+                            isManufacturedProduct,
+                            creationDate,
+                            modifiedUserId,
+                            supplierProducts,
+                            categoryId,
+                            extendedDescription,
+                            erpCode,
+                            registrationName,
+                            licenseTypeEnum,
+                            averageWeight
+                        }
+
+                        if (product.productId == 0)
+                            product.createdUserId = modifiedUserId;
+
+                        console.log(JSON.stringify(product));
+                        saveProductData(product);
+                    });
+
+                    $("#btnCancel").on("click", function () {
+                        window.location = "@Url.Action("ProductForm", "Products")";
+                    });
+
+                    function saveProductData(product) {
+                        $.ajax({
+                            url: apiUrl + "Inventory/Products",
+                            method: "POST",
+                            data: JSON.stringify(product),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (savedId) {
+                                //   $("#hiddenProductId").val(savedId);
+                                productId = savedId;
+                                newProductId = productId;
+                                bindUOMGrid(productId);
+                                bindProductPackingGrid(productId);
+                                bindSupplierList(productId);
+                                let defaultUnitOfMeasureId = parseInt($("#cmbUOM").val());                                
+                                if (!isNaN(defaultUnitOfMeasureId)) {
+                                    bindSecondaryUnitOfMesureList(defaultUnitOfMeasureId);
+                                }
+
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record saved!",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Index", "Products")";
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.text : jqXHR.responseText);
+                            }
+                        });
+                    }
+
+                    // #region Bind Product Hierarchy
+
+                    //var dropDown = $("#treeProduct").dxDropDownBox({
+                    //    valueExpr: "productHierarchyId",
+                    //    displayExpr: "description",
+                    //    showClearButton: true,
+                    //    dataSource: new DevExpress.data.CustomStore({
+                    //        key: "productHierarchyId",
+                    //        load: function () {
+                    //            return $.getJSON(apiUrl + "Inventory/ProductHierarchy");
+                    //        },
+                    //        byKey: function (key) {
+                    //            //return $.get(apiUrl + 'Inventory/ProductHierarchy/Parent/' + key.toString());
+                    //        }
+                    //    }),
+                    //    contentTemplate: function (e) {
+                    //        var value = e.component.option("description"),
+                    //            $treeView = $("<div>").dxTreeView({
+                    //                dataSource: e.component.option("dataSource"),
+                    //                dataStructure: "plain",
+                    //                keyExpr: "productHierarchyId",
+                    //                parentIdExpr: "parentProductHierarchyId",
+                    //                selectionMode: "single",
+                    //                displayExpr: "description",
+                    //                selectByClick: true,
+                    //                //onContentReady: function (args) {
+                    //                //     treeView.selectItem("Rubber");
+                    //                //},
+                    //                selectNodesRecursive: false,
+                    //                onItemClick: function (e) {
+                    //                    console.log(e);
+                    //                    if (e.node.children.length) {
+                    //                        toastr.error('Please select a child node.');
+                    //                    }
+                    //                },
+                    //                onItemSelectionChanged: function (args) {
+                    //                    args.component.args = args;
+                    //                    //console.log(args);
+                    //                    var nodes = args.component.getNodes(),
+                    //                        value = getSelectedItemsKeys(nodes);
+
+                    //                    //console.log(args.component.getNodes());
+                    //                    if (value.length) {
+                    //                        e.component.option("value", args.itemData.description);
+                    //                         e.component.close();
+                    //                    }
+
+                    //                    if (args.node && args.node.children && args.node.children.length) {
+                    //                        treeView.unselectAll();
+                    //                        e.component.option("value", '');
+                    //                        treeView.repaint();
+                    //                    }
+                    //                }
+                    //            });
+
+                    //        treeView = $treeView.dxTreeView("instance");
+
+
+
+                    //        return $treeView;
+                    //    }
+                    //}).dxDropDownBox("instance");
+
+                    //var syncTreeViewSelection = function (treeView, value) {
+                    //    if (!value) {
+                    //        treeView.unselectAll();
+                    //    } else {
+                    //        treeView.selectItem(value);
+                    //    }
+                    //};
+
+
+
+                    //$("#treeProduct .dx-icon-clear").on("click", function () {
+
+                    //    treeView.unselectAll();
+                    //    treeView.repaint();
+                    //});
+
+                    //var getSelectedItemsKeys = function (items) {
+                    //    var result = [];
+                    //    items.forEach(function (item) {
+                    //        if (item.selected) {
+                    //            result.push(item.key);
+                    //        }
+                    //        if (item.items.length) {
+                    //            result = result.concat(getSelectedItemsKeys(item.items));
+                    //        }
+                    //    });
+                    //    return result;
+                    //};
+
+                    // #endregion
+
+                    // #region Secondary UOM Mapping
+
+
+                    $("#btnNew").on("click", function () {
+
+                        if (newProductId < 1) {
+                            toastr.error("Please Save a Product.");
+                            return;
+                        }
+                        let defaultUnitOfMeasureId = parseInt($("#cmbUOM").val());
+                        if (!isNaN(defaultUnitOfMeasureId)) {
+                            bindSecondaryUnitOfMesureList(defaultUnitOfMeasureId);
+                        }
+                        clearFields();
+                        $('#formModal').modal('show');
+                    });
+
+                    function bindUOMGrid(productId) {
+                        //const productId =  @ViewBag.SelectedProductId;
+                        //if (productId === undefined || productId < 1)
+                        //    productId = $("#hiddenProductId").val();
+
+                        var dataGrid = $("#gridContainer").dxDataGrid({
+                            dataSource: apiUrl + "Inventory/ProductUnitOfMeasures/" + productId,
+                            allowColumnReordering: true,
+                            allowColumnResizing: true,
+                            columnAutoWidth: true,
+                            onContentReady: function () {
+                                $(".dx-datagrid-table").addClass("table");
+                                $(".dx-header-row").addClass("table-active");
+                            },
+                            columns: [
+                                {
+                                    dataField: "unitOfMeasureId",
+                                },
+                                {
+                                    dataField: "description",
+                                    caption: "Description",
+                                    alignment: "center",
+                                },
+                                {
+                                    dataField: "conversion",
+                                    caption: "Conversion",
+                                    alignment: "center",
+                                },
+                                {
+                                    dataField: "creationDate",
+                                    visible: false
+                                },
+                                {
+                                    dataField: "expiryDate",
+                                    caption: "Actions",
+                                    width: 100,
+                                    allowSorting: false,
+                                    allowFiltering: false,
+                                    cellTemplate: function (container, options) {
+                                        if (options.value == null) {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-edit",
+                                                type: "normal",
+                                                hint: "Edit",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                text: "",
+                                                onClick: function (e) {
+                                                    $("#hiddenCreationDate").val(options.data.creationDate);
+                                                    $("#txtConversion").val(options.data.conversion);
+                                                    $("#cmbUOMSecondary").val(options.data.unitOfMeasureId).change();
+                                                    $("#cmbUOMSecondary").attr("disabled", true);
+                                                    $("#formModalLabel").text("Edit Unit Of Measures");
+                                                    $('#formModal').modal('show');
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: options.value == null ? "la la-remove" : "la la-check",
+                                            type: "normal",
+                                            hint: options.value == null ? "Deactivate" : "Activate",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                //console.log(options.data);
+                                                toggleActivation(options.data.unitOfMeasureId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }],
+                            customizeColumns: function (columns) {
+                                columns[0].visible = false;
+                            },
+                            selection: {
+                                mode: "multiple",
+                                showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                            },
+                            paging: {
+                                pageSize: 10
+                            },
+                            pager: {
+                                showPageSizeSelector: true,
+                                allowedPageSizes: [10, 20],
+                                showInfo: true
+                            },
+                            groupPanel: {
+                                visible: true
+                            },
+                            searchPanel: {
+                                visible: false
+                            },
+                            filterRow: {
+                                visible: true
+                            },
+                            showBorders: true,
+                            rowAlternationEnabled: true,
+                            showRowLines: true,
+                            onExporting: function (e) {
+                                e.component.beginUpdate();
+                                e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                            },
+                            onExported: function (e) {
+                                e.component.columnOption("expiryDate", "visible", true);
+                                e.component.endUpdate();
+                            }
+                        }).dxDataGrid("instance");
+
+                        dataGrid.refresh();
+                    }
+
+                    $("#btnUOMSave").on("click", function () {
+                        let productId = newProductId;
+                        let unitOfMeasureId = parseInt($("#cmbUOMSecondary").val());
+                        let conversion = parseInt($("#txtConversion").val());
+                        if (isNaN(conversion) || conversion < 1) {
+                            toastr.error("Enter Valid Conversion");
+                            return;
+                        }
+
+                        let productUOM = {
+                            modifiedUserId,
+                            productId,
+                            unitOfMeasureId,
+                            conversion
+                        };
+
+                        SaveProductUOM(productUOM);
+                        //dataGrid.refresh();
+
+                    });
+
+                    function clearFields() {
+                        $("#txtConversion").val(1);
+                        $("#cmbUOMSecondary").attr("disabled", false);
+                        $("#cmbUOMSecondary").val("");
+                        //let unitOfMeasureId = parseInt($("#cmbUOMSecondary").val());
+                        // bindSecondaryUnitOfMesureList(unitOfMeasureId);
+                    }
+
+                    function SaveProductUOM(productUOM) {
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductUnitOfMeasures",
+                            method: "POST",
+                            data: JSON.stringify(productUOM),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Unit Of Measure saved successfully.");
+                                $('#formModal').modal('hide');
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }
+                            , complete: function () {
+                                bindUOMGrid(newProductId);
+                            }
+
+                        });
+                    }
+
+                    function toggleActivation(unitOfMeasureId) {
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductUnitOfMeasures/" + unitOfMeasureId + "/Product/" + newProductId + "/User/" + modifiedUserId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Status updated.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON.exceptionMessage);
+                            },
+                            complete: function () {
+                                bindUOMGrid(newProductId);
+                            }
+                        });
+                    }
+                    // #endregion
+
+                    // #region Packing Method Mapping
+
+                    function bindPackingMethodList() {
+                        $.ajax({
+                            url: apiUrl + "Common/SupportData/ShortList/19/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+                                $.each(result, function (index, item) {
+                                    $("#cmbPackingMethod").append(
+                                        $("<option></option>").val(item.id).html(item.description)
+                                    );
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    }
+
+                    $("#btnNewPackingMethod").on("click", function () {
+
+                        if (newProductId < 1) {
+                            toastr.error("Please Save a Product.");
+                            return;
+                        }
+
+                        clearPackingMethodFormFields();
+                        $('#formPackingMethodModal').modal('show');
+                    });
+
+                    function bindProductPackingGrid(productId) {
+
+                        var dataGrid = $("#gridContainerPackingMethod").dxDataGrid({
+                            dataSource: apiUrl + "Inventory/ProductPackingMethods/Product/" + productId,
+                            allowColumnReordering: true,
+                            allowColumnResizing: true,
+                            columnAutoWidth: true,
+                            onContentReady: function () {
+                                $(".dx-datagrid-table").addClass("table");
+                                $(".dx-header-row").addClass("table-active");
+                            },
+                            columns: [
+                                {
+                                    dataField: "productPackingMethodId",
+                                },
+                                {
+                                    dataField: "packingMethodName",
+                                    caption: "Packing Method",
+                                    alignment: "center",
+                                },
+                                {
+                                    dataField: "unitQty",
+                                    caption: "Quantity",
+                                    alignment: "center",
+                                },
+                                {
+                                    dataField: "expiryDate",
+                                    caption: "Actions",
+                                    width: 100,
+                                    allowSorting: false,
+                                    allowFiltering: false,
+                                    cellTemplate: function (container, options) {
+                                        if (options.value == null) {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-edit",
+                                                type: "normal",
+                                                hint: "Edit",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                text: "",
+                                                onClick: function (e) {
+                                                    $("#hiddenProductPackingMethodId").val(options.data.productPackingMethodId);
+                                                    $("#cmbPackingMethod").val(options.data.shipmentPackingMethodId).change();
+                                                    $("#txtUnitQty").val(options.data.unitQty);
+                                                    $("#cmbPackingMethod").attr("disabled", true);
+                                                    $("#formPackingMethodModalLabel").text("Edit Packing Method");
+                                                    $('#formPackingMethodModal').modal('show');
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: options.value == null ? "la la-remove" : "la la-check",
+                                            type: "normal",
+                                            hint: options.value == null ? "Deactivate" : "Activate",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                toggleActivationPackingMethod(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }],
+                            customizeColumns: function (columns) {
+                                columns[0].visible = false;
+                            },
+                            selection: {
+                                mode: "multiple",
+                                showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                            },
+                            paging: {
+                                pageSize: 10
+                            },
+                            pager: {
+                                showPageSizeSelector: true,
+                                allowedPageSizes: [10, 20],
+                                showInfo: true
+                            },
+                            groupPanel: {
+                                visible: true
+                            },
+                            searchPanel: {
+                                visible: false
+                            },
+                            filterRow: {
+                                visible: true
+                            },
+                            showBorders: true,
+                            rowAlternationEnabled: true,
+                            showRowLines: true,
+                            onExporting: function (e) {
+                                e.component.beginUpdate();
+                                e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                            },
+                            onExported: function (e) {
+                                e.component.columnOption("expiryDate", "visible", true);
+                                e.component.endUpdate();
+                            }
+                        }).dxDataGrid("instance");
+
+                        dataGrid.refresh();
+                    }
+
+                    $("#btnPackingMethodSave").on("click", function () {
+                        let productId = newProductId;
+                        let shipmentPackingMethodId = parseInt($("#cmbPackingMethod").val());
+                        let unitQty = parseInt($("#txtUnitQty").val());
+
+                        if (!shipmentPackingMethodId) {
+                            toastr.error("Select a packing method");
+                            return;
+                        }
+
+                        if (!unitQty || unitQty < 1) {
+                            toastr.error("Enter valid unit quantity");
+                            return;
+                        }
+
+                        let productPackingMethod = {
+                            modifiedUserId,
+                            createdUserId: modifiedUserId,
+                            productId,
+                            unitQty,
+                            shipmentPackingMethodId
+                        };
+
+                        savePackingMethod(productPackingMethod);
+                    });
+
+                    function clearPackingMethodFormFields() {
+                        $("#hiddenProductPackingMethodId").val(0);
+                        $("#cmbPackingMethod").val("").change();
+                        $("#txtUnitQty").val("1");
+                        $("#cmbPackingMethod").attr("disabled", false);
+                        $("#formPackingMethodModalLabel").text("New Packing Method");
+                    }
+
+                    function savePackingMethod(productPackingMethod) {
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductPackingMethods",
+                            method: "POST",
+                            data: JSON.stringify(productPackingMethod),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Packing method saved successfully.");
+                                $('#formPackingMethodModal').modal('hide');
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }
+                            , complete: function () {
+                                bindProductPackingGrid(newProductId);
+                            }
+                        });
+                    }
+
+                    function toggleActivationPackingMethod(productPackingMethod) {
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductPackingMethods",
+                            method: "DELETE",
+                            data: JSON.stringify(productPackingMethod),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Status updated.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON.exceptionMessage);
+                            },
+                            complete: function () {
+                                bindProductPackingGrid(newProductId);
+                            }
+                        });
+                    }
+                    // #endregion
+
+                    function isServiceCategory(categoryId) {
+                        if (categoryId == 6 || categoryId == 9 || categoryId == 10 || categoryId == 11 || categoryId == 12 ||
+                            categoryId == 13 || categoryId == 14 || categoryId == 15 || categoryId == 16 || categoryId == 17 ||
+                            categoryId == 18 || categoryId == 19 || categoryId == 20 || categoryId == 21 || categoryId == 22 ||
+                            categoryId == 23 || categoryId == 24 || categoryId == 25 || categoryId == 26 || categoryId == 27 ||
+                            categoryId == 28 || categoryId == 29 || categoryId == 30 || categoryId == 31 || categoryId == 32 ||
+                            categoryId == 33 || categoryId == 34 || categoryId == 39 || categoryId == 40)
+                            return true;
+                        else
+                            return false;
+                    }
+                });
+        </script>
+    }

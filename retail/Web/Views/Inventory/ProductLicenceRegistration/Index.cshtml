@@ -1,0 +1,544 @@
+﻿@{
+    ViewBag.Title = "Product Licence/Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New Product Licence/Registration</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <div class="form-group row">
+                            <label for="cmbProduct" class="form-control-label">Product </label> <span class="require">*</span>
+                            @*<input type="text" class="form-control form-control-sm" id="cmbProduct">*@
+                            <select id="cmbProduct" class="form-control kt-select2 form-control-sm">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtLicenseRegistrationNo" class="form-control-label">Registration/ Licence No</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm" id="txtLicenseRegistrationNo">
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtDateOfIssue" class="form-control-label">Date of Issue</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm js-datepicker" id="txtDateOfIssue" readonly />
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtLicenseRegistrationStatus" class="form-control-label">Registration/ Licence Status</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm" id="txtLicenseRegistrationStatus">
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtDateOfExpiry" class="form-control-label">Date of Expiry</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm js-datepicker" id="txtDateOfExpiry" readonly />
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtNotificationDateCount" class="form-control-label">Notification Date Count</label> <span class="require">*</span>
+                            <input type="number" value="0" class="form-control form-control-sm bootstrap-touchspin-vertical-btn" id="txtNotificationDateCount">
+                        </div>
+                        <div class="form-group">
+                            <label>Licence/ Registration Type</label>
+                            <div class="kt-checkbox-inline">
+                                <div class="kt-checkbox">
+                                    <label class="kt-checkbox" for="chkLicenseCheck">
+                                        <input type="checkbox" id="chkLicenseCheck"> Licenced Product
+                                        <span></span>
+                                    </label>
+                                </div>
+                                <div class="kt-checkbox">
+                                    <label class="kt-checkbox" for="chkRegisteredProduct">
+                                        <input type="checkbox" id="chkRegisteredProduct"> Registered Product
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            let licensedCheked = false;
+            let registeredChecked = false;
+
+            bindProductsList();
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/ProductLicenceRegistration/" + companyId,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "licenceRegistrationId",
+                    },
+                    {
+                        dataField: "productName",
+                        caption: "Product Name"
+                    },
+                    {
+                        dataField: "licenseRegistrationNumber",
+                    },
+                    {
+                        dataField: "dateOfIssue",
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "licenseRegistrationStatus",
+                    },
+                    {
+                        dataField: "dateOfExpiry",
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "notificationDateCount",
+                    },
+                    {
+                        dataField: "licenseTypeEnum",
+                        caption: "License Type",
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == 1) {
+                                container.text("Licensed");
+                            }
+                            else if (options.value == 2) {
+                                container.text("Registered");
+                            }
+                            else if (options.value == 3) {
+                                container.text("Non-Licensed");
+                            }
+                            else if (options.value == 4) {
+                                container.text("Licensed and Registered");
+                            }
+                            else {
+                                container.text("");
+                            }
+                        }
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false,
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenId").val(options.data.licenceRegistrationId);
+                                            $("#hiddenCreationDate").val(options.data.creationDate);
+
+                                            $("#cmbProduct").val(options.data.productId).trigger("change");
+
+                                            $("#txtLicenseRegistrationNo").val(options.data.licenseRegistrationNumber);
+                                            $("#txtDateOfIssue").val(options.data.dateOfIssue);
+                                            $("#txtLicenseRegistrationStatus").val(options.data.licenseRegistrationStatus);
+                                            $("#txtDateOfExpiry").val(options.data.dateOfExpiry);
+                                            $("#txtNotificationDateCount").val(options.data.notificationDateCount);
+                                            
+                                            if (options.data.licenseTypeEnum == 1) {
+                                                $("#chkLicenseCheck").prop('checked', true);
+                                                $("#chkLicenseCheck").prop('disabled', true);
+                                                $("#chkRegisteredProduct").prop('disabled', true);
+                                            }
+                                            else if (options.data.licenseTypeEnum == 2) {
+                                                $("#chkRegisteredProduct").prop('checked', true);
+                                                $("#chkLicenseCheck").prop('disabled', true);
+                                                $("#chkRegisteredProduct").prop('disabled', true);
+                                            }
+                                            else {
+                                                $("#chkLicenseCheck").prop('checked', false);
+                                                $("#chkRegisteredProduct").prop('checked', false);
+                                                $("#chkLicenseCheck").prop('disabled', false);
+                                                $("#chkRegisteredProduct").prop('disabled', false);
+                                            }
+                                            //else if (options.data.licenseTypeEnum == 4) {
+                                            //    $("#chkLicenseCheck").prop('checked', true);
+                                            //    $("#chkRegisteredProduct").prop('checked', true);
+                                            //}
+
+                                            $("#formModalLabel").text("Edit Product Licence/Registration");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "ProductLicenceRegistration",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Inventory/QCParameters/" + id + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $('#chkLicenseCheck').change(function () {
+                if (!licensedCheked) { 
+                    licensedCheked = true;
+                    $("#chkRegisteredProduct").prop('disabled', true);
+                }
+                else {
+                    $("#chkRegisteredProduct").prop('disabled', !$("#chkRegisteredProduct").prop("disabled"));
+                }
+            });
+
+            $('#chkRegisteredProduct').change(function () {
+                if (!registeredChecked) {
+                    registeredChecked = true;
+                    $("#chkLicenseCheck").prop('disabled', true);
+                }
+                else {
+                    $("#chkLicenseCheck").prop('disabled', !$("#chkLicenseCheck").prop("disabled"));
+                }
+            });
+
+            $("#cmbProduct").change(function(){
+                let selectedProductId = $("#cmbProduct").val();
+                
+                $("#chkLicenseCheck").prop('checked', false);
+                $("#chkRegisteredProduct").prop('checked', false);
+                $("#chkLicenseCheck").prop('disabled', false);
+                $("#chkRegisteredProduct").prop('disabled', false);
+
+                $.ajax({
+                            url: apiUrl + `Inventory/Products/${selectedProductId}`,
+                            method: "GET",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                //console.log(data);
+                                //if (data.licenseTypeEnum == 1) {
+                                //    $("#chkLicenseCheck").prop("disabled", false);
+                                //    $("#chkRegisteredProduct").prop("disabled", true);
+                                //}
+                                //else if (data.licenseTypeEnum == 2) {
+                                //    $("#chkLicenseCheck").prop("disabled", true);
+                                //    $("#chkRegisteredProduct").prop("disabled", false);
+                                //}
+                                //else if (data.licenseTypeEnum == 4) {
+                                //    $("#chkLicenseCheck").prop("disabled", false);
+                                //    $("#chkRegisteredProduct").prop("disabled", false);
+                                //}
+                                //else {
+                                //    $("#chkLicenseCheck").prop("disabled", true);
+                                //    $("#chkRegisteredProduct").prop("disabled", true);
+                                //}
+                                if (data.licenseTypeEnum == 1) {
+                                    $("#chkLicenseCheck").prop('checked', true);
+                                    $("#chkLicenseCheck").prop('disabled', true);
+                                    $("#chkRegisteredProduct").prop('disabled', true);
+                                }
+                                else if (data.licenseTypeEnum == 2) {
+                                    $("#chkRegisteredProduct").prop('checked', true);
+                                    $("#chkLicenseCheck").prop('disabled', true);
+                                    $("#chkRegisteredProduct").prop('disabled', true);
+                                }
+                                else {
+                                    $("#chkLicenseCheck").prop('checked', false);
+                                    $("#chkRegisteredProduct").prop('checked', false);
+                                    $("#chkLicenseCheck").prop('disabled', false);
+                                    $("#chkRegisteredProduct").prop('disabled', false);
+                                }
+                                
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }, complete: function () {
+                                
+                            }
+                        });
+
+            });
+
+            $("#btnSave").on("click", function () {
+                let licenceRegistrationId = parseInt($("#hiddenId").val());
+                let productId = parseInt($("#cmbProduct").val());
+                let licenseRegistrationNumber = $("#txtLicenseRegistrationNo").val() || null;
+                let dateOfIssue = $("#txtDateOfIssue").val();
+                let licenseRegistrationStatus = $("#txtLicenseRegistrationStatus").val();
+                let dateOfExpiry = $("#txtDateOfExpiry").val();
+                let notificationDateCount = parseInt($("#txtNotificationDateCount").val());
+
+                
+
+                let createdUserId = parseInt($("#hiddenUserId").val());
+
+                if (productId == "") {
+                    toastr.error("Please Select Product!");
+                    return;
+                }
+                if (licenseRegistrationNumber == "") {
+                    toastr.error("License Registration Number cannot be empty.");
+                    return;
+                }
+                if (dateOfIssue == "") {
+                    toastr.error("Date Of Issue cannot be empty.");
+                    return;
+                }
+                if (licenseRegistrationStatus == "") {
+                    toastr.error("License Registration Status cannot be empty.");
+                    return;
+                }
+                if (dateOfExpiry == "") {
+                    toastr.error("Date Of Expiry cannot be empty.");
+                    return;
+                }
+
+                let licenseTypeEnum = 0;
+
+                let isLicensed = $("#chkLicenseCheck").is(':checked');
+                let isRegistered = $("#chkRegisteredProduct").is(':checked');
+
+                if (!isLicensed && !isRegistered) {
+                    toastr.error("Please Select A Licence/ Registration Type!");
+                    return;
+                }
+
+                if (isLicensed) {
+                    licenseTypeEnum = 1;
+                }
+                if (isRegistered) {
+                    licenseTypeEnum = 2;
+                }
+                if (isLicensed && isRegistered) {
+                    licenseTypeEnum = 4;
+                }
+
+                let vm = {
+                    licenceRegistrationId,
+                    productId,
+                    licenseRegistrationNumber,
+                    dateOfIssue,
+                    licenseRegistrationStatus,
+                    dateOfExpiry,
+                    notificationDateCount,
+                    licenseTypeEnum,
+                    createdUserId,
+                    companyId
+                };
+
+                saveData(vm);
+            });
+
+            function saveData(vm) {
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductLicenceRegistration",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#hiddenCreationDate").val(null);
+                $("#txtLicenseRegistrationNo").val("");
+                $("#txtDateOfIssue").val(null);
+                $("#txtLicenseRegistrationStatus").val("");
+                $("#txtNotificationDateCount").val("");
+                $("#txtDateOfExpiry").val(null);
+                $("#formModalLabel").text("New Product Licence/Registration");
+            }
+
+            function bindProductsList() {
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/ShortList/LicensedAndRegistered/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    //complete: function () {
+                    //    if (selectedProductId > 0) {
+                    //        $("#cmbProduct").val(products.defaultUnitOfMeasureId).change();
+                    //    }
+                    //}
+                });
+            }
+        });
+    </script>
+}

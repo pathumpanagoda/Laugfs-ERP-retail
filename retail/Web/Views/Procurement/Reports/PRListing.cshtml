@@ -1,0 +1,73 @@
+@{
+    ViewBag.Title = "PR Listing Report";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">PR Listing Report</h3>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 mb-4">
+                <iframe id="pdfViewer" width="100%" height="600px" style="border: 1px solid #ddd;"></iframe>
+                <div id="noDataMessage" style="display: none; align-items: center; justify-content: center; height: 600px; border: 1px solid #ddd; background: #f8f9fa;">
+                    <h3 style="color: gray;">No Records Found</h3>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card p-3">
+                    <h5>Generate PR Listing Report</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Outlet:</label>
+                            <select id="outlet" class="form-control">
+                                <option value="ALL">All Outlets</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Supplier:</label>
+                            <select id="supplier" class="form-control">
+                                <option value="ALL">All Suppliers</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Item Category:</label>
+                            <select id="category" class="form-control">
+                                <option value="ALL">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status:</label>
+                            <select id="status" class="form-control">
+                                <option value="ALL">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Date Range:</label>
+                            <div class="d-flex gap-2">
+                                <input type="date" id="startDate" class="form-control" />
+                                <input type="date" id="endDate" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="button" class="btn btn-primary px-4" onclick="generateReport()">
+                            <i class="fas fa-file-alt"></i> Generate Report
+                        </button>
+                        <button type="button" class="btn btn-secondary px-4" onclick="resetForm()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="GeneratePRReportUrl" value="@Url.Action("GeneratePRListingReport", "Reports")" />
+    <input type="hidden" id="GetPRFiltersUrl" value="@Url.Action("GetPRListingFilters", "Reports")" />
+</div>

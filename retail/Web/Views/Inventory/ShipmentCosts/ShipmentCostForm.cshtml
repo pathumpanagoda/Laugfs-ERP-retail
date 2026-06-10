@@ -1,0 +1,1100 @@
+﻿<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end:: Subheader -->
+
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your Shipment Costing
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="kt-portlet__body">
+            <div class="kt-section">
+                <div class="kt-section__info"><h5></h5></div>
+                <div class="kt-section__content">
+                    <div class="col-sm-12">
+                        <form class="kt-form" id="form">
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label>Doc Number </label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Ref Doc Number </label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm" id="txtRefCode" disabled />
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>GRN Number </label>
+                                    <input type="text" class="form-control form-control-sm" id="txtGRNNo" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label>Document Date </label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" readonly />
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Total Allocated Charges </label>
+                                    <input type="text" class="form-control form-control-sm" id="txtTotalAllocatedCharges" readonly />
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Total Un-Allocated Charges </label>
+                                    <input type="text" class="form-control form-control-sm" id="txtTotalUnAllocatedCharges" readonly />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label>Basis Of Apportionment </label> <span class="require">*</span>
+                                    <select id="cmbApportionment" class="form-control form-control-sm kt-select2">
+                                        <option value="">Select an option</option>
+                                        <option value="1">Line Total Of Each Line Item</option>
+                                        <option value="2">Quantity Of Each Line Item</option>
+                                        <option value="3">Manual – Percentage based</option>
+                                        <option value="4">Manual – Value Based</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Reference No </label>
+                                    <input type="text" class="form-control form-control-sm" id="deRefNo" />
+                                </div>
+                                <div class="col-lg-4">
+                                    <label for="cmbDepartment" class="form-control-label">Department </label>
+                                    <select class="form-control form-control-sm kt-select2" id="cmbDepartment">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-section">
+                <div class="kt-section__info"><h5>Shipment Costing Lines</h5></div>
+                <div class="kt-section__content">
+                    <div class="col-4">
+                        <button id="btnNew" class="btn btn-primary">New</button>
+                        <button id="btnConvertToPaymentAdvice" class="btn btn-primary" style="display:none">Convert To Payment Advice</button>
+                    </div>
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-section">
+                <div class="kt-section__info"><h5>Costing Details</h5></div>
+                <div class="kt-section__content">
+                    <div class="col-sm-12">
+                        <div id="warehouseGridContainer" class=""></div>
+                        <br />
+                        <!--Final Value Total-->
+                        <div class="row">
+                            <label class="col-lg-2 col-form-label">Final Value Total</label>
+                            <div class="col-lg-2">
+                                <input type="text" id="txtFinalValue" class="form-control form-control-sm" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-section">
+                <div class="kt-section__content">
+                    <button type="button" class="btn btn-primary" id="btnSave">Save</button>
+                    <button type="button" class="btn btn-secondary" id="btnCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="cmbChargeGroup" class="form-control-label">Charge Group </label> <span class="require">*</span>
+                        <select id="cmbChargeGroup" class="form-control form-control-sm kt-select2">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtChargeValue" class="form-control-label">Charge Value </label> <span class="require">*</span>
+                        <input type="number" id="txtChargeValue" class="form-control form-control-sm" min="0" />
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbCurrency" class="form-control-label">Charge Currency </label> <span class="require">*</span>
+                        <select id="cmbCurrency" class="form-control form-control-sm kt-select2">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtExchangeRate" class="form-control-label">Exchange Rate </label> <span class="require">*</span>
+                        <input type="number" id="txtExchangeRate" class="form-control form-control-sm" min="0" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label">Nature </label> <span class="require">*</span>
+                        <div class="kt-radio-inline">
+                            <label class="kt-radio kt-radio--solid kt-radio--brand">
+                                <input type="radio" name="radioNatureCheck" id="radioNatureCheck1"> Actual
+                                <span></span>
+                            </label>
+                            <label class="kt-radio kt-radio--solid kt-radio--brand">
+                                <input type="radio" name="radioNatureCheck" id="radioNatureCheck2"> Provision
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="kt-checkbox kt-checkbox--solid kt-checkbox--brand">
+                            <input type="checkbox" id="chkIsAllocated"> Is Allocated
+                            <span></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtValueInBaseCurrency" class="form-control-label">Value in Base Currency </label>
+                        <input type="number" id="txtValueInBaseCurrency" class="form-control form-control-sm" min="0" readonly />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnLineSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const shipmentCostId = @ViewBag.ShipmentCostId;
+            let grnDept = 0;
+            const hiddenId = () => {
+                return parseInt($("#hiddenId").val()) || 0;
+            };
+            const totalAllocatedCharges = () => {
+                return parseFloat($("#txtTotalAllocatedCharges").val()) || 0;
+            }
+            const totalUnAllocatedCharges = () => {
+                return parseFloat($("#txtTotalUnAllocatedCharges").val()) || 0;
+            }
+
+            let backDateEnabledUserIds = [@ViewBag.BackDateEnabledUserIds];
+
+            let readOnly = false;
+            let shipmentCost = {
+                shipmentCostId,
+                costingWarehous: []
+            }
+
+            initModel();
+            bindCurrencyList();
+            bindChargeGroupList();
+
+            $("#cmbCurrency").on("change", function() {
+                //If LKR
+                if ($(this).val() == 79) {
+                    $("#txtExchangeRate").val("1.00");
+                    $("#txtExchangeRate").attr("disabled", true);
+                } else {
+                    $("#txtExchangeRate").val("");
+                    $("#txtExchangeRate").attr("disabled", false);
+                }
+            });
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnLineSave").on("click", function () {
+                saveLineData();
+            });
+
+            $("#btnSave").on("click", function () {
+                saveFormData();
+            });
+
+            $("#btnCancel").on("click", function () {
+                window.location = "@Url.Action("Index", "ShipmentCosts")";
+            });
+            
+            $("#btnConvertToPaymentAdvice").on("click", function () {
+                convertToPaymentAdvice();
+            });
+
+            $("#txtExchangeRate").change(function () {
+                calculateChargeValueInBaseCurrency();
+            });
+
+            $("#txtChargeValue").change(function () {
+                calculateChargeValueInBaseCurrency();
+            });
+
+            $("#cmbApportionment").change(function () {
+                initModel(true, calculateApprotionment);
+            });
+
+            function initModel(refreshWarehouseOnly = false, calculateApprotionmentCallback = null) {
+                $.ajax({
+                    url: `${apiUrl}Inventory/ShipmentCosts/Single/${shipmentCostId}`,
+                    method: "GET",
+                    success: function (result) {
+                        if (refreshWarehouseOnly) {
+                            shipmentCost.costingWarehous = result.costingWarehous;
+                            calculateApprotionmentCallback();
+                        } else {
+                            shipmentCost = result;
+                            readOnly = shipmentCost.statusEnum > 1;
+                            bindControls();
+                        }
+
+                        if (result.departmentId > 0) {
+                            $("#cmbDepartment").val(result.departmentId).trigger("change");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        bindGRNdata();
+                        updateHeaderValues();
+                    }
+                });
+            }
+
+            function bindControls() {
+                $("#deDocDate").datepicker("update", getFormattedDate(shipmentCost.docDate));
+                $("#txtCode").val(shipmentCost.docNumber);
+                $("#txtRefCode").val(shipmentCost.refDocNumber);
+                $("#deRefNo").val(shipmentCost.referenceNumber);
+                $("#txtGRNNo").val(shipmentCost.grnDocNumber);
+                $("#cmbApportionment").val(shipmentCost.apportionmentEnum || "").change();
+                $("#txtTotalAllocatedCharges").val(shipmentCost.totalAllocatedCharges ? shipmentCost.totalAllocatedCharges.toFixed(2) : "0.00");
+                $("#txtTotalUnAllocatedCharges").val(shipmentCost.totalUnAllocatedCharges ? shipmentCost.totalUnAllocatedCharges.toFixed(2) : "0.00");
+                $("#txtFinalValue").val(shipmentCost.finalValue ? shipmentCost.finalValue.toFixed(4) : "0.00");
+
+                if (!backDateEnabledUserIds.includes(modifiedUserId))
+                    $("#deDocDate").attr("disabled", true);
+                else
+                    $("#deDocDate").removeAttr("disabled", true);
+
+                bindChargeGroupsGrid();
+
+                if (readOnly) {
+                    $("#btnLineSave").hide();
+                    $("#btnSave").hide();
+                    $("#btnNew").hide();
+                }
+
+                if (shipmentCost.statusEnum == 2) {
+                    $("#btnConvertToPaymentAdvice").show();
+                }
+
+            }
+
+            function bindChargeGroupsGrid() {
+                $("#gridContainer").dxDataGrid({
+                    dataSource: `${apiUrl}Inventory/ShipmentCostLines/${shipmentCostId}`,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "shipmentCostLineId",
+                        },
+                        {
+                            dataField: "chargeGroupName",
+                            caption: "Charge Group"
+                        },
+                        {
+                            dataField: "currencyName",
+                            caption: "Currency"
+                        },
+                        {
+                            dataField: "exchangeRate",
+                            format: "#,##0.00",
+                        },
+                        {
+                            dataField: "natureName",
+                            caption: "Nature"
+                        },
+                        {
+                            dataField: "chargeValue",
+                            format: "#,##0.00",
+                        },
+                        {
+                            dataField: "chargeValueInBaseCurrency",
+                            width: 130,
+                            format: "#,##0.00",
+                        },
+                        {
+                            dataField: "isAllocated",
+                        },
+                        {
+                            dataField: "paymentAdviceDocNumber",
+                        },
+                        {
+                            dataField: "paymentAdviceLineAmount",
+                            format: "#,##0.00",
+                            caption: "Amount"
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null && !readOnly) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenId").val(options.data.shipmentCostLineId);
+                                            $("#cmbChargeGroup").val(options.data.chargeGroupId).change();
+                                            $("#txtChargeValue").val(options.data.chargeValue);
+                                            $("#cmbCurrency").val(options.data.currencyId).change();
+                                            $("#txtExchangeRate").val(options.data.exchangeRate);
+                                            $("#txtValueInBaseCurrency").val(options.data.chargeValueInBaseCurrency.toFixed(2));
+                                            $("#chkIsAllocated").prop("checked", options.data.isAllocated);
+
+                                            if (options.data.natureEnum == 1)
+                                                $("#radioNatureCheck1").prop("checked", true);
+                                            else
+                                                $("#radioNatureCheck2").prop("checked", true);
+
+                                            $("#formModalLabel").text("Edit Line");
+                                            $("#formModal").modal("show");
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options.data);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: false,
+                        fileName: "ChargeGroups",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 5
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [5, 10],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    wordWrapEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function bindWarehouseGrid() {
+                let apportionmentId = $("#cmbApportionment").val();
+                let valueReadOnly = (!apportionmentId || apportionmentId == 1 || apportionmentId == 2 || apportionmentId == 3 || readOnly) ? true : false;
+                let pctReadOnly = (!apportionmentId || apportionmentId == 1 || apportionmentId == 2 || apportionmentId == 4 || readOnly) ? true : false;
+
+                $("#warehouseGridContainer").dxDataGrid({
+                    dataSource: shipmentCost.costingWarehous,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "costingWarehouseId",
+                        },
+                        {
+                            dataField: "productCode",
+                        },
+                        {
+                            dataField: "productName",
+                            caption: "Product"
+                        },
+                        {
+                            dataField: "unitPrice",
+                            format: "#,##0.0000",
+                        },
+                        {
+                            dataField: "quantity"
+                        },
+                        {
+                            dataField: "grossValue",
+                            format: "#,##0.0000",
+                        },
+                        {
+                            dataField: "discountPct",
+                            format: "#,##0.00",
+                        },
+                        {
+                            dataField: "discountValue",
+                            format: "#,##0.0000",
+                        },
+                        {
+                            dataField: "netValue",
+                            format: "#,##0.0000",
+                        },
+                        {
+                            dataField: "taxGroupName",
+                            caption: "Tax Group"
+                        },
+                        {
+                            dataField: "taxValue",
+                            format: "#,##0.0000",
+                        },
+                        {
+                            dataField: "subTotal",
+                            format: "#,##0.0000",
+                            caption: "Line Total"
+                        },
+                        {
+                            dataField: "apportionedPct",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    min: 0,
+                                    max: 100,
+                                    format: "##0.00",
+                                    readOnly: pctReadOnly,
+                                    showSpinButtons: true,
+                                    showClearButton: true,
+                                    step: 0,
+                                    onKeyPress: function (e) {
+                                        let event = e.event,
+                                            str = event.key || String.fromCharCode(event.which);
+                                        if (/^[\,e]$/.test(str))
+                                            event.preventDefault();
+                                    },
+                                    onFocusOut: function (e) {
+                                        if (!pctReadOnly)
+                                            saveWarehouseLineData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "apportionedValue",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    min: 0,
+                                    max: totalAllocatedCharges(),
+                                    readOnly: valueReadOnly,
+                                    format: "#,##0.0000",
+                                    showSpinButtons: true,
+                                    showClearButton: true,
+                                    step: 0,
+                                    onKeyPress: function (e) {
+                                        let event = e.event,
+                                            str = event.key || String.fromCharCode(event.which);
+                                        if (/^[\,e]$/.test(str))
+                                            event.preventDefault();
+                                    },
+                                    onFocusOut: function (e) {
+                                        if (!valueReadOnly)
+                                            saveWarehouseLineData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "finalValue",
+                            format: "#,##0.0000",
+                        }
+                    ],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: false,
+                        fileName: "ChargeGroups",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 5
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [5, 10],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function saveFormData() {
+                let apportionmentEnum = parseInt($("#cmbApportionment").val());
+                let docDate = $("#deDocDate").val();
+                let linesGrid = $("#gridContainer").dxDataGrid("instance");
+                let warehouseGrid = $("#warehouseGridContainer").dxDataGrid("instance");
+                let departmentId = parseInt($("#cmbDepartment").val());
+                let finalValue = parseFloat($("#txtFinalValue").val()) || 0;
+
+                try {
+                    if (!apportionmentEnum)
+                        throw "Please select apportionment basis.";
+                    if (!docDate)
+                        throw "Please select a document date.";
+                    if (!linesGrid.getDataSource().items().length)
+                        throw "Cannot save without shipment costing lines.";
+                    if (!warehouseGrid.getDataSource().items().length)
+                        throw "Cannot save without costing lines.";
+                    if (totalAllocatedCharges() > 0) {
+                        if (apportionmentEnum == 3 || apportionmentEnum == 4) {
+                            let dataSrc = warehouseGrid.getDataSource().items();
+                            let apportionValueTotal = dataSrc.map(s => s.apportionedValue)
+                                .reduce(function (previousValue, currentValue) { return previousValue + currentValue; }, 0);
+
+                            if (apportionValueTotal != totalAllocatedCharges())
+                                throw "The apportion value total should be equal to the total allocated charges.";
+                        }
+                    } else {
+                        apportionmentEnum = null;
+                    }
+
+                    shipmentCost.docDate = docDate;
+                    shipmentCost.modifiedUserId = modifiedUserId;
+                    shipmentCost.totalAllocatedCharges = totalAllocatedCharges();
+                    shipmentCost.totalUnAllocatedCharges = totalUnAllocatedCharges();
+                    shipmentCost.apportionmentEnum = apportionmentEnum;
+                    shipmentCost.referenceNumber = $("#deRefNo").val() ? $("#deRefNo").val() : null;
+                    shipmentCost.departmentId = departmentId;
+                    shipmentCost.finalValue = finalValue;
+
+                    $.ajax({
+                        url: `${apiUrl}Inventory/ShipmentCosts`,
+                        method: 'POST',
+                        data: JSON.stringify(shipmentCost),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success('Record saved successfully.');
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Record saved!",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-secondary",
+                                "onClose": function (e) {
+                                    window.location = "@Url.Action("Index", "ShipmentCosts")";
+                                }
+                            });
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            throw jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText;
+                        }
+                    });
+
+                } catch (err) {
+                    toastr.error(err);
+                }
+            }
+
+            function saveLineData() {
+                let chargeGroupId = parseInt($("#cmbChargeGroup").val()) || null;
+                let currencyId = parseInt($("#cmbCurrency").val()) || null;
+                let exchangeRate = parseFloat($("#txtExchangeRate").val()) || null;
+                let chargeValue = parseFloat($("#txtChargeValue").val()) || null;
+                let natureEnum = $('#radioNatureCheck1').is(':checked') ? 1 : $('#radioNatureCheck2').is(':checked') ? 2 : null;
+                let isAllocated = $("#chkIsAllocated").is(':checked');
+                let shipmentCostLineId = hiddenId();
+
+                if (!chargeGroupId) {
+                    toastr.error("Please select a charge group.");
+                    return;
+                }
+
+                if (!chargeValue || chargeValue < 0) {
+                    toastr.error("Invalid charge value.");
+                    return;
+                }
+
+                if (!currencyId) {
+                    toastr.error("Please select a currency.");
+                    return;
+                }
+
+                if (!exchangeRate || exchangeRate < 0) {
+                    toastr.error("Invalid exchange rate.");
+                    return;
+                }
+
+                if (!natureEnum) {
+                    toastr.error("Please select a nature.");
+                    return;
+                }
+
+                let shipmentCostLine = {
+                    shipmentCostLineId,
+                    shipmentCostId,
+                    isAllocated,
+                    chargeGroupId,
+                    chargeValue,
+                    currencyId,
+                    exchangeRate,
+                    natureEnum,
+                    modifiedUserId,
+                    createdUserId: modifiedUserId
+                };
+
+                $.ajax({
+                    url: `${apiUrl}Inventory/ShipmentCostLines`,
+                    method: "POST",
+                    data: JSON.stringify(shipmentCostLine),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        toastr.success("Line saved successfully.");
+                        let apportionmentId = $("#cmbApportionment").val();
+
+                        if (apportionmentId && result.totalAllocatedCharges > 0 && result.totalAllocatedCharges != totalAllocatedCharges())
+                            initModel(true, calculateApprotionment);
+
+                        $("#txtTotalAllocatedCharges").val(result.totalAllocatedCharges.toFixed(2));
+                        $("#txtTotalUnAllocatedCharges").val(result.totalUnAllocatedCharges.toFixed(2));
+                        $("#formModal").modal("hide");
+
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.text : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function saveWarehouseLineData(lineData, fieldValue) {
+                let dataGrid = $("#warehouseGridContainer").dxDataGrid("instance");
+                let dataSrc = dataGrid.getDataSource().items();
+
+                try {
+                    if (lineData.column.dataField == "apportionedPct") {
+                        if (isNaN(fieldValue) || fieldValue < 0)
+                            throw "Invalid apportioned pct.";
+
+                        let currentPct = lineData.data.apportionedPct || 0;
+                        let apportionedPcts = dataSrc.map(s => s.apportionedPct);
+                        let totalPct = apportionedPcts.reduce(function (previousValue, currentValue) { return previousValue + currentValue; }, 0) + (fieldValue - currentPct);
+
+                        if (totalPct > 100)
+                            throw "Total apportioned pct cannot be greater than 100."
+
+                        lineData.data.apportionedPct = fieldValue || 0;
+                        lineData.data.apportionedValue = totalAllocatedCharges() * (lineData.data.apportionedPct / 100);
+                        lineData.data.finalValue = lineData.data.netValue + lineData.data.apportionedValue;
+                    }
+
+                    if (lineData.column.dataField == "apportionedValue") {
+                        if (isNaN(fieldValue) || fieldValue < 0)
+                            throw "Invalid apportioned value.";
+
+                        let currentValue = lineData.data.apportionedValue || 0;
+                        let apportionedValues = dataSrc.map(s => s.apportionedValue);
+                        let totalValue = apportionedValues.reduce(function (previousValue, currentValue) { return previousValue + currentValue; }, 0) + (fieldValue - currentValue);
+
+                        if (totalValue > totalAllocatedCharges())
+                            throw "Total apportioned value cannot be greater than total allocated charges."
+
+                        lineData.data.apportionedPct = 0;
+                        lineData.data.apportionedValue = fieldValue;
+                        lineData.data.finalValue = lineData.data.netValue + lineData.data.apportionedValue;
+                    }
+
+                    lineData.data.modifiedUserId = modifiedUserId;
+                    dataGrid.refresh();
+                    updateHeaderValues();
+
+                } catch (err) {
+                    toastr.error(err);
+                    dataGrid.refresh();
+                }
+            }
+
+            function bindGRNdata() {
+
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+                $.ajax({
+                    url: apiUrl + "Inventory/GoodsReceivedNotes/Single/" + shipmentCost.grnId,
+                    method: "GET",
+                    success: function (result) {
+                        $("#cmbDepartment").empty();
+                        $("#cmbDepartment").append(
+                            $("<option></option>").val("").html("Select an option")
+                        );
+                        grnDept = result.departmentId;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        bindDepartmentList();
+                    }
+                });
+            }
+
+            function bindDepartmentList() {
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $("#cmbDepartment").empty();
+                        $("#cmbDepartment").append(
+                            $("<option></option>").val("").html("Select an option")
+                        );
+
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (grnDept > 0) {
+                            $("#cmbDepartment").val(grnDept).trigger("change");
+                        }
+
+                        if (shipmentCost.departmentId > 0) {
+                            $("#cmbDepartment").val(shipmentCost.departmentId).trigger("change");
+                        }
+                    }
+                });
+            }
+
+            function bindCurrencyList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbCurrency").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindChargeGroupList() {
+                $.ajax({
+                    url: `${apiUrl}Common/SupportData/ShortList/34/Company/${defaultCompanyId}`,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbChargeGroup").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+
+            function updateHeaderValues() {
+
+                var finalValue = 0;
+
+                shipmentCost.costingWarehous.forEach(function (s) {
+                    finalValue += s.finalValue;
+                });
+
+                var formattedValue = finalValue.toFixed(4);
+                $("#txtFinalValue").val(formattedValue);
+
+            }
+
+            function removeLine(shipmentCostLine) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: `${apiUrl}Inventory/ShipmentCostLines`,
+                            method: "DELETE",
+                            data: JSON.stringify(shipmentCostLine),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                toastr.success("Line removed.");
+                                let apportionmentId = $("#cmbApportionment").val();
+
+                                if (apportionmentId && result.totalAllocatedCharges > 0 && result.totalAllocatedCharges != totalAllocatedCharges())
+                                    initModel(true, calculateApprotionment);
+
+                                $("#txtTotalAllocatedCharges").val(data.totalAllocatedCharges.toFixed(2));
+                                $("#txtTotalUnAllocatedCharges").val(data.totalUnAllocatedCharges.toFixed(2));
+
+                                $("#gridContainer").dxDataGrid("instance").refresh();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function calculateChargeValueInBaseCurrency() {
+                $("#txtValueInBaseCurrency").val("0.00");
+                let chargeValue = parseFloat($("#txtChargeValue").val()) || 0;
+                let exchangeRate = parseFloat($("#txtExchangeRate").val()) || 0;
+
+                if (chargeValue > 0 && exchangeRate > 0)
+                    $("#txtValueInBaseCurrency").val((chargeValue * exchangeRate).toFixed(2));
+            }
+
+            function calculateApprotionment() {
+                let apportionmentId = $("#cmbApportionment").val();
+                let warehouseLines = shipmentCost.costingWarehous;
+
+                if (!apportionmentId || totalAllocatedCharges() <= 0 || !warehouseLines.length) {
+                    bindWarehouseGrid();
+                    return;
+                }
+
+                if (apportionmentId == 1) {
+                    let subTotals = warehouseLines.map(l => l.subTotal);
+                    let netValueTotal = subTotals.reduce(function (previousValue, currentValue) { return previousValue + currentValue; }, 0);
+
+                    warehouseLines.forEach((line) => {
+                        line.apportionedPct = 0;
+                        line.apportionedValue = (totalAllocatedCharges() / netValueTotal) * line.subTotal;
+                        line.finalValue = line.subTotal + line.apportionedValue;
+                    });
+                }
+
+                if (apportionmentId == 2) {
+                    let quantities = warehouseLines.map(l => l.quantity);
+                    let totalQuantity = quantities.reduce(function (previousValue, currentValue) { return previousValue + currentValue; }, 0);
+
+                    warehouseLines.forEach((line) => {
+                        line.apportionedPct = 0;
+                        line.apportionedValue = (totalAllocatedCharges() / totalQuantity) * line.quantity;
+                        line.finalValue = line.subTotal + line.apportionedValue;
+                    });
+                }
+
+                if (apportionmentId == 3) {
+                    warehouseLines.forEach((line) => {
+                        let apportionedPct = line.apportionedPct || 0;
+                        line.apportionedValue = totalAllocatedCharges() * (apportionedPct / 100);
+                        line.finalValue = line.subTotal + line.apportionedValue;
+                    });
+                }
+
+                if (apportionmentId == 4) {
+                    warehouseLines.forEach((line) => {
+                        line.apportionedPct = 0;
+                        line.finalValue = line.subTotal + line.apportionedValue || 0;
+                    });
+                }
+
+                bindWarehouseGrid();
+            }
+
+            function convertToPaymentAdvice() {
+                let grid = $("#gridContainer").dxDataGrid("instance");
+
+                if (grid && grid.getSelectedRowKeys().length > 0) {
+                    let lines = grid.getSelectedRowKeys();
+                    let line = lines[0];
+                    let shipmentCostLineIds = lines.map(li => li.shipmentCostLineId);
+
+                    let hasDifferentCurrencyOrRate = lines.findIndex(li => li.currencyId != line.currencyId || li.exchangeRate != line.exchangeRate) > -1;
+
+                    if (hasDifferentCurrencyOrRate) {
+                        toastr.error("Costing lines should be in same currency and exchange rate.");
+                        return;
+                    }
+
+                    let vm = {
+                        companyId: defaultCompanyId,
+                        modifiedUserId,
+                        shipmentCostLineIds
+                    };
+
+                    $.ajax({
+                        url: `${apiUrl}Inventory/ShipmentCosts/ShipmentCostLinesToPaymentAdvice`,
+                        method: 'POST',
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (paymentAdviceId) {
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Lines converted!",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-secondary",
+                                "onClose": function (e) {
+                                    window.location = `@Url.Action("Edit", "PaymentAdvices")/${paymentAdviceId}`;
+                                }
+                            });
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            throw jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText;
+                        }
+                    });
+
+                } else {
+                    toastr.error("Please select at least one shipment cost line.");
+                }
+            }
+
+            function clearFields() {
+                $("#hiddenId").val("0");
+                $("#cmbChargeGroup").val("").change();
+                $("#txtChargeValue").val("");
+                $("#cmbCurrency").val("").change();
+                $("#txtExchangeRate").val("");
+                $("#txtValueInBaseCurrency").val("");
+                $("#formModalLabel").text("New Line");
+                $("#chkIsAllocated").prop("checked", false);
+                $("#radioNatureCheck1").prop("checked", false);
+                $("#radioNatureCheck2").prop("checked", false);
+            }
+        });
+    </script>
+}

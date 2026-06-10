@@ -1,0 +1,568 @@
+﻿@{
+    ViewBag.Title = "Warehouses";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New warehouse</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtCode" class="form-control-label">Code </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtName" class="form-control-label">Name </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtName">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtAddress" class="form-control-label">Address </label> <span class="require">*</span>
+                        <textarea class="form-control form-control-sm" id="txtAddress"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="kt-checkbox-list">
+                            <label class="kt-checkbox">
+                                <input type="checkbox" id="chkAutoGenerateLotNo"> Auto Generate Lot No
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbWarehouseType">Warehouse Type </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbWarehouseType">
+                            <option value="">Select an option</option>
+                            <option value="1">Physical</option>
+                            <option value="2">Virtual</option>
+                            <option value="3">WIP</option>
+                            <option value="4">Quarantine</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbWarehouseNature">Warehouse Nature </label> <span class="require">*</span>
+                            <select class="form-control form-control-sm kt-select2" id="cmbWarehouseNature">
+                                <option value="">Select an option</option>
+                                <option value="0">N/A</option>
+                                <option value="1">Semi Finished Goods</option>
+                                <option value="2">Semi Finished Good Manufacturing</option>
+                                <option value="3">Finished Good Manufacturing</option>
+                                <option value="4">Finished Goods</option>
+                            </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + `Inventory/Warehouses/Company/${companyId}`,
+                key:"warehouseId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                wordWrapEnabled: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "warehouseId"
+                    },
+                    {
+                        dataField: "warehouseCode",
+                        caption: "Code"
+                    },
+                    {
+                        dataField: "warehouseName",
+                        caption: "Name"
+                    },
+                    {
+                        dataField: "shippingAddress",
+                        caption: "Address"
+                    },
+                    {
+                        dataField: "typeName",
+                        dataType: "string",
+                        caption: "Type"
+                    },
+                    {
+                        dataField: "natureName",
+                        dataType: "string",
+                        caption: "Nature"
+                    },
+                    {
+                        dataField: "isAutoGenerateLotNumbers",
+                        caption: "Auto Generate Lot No",
+                        width: 120,
+                        dataType: "boolean"
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            console.log(options.data);
+                                            $("#hiddenId").val(options.data.warehouseId);
+                                            $("#hiddenCreationDate").val(options.data.creationDate);
+                                            $("#txtCode").val(options.data.warehouseCode);
+                                            $("#txtCode").attr("disabled", true);
+                                            $("#txtName").val(options.data.warehouseName);
+                                            $("#txtAddress").val(options.data.shippingAddress);
+                                            $("#chkAutoGenerateLotNo").prop('checked', e.isAutoGenerateLotNumbers);
+                                            $("#cmbWarehouseType").val(options.data.typeEnum).change();
+                                            $("#cmbWarehouseType").attr("disabled", true);
+                                            $("#cmbWarehouseNature").val(options.data.natureEnum).change();
+                                            $("#formModalLabel").text("Edit warehouse");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+
+                            if (options.data.allowToDeactivate) {
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: options.value == null ? "la la-remove" : "la la-check",
+                                        type: "normal",
+                                        hint: options.value == null ? "Deactivate" : "Activate",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            toggleActivation(options.data.warehouseId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    }],
+                masterDetail: {
+                    enabled: true,
+                    template: masterDetailTemplate
+                },
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: false,
+                    fileName: "Warehouses",
+                    allowExportSelectedData: false
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Inventory/Warehouses/" + id + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let warehouseId = parseInt($("#hiddenId").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let warehouseCode = $("#txtCode").val();
+                let warehouseName = $("#txtName").val();
+                let shippingAddress = $("#txtAddress").val();
+                let isAutoGenerateLotNumbers = $("#chkAutoGenerateLotNo").is(':checked');
+                let typeEnum = parseInt($("#cmbWarehouseType").val());
+                let natureEnum = parseInt($("#cmbWarehouseNature").val());
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                if (!warehouseCode) {
+                    toastr.error("Warehouse code cannot be empty.");
+                    return;
+                }
+                if (!warehouseName) {
+                    toastr.error("Warehouse name cannot be empty.");
+                    return;
+                }
+                if (!shippingAddress) {
+                    toastr.error("Address cannot be empty.");
+                    return;
+                }
+                if (!typeEnum) {
+                    toastr.error("Please select a warehouse type.");
+                    return;
+                }
+
+                if (isNaN(natureEnum)) {
+                    toastr.error("Please select a warehouse nature.");
+                    return;
+                }
+
+                let warehouse = {
+                    warehouseId,
+                    warehouseCode,
+                    warehouseName,
+                    shippingAddress,
+                    isAutoGenerateLotNumbers,
+                    typeEnum,
+                    natureEnum,
+                    companyId,
+                    creationDate,
+                    modifiedUserId
+                };
+
+                saveWarehouseData(warehouse);
+            });
+
+            function saveWarehouseData(warehouse) {
+                $.ajax({
+                    url: apiUrl + "Inventory/Warehouses",
+                    method: "POST",
+                    data: JSON.stringify(warehouse),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Warehouse saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#hiddenCreationDate").val(null);
+                $("#txtCode").val("");
+                $("#txtCode").attr("disabled", false);
+                $("#txtName").val("");
+                $("#txtAddress").val("");
+                $("#chkAutoGenerateLotNo").prop('checked', false);
+                $("#cmbWarehouseType").val("").change();
+                $("#cmbWarehouseType").attr("disabled", false);
+                $("#cmbWarehouseNature").val("").change();
+                $("#cmbWarehouseNature").attr("disabled", false);
+                $("#formModalLabel").text("New warehouse");
+            }
+
+            function masterDetailTemplate(_, masterDetailOptions) {
+                return $("<div>").dxTabPanel({
+                    items: [{
+                        title: "Default",
+                        template: createDefaultTabTemplate(masterDetailOptions.data.warehouseId)
+                    }, {
+                        title: "All UOMs",
+                            template: createAllUOMTabTemplate(masterDetailOptions.data.warehouseId)
+                    }]
+                });
+
+            }
+
+            function createDefaultTabTemplate(warehouseId) {
+                return function () {
+                    return $("<div>").dxDataGrid({
+                        dataSource: apiUrl + `Inventory/WarehouseProducts/StockDetails/${warehouseId}/Company/${companyId}`,
+                        allowColumnReordering: true,
+                        allowColumnResizing: true,
+                        wordWrapEnabled: true,
+                        columnAutoWidth: true,
+                        rowAlternationEnabled: true,
+                        showRowLines: true,
+                        showBorders: true,
+                        onContentReady: function () {
+                            $(".dx-datagrid-table").addClass("table");
+                            $(".dx-header-row").addClass("table-active");
+                        },
+                        columns: [
+                            {
+                                dataField: "productCode"
+                            },
+                            {
+                                dataField: "productName"
+                            },
+                            {
+                                dataField: "unitOfMeasure1",
+                                caption: "UOM"
+                            },
+                            {
+                                dataField: "serialNumber",
+                                caption: "Serial No"
+                            },
+                            {
+                                dataField: "batchNumber",
+                                caption: "Batch No"
+                            },
+                            {
+                                dataField: "grade",
+                            },
+                            {
+                                dataField: "palletCode",
+                            },
+                            {
+                                dataField: "unitCost",
+                                format: "#,##0.0000"
+                            },
+                            //{
+                            //    dataField: "allocatedQuantity",
+                            //    width: 80,
+                            //},
+                            {
+                                dataField: "onHandQuantity",
+                                width: 80,
+                            },
+                            {
+                                dataField: "productExpiryDate",
+                                dataType: "date",
+                                width: 100,
+                                format: "yyyy-MM-dd"
+                            },
+                            {
+                                dataField: "warrantyDate",
+                                dataType: "date",
+                                width: 100,
+                                format: "yyyy-MM-dd"
+                            },
+                        ],
+                        paging: {
+                            pageSize: 10
+                        },
+                        pager: {
+                            showPageSizeSelector: true,
+                            allowedPageSizes: [10, 20],
+                            showInfo: true
+                        },
+                        groupPanel: {
+                            visible: true
+                        },
+                        searchPanel: {
+                            visible: false
+                        },
+                        filterRow: {
+                            visible: true
+                        },
+                    });
+                }
+            }
+
+            function createAllUOMTabTemplate(warehouseId) {
+                return function () {
+                    return $("<div>").dxPivotGrid({
+                        showBorders: true,
+                        allowExpandAll: true,
+                        fieldChooser: {
+                            enabled: false
+                        },
+                        scrolling: {
+                            mode: "standard"
+                        },
+                        fieldPanel: {
+                            visible: true
+                        },
+                        dataSource: {
+                            store: {
+                                type: "odata",
+                                url: apiUrl + `Inventory/WarehouseProducts/StockDetailsWithUOM/warehouse/${warehouseId}`,
+                                //key: "productName",
+                            },
+                            fields: [
+                                {
+                                    dataField: "productCode",
+                                    width: 100,
+                                    area: "row",
+                                    expanded: true,
+                                },
+                                {
+                                    dataField: "productName",
+                                    width: 200,
+                                    sortOrder: "asc",
+                                    area: "row",
+                                    sortIndex: 1,
+                                    expanded: true,
+                                },
+                                {
+                                    dataField: "serialNumber",
+                                    caption: "Serial No",
+                                    area: "row",
+                                    width: 100,
+                                    expanded: false,
+                                },
+                                {
+                                    dataField: "batchNumber",
+                                    caption: "Batch No",
+                                    area: "row",
+                                    width: 100,
+                                    expanded: false,
+                                },
+                                {
+                                    dataField: "unitCost",
+                                    area: "row",
+                                    width: 100,
+                                    format: "#,##0.0000",
+                                    expanded: false,
+                                },
+                                {
+                                    dataField: "unitOfMeasureName",
+                                    caption: "UOM",
+                                    area: "column",
+                                    width: 100,
+                                },
+                                {
+                                    dataField: "onHandQuantityInDecimal",
+                                    caption: "On Hand Quantity",
+                                    area: "data",
+                                    width: 100,
+                                    summaryType: "sum",
+                                    //format: "#,##0.0000",
+                                    dataType: "number",
+                                }
+                            ]
+                        },
+                        retrieveFields: false,
+                        showColumnGrandTotals: false,
+                        showRowGrandTotals: false,
+                        showColumnTotals: false,
+                        showRowTotals: false
+                    });
+                }
+            }
+        });
+    </script>
+}
+

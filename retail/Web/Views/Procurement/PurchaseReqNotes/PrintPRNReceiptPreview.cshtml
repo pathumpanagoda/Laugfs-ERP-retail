@@ -1,0 +1,36 @@
+﻿@using Web.Models;
+@using Web.Receipts.Common;
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Purchase Request Note Preview</title>
+
+    @Html.DevExpress().GetStyleSheets(
+    new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+)
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.Report }
+    )
+</head>
+<body>
+    <div>
+        @{
+            @Html.DevExpress().WebDocumentViewer(settings =>
+            {
+                settings.Name = "WebDocumentViewer";
+            }).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new PRN_Receipt(@ViewBag.Id))).GetHtml()
+        }
+    </div>
+</body>
+</html>

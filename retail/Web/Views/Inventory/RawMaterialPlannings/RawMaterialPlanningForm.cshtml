@@ -1,0 +1,297 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "RawMaterialPlannings")' class="kt-subheader__breadcrumbs-link">
+                        Raw Material Plannings
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Raw Material Planning Upload Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        @using (Html.BeginForm("UploadSave", "RawMaterialPlannings", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                        <div class="kt-portlet__body">
+                            <div class="form-group row">
+                                <div class="kt-radio-inline">
+                                    <label class="kt-radio">
+                                        <input type="radio" name="radioCostAllocation" id="radioCostAllocation1" checked="checked"> Date
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="radioCostAllocation" id="radioCostAllocation2"> Month
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label class="form-control-label">Date / Month</label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm js-datepicker" id="deDate" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <input type="button" id="btnGenerateFile" hr class="btn btn-primary" value="Generate Stock File" />
+                                </div>
+                            </div>
+                            <div class="form-group" style="padding-top: 10px;">
+                                <div class="col-lg-6">
+                                    <label for="file" class="control-label">
+                                        Upload File
+                                    </label>
+                                    @Html.TextBox("file", "", new { type = "file", @class = "form-control" })
+                                    <p class="help-block">file format - .xlsx, .xls</p>
+                                </div>
+                            </div>
+                            <input type="submit" class="btn btn-primary" value="Upload" />
+                            <input id="hiddenId" value="0" type="hidden" />
+                            <input id="hiddenCreationDate" type="hidden" />
+                            <input id="hiddenIsMonth" name="hiddenIsMonth" value="0" type="hidden" />
+                            <input id="hiddenDate" name="hiddenDate" value="0" type="hidden" />
+                            <input id="hiddenCreatedUserId" name="hiddenCreatedUserId" value="0" type="hidden" />
+                        </div>
+                        }
+                        </div>
+                </div>
+            </div>
+        </div>
+        <!--end::Accordion-->        
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Uploaded Lines
+                            </h3>
+                        </div>                       
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "RawMaterialPlannings")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+@section scripts{
+    <script>
+        $(function () {
+            let vm = {
+                rawMaterialPlanningId:0,
+                RawMaterialPlanningLines: []
+            };
+
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            $("#hiddenCreatedUserId").val(loggedInUserId);
+
+
+            $("#deDate").change(function () {
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+                let date = $("#deDate").val();
+                $("#hiddenIsMonth").val(isMonth);
+                $("#hiddenDate").val(date);
+                bindLinesGrid();
+            });
+
+            $("#radioCostAllocation1").change(function () {
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+                let date = $("#deDate").val();
+                $("#hiddenIsMonth").val(isMonth);
+                $("#hiddenDate").val(date);
+                bindLinesGrid();
+            });
+
+            $("#btnGenerateFile").click(function () {
+                console.log(defaultCompanyId);
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+
+                let date = $("#deDate").val();
+
+                if (!date && isMonth == false)
+                    toastr.error("Please select a date.");
+                else if (!date && isMonth == true)
+                    toastr.error("Please select a month.");
+                else
+                    window.location = "@Url.Action("DownloadCurrentStockXlsx", "RawMaterialPlannings")?companyId=" + defaultCompanyId + "&isMonth=" + isMonth  + "&date=" + date;
+            });
+
+            $("#btnUpload").click(function () {
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+                let date = $("#deDate").val();
+
+                if (!date && isMonth == false)
+                    toastr.error("Please select a date.");
+                else if (!date && isMonth == true)
+                    toastr.error("Please select a month.");
+                else
+                {
+                    window.location = "@Url.Action("UploadSave", "RawMaterialPlannings")?companyId=" + defaultCompanyId + "&isMonth=" + isMonth + "&date=" + date;
+                    bindLinesGrid();
+                }
+            });
+
+            $("#btnSave").click(function () {
+                saveData();
+            });
+
+            function bindLinesGrid() {
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+                let date = $("#deDate").val();
+
+                if (date == null)
+                    return;
+
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: apiUrl + "Inventory/RawMaterialPlannings/UploadedLines?userId=" + loggedInUserId,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productCode",
+                            caption: "Product Code"
+                        },
+                        {
+                            dataField: "productName",
+                            caption: "Product Name"
+                        },
+                        {
+                            dataField: "consumption",
+                            caption: "Consumption (Kg)"
+                        }
+                    ],
+                    "export": {
+                        enabled: false,
+                        fileName: "RawMaterialPlannings",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function saveData() {
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+                let isMonth = $('#radioCostAllocation1').is(':checked') ? false : $('#radioCostAllocation2').is(':checked') ? true : null;
+                let date = $("#deDate").val();
+
+
+                $("#btnSave").attr("disabled", "disabled");
+
+                vm.modifiedUserId = modifiedUserId;
+                vm.companyId = companyId;
+                vm.isMonth = isMonth;
+                vm.date = date;
+
+                console.log(JSON.stringify(vm));
+
+                $.ajax({
+                    url: apiUrl + "Inventory/RawMaterialPlannings?companyId=" + companyId + "&isMonth=" + isMonth + "&date=" + date + "&modifiedUserId=" + modifiedUserId,
+                    method: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "RawMaterialPlannings")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+        });
+    </script>
+}

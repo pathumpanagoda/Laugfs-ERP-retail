@@ -1,0 +1,50 @@
+﻿@using DevExpress.DataAccess.ConnectionParameters
+    @using DevExpress.DataAccess.Sql
+
+@{
+    ViewBag.Title = "Report Designer";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Report Designer</title>
+
+    @Html.DevExpress().GetStyleSheets(
+new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+)
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.Report }
+    )
+</head>
+<body>
+    <div class="row">
+        <div class="col-md-12">
+
+
+            @Html.DevExpress().ReportDesigner(settings =>
+       {
+           //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters("localhost", "Velociti", null, null, MsSqlAuthorizationType.Windows);
+           //DevExpress.DataAccess.Sql.SqlDataSource Velociti = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+
+           //MsSqlConnectionParameters connectionParameters2 = new MsSqlConnectionParameters("172.16.15.32", "MITLERP2", "sbadmin", "4rfvVGY&", MsSqlAuthorizationType.SqlServer);
+           //DevExpress.DataAccess.Sql.SqlDataSource Marangoni = new DevExpress.DataAccess.Sql.SqlDataSource("MarangoniERPConnectionString");
+
+           // Add the created data sources to the list of default data sources.
+           //settings.DataSources.Add("DMS", Velociti);
+           //settings.DataSources.Add("Marangoni", Marangoni);
+
+           settings.Name = "ReportDesigner";
+       }).GetHtml()
+        </div>
+    </div>
+
+</body>
+</html>

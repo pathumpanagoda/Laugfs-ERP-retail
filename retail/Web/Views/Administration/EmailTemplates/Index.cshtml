@@ -1,0 +1,430 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">ViewBag.AddHeader</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtCode" class="form-control-label">Template Code *</label>
+                        <input type="text" class="form-control form-control-sm" id="txtCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtName" class="form-control-label">Template Name *</label>
+                        <input type="text" class="form-control form-control-sm" id="txtName">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtSubject" class="form-control-label">Email Subject *</label>
+                        <input type="text" class="form-control form-control-sm" id="txtSubject">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtBody" class="form-control-label">Email Body *</label>
+                        <textarea type="text" id="txtBody" class="form-control form-control-sm" maxlength="1000"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbType" class="form-control-label">Applicable Transaction *</label>
+                        <select class="form-control kt-select2 form-control-sm" id="cmbType" name="cmbType" multiple>
+                            <option value="1">Purchase Orders</option>
+                            <option value="2">GRNs</option>
+                            <option value="3">PRNs</option>
+                            <option value="10">Service Invoices</option>
+                            <option value="25">Purchase Returns</option>
+                            <option value="35">Sales Invoices</option>
+                            <option value="36">Sales Returns</option>
+                            <option value="38">Sales Service Invoices</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Administration/EmailTemplates/company/" + companyId,
+                key: "agingBucketId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "emailTemplateId",
+                    },
+                    {
+                        dataField: "templateCode",
+                    },
+                    {
+                        dataField: "templateName",
+                    },
+                    {
+                        dataField: "subject",
+                    },
+                    {
+                        dataField: "body",
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 120,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            console.log(options.data);
+                                            $("#hiddenId").val(options.data.emailTemplateId);
+                                            $("#cmbType").val(options.data.typeEnum).trigger("change");
+                                            $("#txtCode").val(options.data.templateCode);
+                                            $("#txtName").val(options.data.templateName);
+                                            $("#txtSubject").val(options.data.subject);
+                                            $("#txtBody").val(options.data.body);
+                                            $("#formModalLabel").text("@ViewBag.EditHeader");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.emailTemplateId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + "Administration/EmailTemplateLines/" + options.data.emailTemplateId,
+                                key: "emailTemplateLineId",
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                columnAutoWidth: true,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+                                columns: [
+                                    {
+                                        dataField: "typeName",
+                                        caption: "Applicable Transaction",
+                                        width:300
+                                    },
+                                    {
+                                        dataField: "expiryDate",
+                                        caption: "Actions",
+                                        width: 80,
+                                        allowSorting: false,
+                                        allowFiltering: false,
+                                        cellTemplate: function (container, options) {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: options.value == null ? "la la-remove" : "la la-check",
+                                                type: "normal",
+                                                hint: options.value == null ? "Deactivate" : "Activate",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    toggleLineActivation(options.data.emailTemplateLineId);
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                    }
+                                ],
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Export",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+            
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Administration/EmailTemplates/" + id + "/loggedInUser/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            function toggleLineActivation(id) {  
+                $.ajax({
+                    url: apiUrl + "Administration/EmailTemplateLines/" + id + "/loggedInUser/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let emailTemplateId = parseInt($("#hiddenId").val());
+                let templateCode = $("#txtCode").val();
+                let templateName = $("#txtName").val();
+                let subject = $("#txtSubject").val();
+                let body = $("#txtBody").val();
+                let typeEnums = $("#cmbType").val();
+                let emailTemplateLines = [];
+                
+                if (templateCode == "") {
+                    toastr.error("Template Code cannot be empty.");
+                    return;
+                }
+                if (templateName == "") {
+                    toastr.error("Template Name cannot be empty.");
+                    return;
+                }
+                if (subject == "") {
+                    toastr.error("Subject cannot be empty.");
+                    return;
+                }
+                if (body == "") {
+                    toastr.error("Email body cannot be empty.");
+                    return;
+                }
+                
+                 typeEnums.forEach(function (item) {
+                            emailTemplateLines.push({
+                                emailTemplateId: emailTemplateId,
+                                typeEnum: parseInt(item),
+                                modifiedUserId: loggedInUserId
+                            });
+                });
+                let emailTemplate = {
+                    companyId,
+                    emailTemplateId,
+                    templateCode,
+                    templateName,
+                    subject,
+                    emailTemplateLines,
+                    body,
+                    modifiedUserId: loggedInUserId
+                };
+
+                saveData(emailTemplate);
+            });
+
+            function saveData(emailTemplate) {
+                $.ajax({
+                    url: apiUrl + "Administration/EmailTemplates/",
+                    method: "POST",
+                    data: JSON.stringify(emailTemplate),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#txtCode").val("");
+                $("#cmbType").val("").trigger("change");                
+                $("#txtName").val("");
+                $("#txtSubject").val("");
+                $("#txtBody").val("");
+                $("#formModalLabel").text("@ViewBag.AddHeader");
+            }
+        });
+    </script>
+}
+

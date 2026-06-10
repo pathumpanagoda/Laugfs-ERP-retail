@@ -1,0 +1,737 @@
+﻿
+@{
+    ViewBag.Title = "Dispatch List";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        < <div class="kt-portlet__head-wrapper" style="text-align: right; margin-bottom: 15px;">
+            <div class="kt-portlet__head-actions">
+                <button class="btn btn-primary btn-sm" id="btnNewLine" style="margin-top: 10px;">
+                    Edit
+                </button>
+            </div>
+        </div>
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                    @*<h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>*@
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            @*<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                <i class="la la-plus"></i>
+                                New Record
+                            </button>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label>Start Date</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text"class="form-control js-datepicker"id="startDate"placeholder="dd/mm/yyyy" />
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <label>End Date</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control js-datepicker" id="endDate" placeholder="dd/mm/yyyy" />
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <label>Vehicle Registration Number</label> 
+                        <input type="text" class="form-control form-control-sm" id="vehicleNumber" />
+                    </div>
+                    <div class="col-lg-6">
+                        <label>Dispatch Status</label>
+                        <select id="cmbStatus" class="form-control form-control-sm kt-select2">
+                            <option value="1">New</option>
+                            <option value="2">Submitted </option>
+                            <option value="3">Cancelled </option>
+                            <option value="4">Convert to Invoice</option>
+                            <option value="5">Convert to GRN</option>
+                            <option value="6">Reversed</option>
+                            <option value="7">Convert to Packing List</option>
+                            <option value="8">Pending Approval</option>
+                            <option value="9">Approved</option>
+                            <option value="10">Rejected</option>
+                            <option value="11">Pending</option>
+                            <option value="12">Completed</option>
+                            <option value="13">In Progress </option>
+                            <option value="12">Completed</option>
+                            <option value="13">In Progress </option>
+
+                        </select>
+                    </div>
+
+
+                </div>
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            let client = '@System.Configuration.ConfigurationManager.AppSettings["Client"]';
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+
+            bindDataGrid();
+
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            $("#cmbStatus").on("change", function () {
+                bindDataGrid();
+            });
+
+            $("#Download").on("click", function () {
+                window.location = "@Url.Action("DownloadXlsx", "GoodsDispatchNotes")?companyId=" + defaultCompanyId + "&startDate=" + startDate + "&endDate=" + endDate;
+            });
+
+            function bindDataGrid() {
+
+                let startDateInput = $("#startDate").val();
+                let endDateInput = $("#endDate").val();
+
+                if (!startDateInput || !endDateInput) {
+                    let startMoment = moment().subtract(29, 'days'); 
+                    let endMoment = moment();
+
+                    startDateInput = startMoment.format("DD/MM/YYYY");
+                    endDateInput = endMoment.format("DD/MM/YYYY");
+
+                    $("#startDate").val(startDateInput);
+                    $("#endDate").val(endDateInput);
+                }
+
+                let startDate = moment(startDateInput, "DD/MM/YYYY").format("YYYY-MM-DD");
+                let endDate = moment(endDateInput, "DD/MM/YYYY").format("YYYY-MM-DD");
+                let vehicleNo = $("#vehicleNumber").val() || "";
+                let status = $("#cmbStatus").val() || 1;
+                
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Inventory/GoodsDispatchNotes/ByVehicleId?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateInput + "&endDate=" + endDateInput + "&vehNo=" + encodeURIComponent(vehicleNo) + "&status=" + status,
+                    key: "goodsDispatchNoteId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                   /* wordWrapEnabled: true,*/
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                           columns: [
+
+                               {
+                                   dataField:"goodsDispatchNoteId",
+                                   caption: "Dispatch No",
+                                },
+                               {
+                                    dataField: "docNumber",
+                                    caption: "Do No"
+                                },
+                               {
+                                   dataField: "vehicleNo",
+                                    caption: "Veh.Reg.No"
+                                },
+                               {
+                                   dataField:"driverName",
+                                    caption: "Driver Name",
+                                },
+                               {
+                                   dataField:"docDate",
+                                   caption: "Dispatch Date",
+                                   dataType: "date",
+                                   format: "yyyy-MM-dd",
+                                   
+                               },
+                               {
+                                   //dataField:"",
+                                   caption: "Dispatch Time",
+                               },
+                               {
+                                   dataField:"quantity",
+                                   caption: "Quantity",
+                               },
+                               {
+                                   caption: "Status",
+                                   width: 150,
+                                   alignment: "center",
+                                   cellTemplate: function (container, options) {
+                                       var html = "";
+
+                                       if (options.data.statusEnum != null) {
+                                           var status = {
+                                               1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                               2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                                               3: { 'title': 'Cancelled', 'class': ' kt-badge--primary' },
+                                               4: { 'title': 'Convert to Invoice', 'class': ' kt-badge--brand' },
+                                               5: { 'title': 'Convert to GRN', 'class': ' kt-badge--danger' },
+                                               6: { 'title': 'Reversed', 'class': 'kt-badge--brand' },
+                                               7: { 'title': 'Convert to Packing List', 'class': 'kt-badge--success' },
+                                               8: { 'title': 'Pending Approval', 'class': 'kt-badge--dark' },
+                                               9: { 'title': 'Approved', 'class': 'kt-badge--brand' },
+                                               10: { 'title': 'Rejected', 'class': 'kt-badge--brand' },
+                                               11: { 'title': 'Pending', 'class': 'kt-badge--success' },
+                                               12: { 'title': 'Completed', 'class': 'kt-badge--dark' },
+                                               13: { 'title': 'In Progress', 'class': 'kt-badge--warning' },
+                                           };
+
+                                           var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                       }
+                                       else {
+                                           html = "";
+                                       }
+
+                                       container.html(html);
+                                   }
+                               },
+                               {
+                                   caption: "Actions",
+                                   width: 220,
+                                   allowSorting: false,
+                                   allowFiltering: false,
+                                   cellTemplate: function (container, options) {
+
+				                   if (canUpdate) {
+								        $("<div class='ml-2'/>").dxButton({
+									        icon: "la la-edit",
+									        type: "normal",
+									        hint: "Edit",
+									        elementAttr: {
+										        class: "btn btn-xs"
+									        },
+									        text: "",
+									            onClick: function (e) {
+                                                    window.location = "@Url.Action("Edit", "GoodsDispatchNotes")/" + options.data.goodsDispatchNoteId;
+									            }
+								            }).appendTo(container);
+				                        }
+                                   $("<div class='ml-2'/>").dxButton({
+		                                    icon: "la la-eye",
+		                                    type: "normal",
+		                                    hint: "View",
+		                                    elementAttr: {
+			                                    class: "btn btn-xs"
+		                                    },
+		                                    text: "",
+		                                    onClick: function (e) {
+                                                window.location = "@Url.Action("View", "GoodsDispatchNotes")/" + options.data.goodsDispatchNoteId;
+		                                    }
+	                                    }).appendTo(container);
+                                    }
+                                   },
+                    ],
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Dispatch List",
+                        allowExportSelectedData: true
+                    },
+
+        paging: {
+            pageSize: 10
+        },
+        pager: {
+            showPageSizeSelector: true,
+            allowedPageSizes: [10, 20],
+            showInfo: true
+        },
+        groupPanel: {
+            visible: true
+        },
+        searchPanel: {
+            visible: false
+        },
+        filterRow: {
+            visible: true
+        },
+        showBorders: true,
+        rowAlternationEnabled: true,
+        showRowLines: true
+    }).dxDataGrid("instance");
+}
+
+            function printGatePassAOD(id) {
+				window.open("@Url.Action("GatePassAODReceiptTemplate", "GoodsDispatchNotes")/" + id,  "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }
+
+            function printAODNew(id) {
+				window.open("@Url.Action("AODReceiptNewTemplate", "GoodsDispatchNotes")/" + id,  "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }
+
+            function printReceipt(id) {
+				window.open("@Url.Action("PrintPreview", "GoodsDispatchNotes")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }
+
+            function cancelGDN(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "cancel";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record cancelled.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function reverseGDN(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be Reverse!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "reverse";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record Reversed.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitGDN(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "submit";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToSI(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be converted to Sales Inovice!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "convertToSalesInvoice";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (salesInvoiceId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "GDN has been converted to a sales invoice.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "SalesInvoices")/" + salesInvoiceId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToGRN(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be converted to a GRN!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "convertToGRN";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (grnId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record converted to a GRN.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "GRNS")/" + grnId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToPackingList(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be converted to a Packing List!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "convertToPackingList";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record converted to a Packing List.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "PackingLists")/" + result;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToSalesReturn(goodsDispatchNote) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The GDN will be converted to a sales return!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        goodsDispatchNote.action = "convert to sales return";
+                        goodsDispatchNote.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(goodsDispatchNote),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record converted to a sales return.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "SalesReturns")/" + result;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function sendForApproval(rowData) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The record will be sent for approval!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        rowData.modifiedUserId = loggedInUserId;
+                        rowData.action = "send for approval";
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/GoodsDispatchNotes",
+                            method: "PUT",
+                            data: JSON.stringify(rowData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record sent for approval.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+        });
+    </script>
+}
+

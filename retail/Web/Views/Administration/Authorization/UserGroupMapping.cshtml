@@ -1,0 +1,317 @@
+﻿
+@{
+    ViewBag.Title = "User - Group Mapping";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Administration
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Authorization
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                            <i class="la la-plus"></i>
+                            New Record
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New User - Group Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbUsers" class="form-control-label">User </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbUsers" multiple="multiple">
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbGroups" class="form-control-label">Group </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbGroups" multiple="multiple">
+                        </select>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            bindGroupList();
+            bindUserList();
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Administration/UserGroups",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "userName",
+                    },
+                    {
+                        dataField: "groupName",
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-remove",
+                                type: "normal",
+                                hint: "Delete",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    deleteUserGroup(options.data.userId, options.data.groupId);
+                                }
+                            }).appendTo(container);
+                        }
+                    }],
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "User_Groups",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+            }).dxDataGrid("instance");
+
+            function deleteUserGroup(userId, groupId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The mapping will be deleted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        let userGroup = {
+                            userId,
+                            groupId
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Administration/UserGroups",
+                            method: "DELETE",
+                            data: JSON.stringify(userGroup),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record deleted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON.exceptionMessage);
+                            },
+                            complete: function () {
+                                dataGrid.refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let groupIds = $("#cmbGroups").val();
+                let userIds = $("#cmbUsers").val();
+
+                if (userIds.length == 0) {
+                    toastr.error("Please select users.");
+                    return;
+                }
+                if (groupIds.length == 0) {
+                    toastr.error("Please select groups.");
+                    return;
+                }
+                
+                let userGroups = [];
+                for (let i = 0; i < userIds.length; i++) {
+                    let userId = parseInt(userIds[i]);
+
+                    for (let j = 0; j < groupIds.length; j++) {
+                        let groupId = parseInt(groupIds[j]);
+
+                        let userGroup = {
+                            userId,
+                            groupId
+                        }
+
+                        userGroups.push(userGroup);
+                    }
+                }
+
+                saveUserGroupData(userGroups);
+            });
+
+            function saveUserGroupData(userGroups) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserGroups",
+                    method: "POST",
+                    data: JSON.stringify(userGroups),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("User - Group mapping saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#cmbGroups").val("").trigger("change");
+                $("#cmbUsers").val("").trigger("change");
+                $("#formModalLabel").text("New User - Group Mapping");
+            }
+
+            function bindGroupList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Groups/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbGroups").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindUserList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Users/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUsers").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+        });
+    </script>
+}

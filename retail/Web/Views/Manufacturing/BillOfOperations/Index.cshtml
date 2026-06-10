@@ -1,0 +1,723 @@
+﻿
+@{
+    ViewBag.Title = "Bill Of Operations";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                <i class="la la-plus"></i>
+                                New Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+<!--begin:: Contact Modal-->
+<div class="modal fade" id="overheadFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="overheadFormModalLabel">Manage Overheads</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form id="frmOverhead">
+                            <input id="hiddenBillOfOperationLineId" value="0" type="hidden" />
+                            <div class="form-group row">
+                                <label for="cmbOverhead">Overhead </label> <span class="require"> *</span>
+                                <select class="form-control form-control-sm kt-select2" id="cmbOverhead">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="form-group row">
+                                <label>Cost </label><span class="require">*</span>
+                                <input type="number" id="txtCost" min="0" value="0" class="form-control form-control-sm">
+                            </div>
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnOverheadSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnOverheadCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kt-portlet__body mt-4">
+                    <!--begin: Datatable -->
+                    <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="overheadGridContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "BillOfOperations")"
+            });
+
+            bindDataGrid();
+
+            function bindDataGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/BillOfOperations/Company/" + defaultCompanyId + "/User/" + loggedInUserId,
+                    key: "billOfOperationId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "boocode",
+                            width: 120,
+                            sortOrder: "desc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "boodescription",
+                            caption: "BOM Description",
+                        },
+                        {
+                            dataField: "categoryName",
+                            caption: "Category",
+                            width: 140,
+                        },
+                        {
+                            dataField: "productCode",
+                            width: 100
+                        },
+                        {
+                            dataField: "productName",
+                        },
+                        {
+                            dataField: "billOfMaterialName",
+                            caption: "Bill Of Material",
+                        },
+                        //{
+                        //    dataField: "statusName",
+                        //    caption: "Status",
+                        //    width: 120,
+                        //    alignment: "center",
+                        //    cellTemplate: function (container, options) {
+                        //        var html = "";
+
+                        //        if (options.data.statusEnum != null) {
+                        //            var status = {
+                        //                1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                        //                2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                        //                3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                        //            };
+
+                        //            var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                        //        }
+                        //        else {
+                        //            html = "";
+                        //        }
+
+                        //        container.html(html);
+                        //    }
+                        //},
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 130,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.data.statusEnum == 1 || options.data.statusEnum == 2) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "BillOfOperations")/" + options.data.billOfOperationId;
+                                            }
+                                        }).appendTo(container);
+                                    }
+
+                                    //$("<div class='ml-2'/>").dxButton({
+                                    //    icon: "la la-arrow-right",
+                                    //    type: "normal",
+                                    //    hint: "Submit",
+                                    //    elementAttr: {
+                                    //        class: "btn btn-xs"
+                                    //    },
+                                    //    onClick: function (e) {
+                                    //        submitBOO(options.data.billOfOperationId);
+                                    //    }
+                                    //}).appendTo(container);
+
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: options.value == null ? "la la-remove" : "la la-check",
+                                            type: "normal",
+                                            hint: options.value == null ? "Deactivate" : "Activate",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                toggleActivation(options.data.billOfOperationId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                else if (options.data.statusEnum == 3) {
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: options.value == null ? "la la-remove" : "la la-check",
+                                            type: "normal",
+                                            hint: options.value == null ? "Deactivate" : "Activate",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                toggleActivation(options.data.billOfOperationId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + `Manufacturing/BillOfOperationLines/${options.data.billOfOperationId}`,
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                wordWrapEnabled: true,
+                                columnAutoWidth: false,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+                                columns: [
+                                    {
+                                        dataField: "sequenceNo",
+                                        width: 120,
+                                        sortOrder: "asc",
+                                        sortIndex: 1
+                                    },
+                                    {
+                                        dataField: "machineCode",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "machineName",
+                                        caption: "Product Name",
+                                        width: 250
+                                    },
+                                    {
+                                        dataField: "standardDuration",
+                                        format: "#,##0.00",
+                                        width: 120
+                                    },
+                                    {
+                                        dataField: "handlingTime",
+                                        format: "#,##0.00",
+                                        width: 120
+                                    },
+                                    {
+                                        dataField: "standardRate",
+                                        format: "#,##0.00",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "labourRate",
+                                        format: "#,##0",
+                                        width: 100
+                                    },
+                                    ,
+                        {
+                            dataField: "secondaryMachineName",
+                            caption: "Secondary Process/Machine",
+                            width: 200
+                        },
+                        {
+                            dataField: "secondaryStandardDuration",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryHandlingTime",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryStandardRate",
+                            caption: "Secondary Std Machine Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryLabourRate",
+                            caption: "Secondary Std Labour Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                                    {
+                                        dataField: "expiryDate",
+                                        caption: "Actions",
+                                        width: 100,
+                                        allowSorting: false,
+                                        allowFiltering: false,
+                                        cellTemplate: function (container, options) {
+                                            if (options.value == null) {
+                                                $("<div class='ml-2'/>").dxButton({
+                                                    icon: "fas fa-address-book",
+                                                    type: "normal",
+                                                    hint: "Other Overheads",
+                                                    elementAttr: {
+                                                        class: "btn btn-xs"
+                                                    },
+                                                    text: "",
+                                                    onClick: function (e) {
+                                                        $("#hiddenBillOfOperationLineId").val(options.data.billOfOperationLineId);
+                                                        clearOverheadFormFields();
+                                                        bindOverheadGridContainer();
+                                                        bindOverheadList();
+                                                        $('#overheadFormModal').modal('show');
+                                                    }
+                                                }).appendTo(container);
+                                            }
+                                        }
+                                    }
+                                ],
+                                masterDetail: {
+                                    enabled: true,
+                                    template: function (container, options) {
+                                        $("<div>")
+                                            .dxDataGrid({
+                                                dataSource: apiUrl + "Manufacturing/BillOfOperationLineDetails/" + options.key.billOfOperationLineId,
+                                                allowColumnReordering: true,
+                                                allowColumnResizing: true,
+                                                columnAutoWidth: true,
+                                                rowAlternationEnabled: true,
+                                                showRowLines: true,
+                                                showBorders: true,
+                                                onContentReady: function () {
+                                                    $(".dx-datagrid-table").addClass("table");
+                                                    $(".dx-header-row").addClass("table-active");
+                                                },
+                                                columns: [
+                                                    {
+                                                        dataField: "productName",
+                                                        caption: "Component Name",
+                                                        width: 200
+                                                    },
+                                                    {
+                                                        dataField: "unitOfMeasureName",
+                                                        caption: "UOM",
+                                                        width: 100
+                                                    },
+                                                    {
+                                                        dataField: "quantity",
+                                                        format: "#,##0",
+                                                        width: 80
+                                                    },
+                                                    {
+                                                        dataField: "allocatedPct",
+                                                        format: "#,##0.00",
+                                                        width: 80
+                                                    }
+                                                ],
+                                                paging: {
+                                                    pageSize: 10
+                                                },
+                                                pager: {
+                                                    showPageSizeSelector: true,
+                                                    allowedPageSizes: [10, 20],
+                                                    showInfo: true
+                                                },
+                                                groupPanel: {
+                                                    visible: true
+                                                },
+                                                searchPanel: {
+                                                    visible: false
+                                                },
+                                                filterRow: {
+                                                    visible: true
+                                                },
+                                            }).appendTo(container);
+                                    }
+                                },
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                    wordWrapEnabled: true,
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Bill Of Operations",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            //function submitBOO(billOfOperationId) {
+            //    const swalWithBootstrapButtons = Swal.mixin({
+            //        customClass: {
+            //            confirmButton: 'btn btn-success',
+            //            cancelButton: 'btn btn-danger'
+            //        },
+            //        buttonsStyling: false
+            //    });
+
+            //    swalWithBootstrapButtons.fire({
+            //        title: 'Are you sure?',
+            //        text: "The bill of operation will be submitted!",
+            //        type: 'warning',
+            //        showCancelButton: true,
+            //        confirmButtonText: 'Yes',
+            //        cancelButtonText: 'No',
+            //        reverseButtons: true
+            //    }).then((result) => {
+            //        if (result.value) {
+            //            let vm = {
+            //                billOfOperationId: billOfOperationId,
+            //                modifiedUserId: loggedInUserId,
+            //                action: "submit"
+            //            };
+
+            //            $.ajax({
+            //                url: apiUrl + "Manufacturing/BillOfOperations/",
+            //                method: "PUT",
+            //                data: JSON.stringify(vm),
+            //                contentType: "application/json; charset=utf-8",
+            //                success: function () {
+            //                    toastr.success("Record submitted.");
+            //                },
+            //                error: function (jqXHR, textStatus, errorThrown) {
+            //                    toastr.error(jqXHR.responseText);
+            //                },
+            //                complete: function () {
+            //                    bindDataGrid();
+            //                }
+            //            });
+            //        } else if (result.dismiss === Swal.DismissReason.cancel) {
+            //        }
+            //    });
+            //}
+
+            function toggleActivation(billOfOperationId) {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfOperations/" + billOfOperationId + "/User/" + loggedInUserId + "/Company/" + defaultCompanyId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            function bindOverheadGridContainer() {
+                $("#overheadGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/BillOfOperationLineOverheads/" + $("#hiddenBillOfOperationLineId").val(),
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "overheadId"
+                        },
+                        {
+                            dataField: "overheadName",
+                            caption: "Overhead",
+                        },
+                        {
+                            dataField: "amount",
+                            caption: "Cost",
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#cmbOverhead").val(options.data.supportDataId).trigger("change");
+                                            $("#txtCost").val(options.data.amount);
+                                        }
+                                    }).appendTo(container);
+                                }
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        overheadActivation(options.data.billOfOperationLineId, options.data.supportDataId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                });
+            }
+
+            $("#btnOverheadSave").on("click", function () {
+                let billOfOperationLineId = parseInt($("#hiddenBillOfOperationLineId").val());
+                let overheadId = parseInt($("#cmbOverhead").val());                
+                let amount = parseFloat($("#txtCost").val());
+
+                if (isNaN(billOfOperationLineId)) {
+                    toastr.error("Please select an overhead.");
+                    return;
+                }
+
+                let billOfOperationLineOverhead = {
+                    billOfOperationLineId,
+                    supportDataId : overheadId,
+                    amount,
+                    modifiedUserId : loggedInUserId,
+                };
+
+                saveBillOfOperationLineOverheadData(billOfOperationLineOverhead);
+            });
+
+            function saveBillOfOperationLineOverheadData(billOfOperationLineOverhead) {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfOperationLineOverheads",
+                    method: "POST",
+                    data: JSON.stringify(billOfOperationLineOverhead),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("overhead details saved successfully.");
+                        $("#overheadGridContainer").dxDataGrid("instance").refresh();
+                        clearOverheadFormFields();
+                        //$('#overheadFormModal').modal('hide');
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            $("#btnOverheadCancel").on("click", function () {
+                clearOverheadFormFields();
+            });
+
+            function clearOverheadFormFields() {
+                $("#cmbOverhead").val("").trigger("change");
+                $("#txtCost").val("0");
+            }
+
+            function overheadActivation(billOfOperationLineId, overheadId) {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfOperationLineOverheads/" + billOfOperationLineId + "/Overhead/" + overheadId + "/User/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        $("#overheadGridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            function bindOverheadList() {
+                $("#cmbOverhead").empty();
+                $("#cmbOverhead").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/37/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbOverhead").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+        });
+    </script>
+}

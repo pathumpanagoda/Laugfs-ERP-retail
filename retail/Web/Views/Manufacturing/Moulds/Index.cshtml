@@ -1,0 +1,549 @@
+﻿@{
+    ViewBag.Title = "Moulds";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Manufacturing
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New mould</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbCategory">Category </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbCategory">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtMouldCode" class="form-control-label">Mould Code </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtMouldCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtMouldMeasure" class="form-control-label">Mould Measure </label>
+                        <input type="text" class="form-control form-control-sm" id="txtMouldMeasure">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtRimSize" class="form-control-label">Rim Size </label>
+                        <input type="text" class="form-control form-control-sm" id="txtRimSize">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtMeasurement" class="form-control-label">Measurement </label>
+                        <input type="text" class="form-control form-control-sm" id="txtMeasurement">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtBrand" class="form-control-label">Brand </label>
+                        <input type="text" class="form-control form-control-sm" id="txtBrand">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtFix" class="form-control-label">FIX </label>
+                        <input type="text" class="form-control form-control-sm" id="txtFix">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtCavityCount" class="form-control-label">Cavity Count </label> <span class="require">*</span>
+                        <input type="number" class="form-control form-control-sm" id="txtCavityCount">
+                    </div>
+                    <div class="form-group">
+                        <label for="deYearOfConstruction" class="form-control-label">Year Of Construction </label>
+                        <input type="text" class="form-control form-control-sm js-datepicker-years" id="deYearOfConstruction" readonly>
+                    </div>
+                    <input id="hiddenId" value="0" type="hidden" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin:: Cavity Modal-->
+<div class="modal fade" id="CavityModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">Cavities</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="txtCavityCode" class="form-control-label">Cavity Code </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtCavityCode">
+                    </div>
+                    <input id="hiddenMouldId" value="0" type="hidden" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnCavitySave" class="btn btn-primary">Save</button>
+            </div>
+
+            <div class="modal-body">
+                <form>
+                    <div id="cavityContainer" style="width:100%"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            let cavitiesGrid = null;
+            bindCategoryList();
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                saveMouldData();
+            });
+
+            $("#btnCavitySave").on("click", function () {
+                saveCavityData();
+            });
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + `Manufacturing/Moulds/${companyId}`,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                wordWrapEnabled: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "mouldCode"
+                    },
+                    {
+                        dataField: "categoryName"
+                    },
+                    {
+                        dataField: "mouldMeasure",
+                    },
+                    {
+                        dataField: "rimSize",
+                    },
+                    {
+                        dataField: "measurement",
+                    },
+                    {
+                        dataField: "brand"
+                    },
+                    {
+                        dataField: "fix",
+                        caption: "FIX"
+                    },
+                    {
+                        dataField: "cavityCount",
+                    },
+                    {
+                        dataField: "yearOfConstruction",
+                        width: 100,
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            clearFields();
+                                            $("#hiddenId").val(options.data.mouldId);
+                                            $("#txtMouldCode").val(options.data.mouldCode);
+                                            $("#txtMouldMeasure").val(options.data.mouldMeasure);
+                                            $("#cmbCategory").val(options.data.categoryId || "").change();
+                                            $("#txtMeasurement").val(options.data.measurement);
+                                            $("#txtRimSize").val(options.data.rimSize);
+                                            $("#txtBrand").val(options.data.brand);
+                                            $("#txtFix").val(options.data.fix);
+                                            $("#txtCavityCount").val(options.data.cavityCount);
+                                            $("#deYearOfConstruction").val(options.data.yearOfConstruction);
+                                            $("#formModalLabel").text("Edit mould");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Cavities",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                $("#hiddenMouldId").val(options.data.mouldId);
+                                                $("#txtCavityCode").val("");
+                                                bindCavitiesGrid(options.data.mouldId);
+                                                $('#CavityModal').modal('show');
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                            }
+
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: options.value == null ? "la la-remove" : "la la-check",
+                                type: "normal",
+                                hint: options.value == null ? "Deactivate" : "Activate",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    toggleActivation(options.data);
+                                }
+                            }).appendTo(container);
+                        }
+                    }],
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: false,
+                    fileName: "@ViewBag.Title",
+                    allowExportSelectedData: false
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+
+            function bindCategoryList() {
+                $.ajax({
+                    url: apiUrl + `Common/SupportData/ShortList/38/Company/${companyId}`,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbCategory").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function toggleActivation(mould) {
+                mould.modifiedUserId = modifiedUserId
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Moulds",
+                    method: "DELETE",
+                    data: JSON.stringify(mould),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            function saveMouldData() {
+                let mouldId = parseInt($("#hiddenId").val()) || 0;
+                let mouldCode = $("#txtMouldCode").val();
+                let mouldMeasure = $("#txtMouldMeasure").val();
+                let categoryId = parseInt($("#cmbCategory").val()) || null;
+                let measurement = $("#txtMeasurement").val();
+                let rimSize = $("#txtRimSize").val();
+                let brand = $("#txtBrand").val();
+                let fix = $("#txtFix").val();
+                let cavityCount = $("#txtCavityCount").val();//parseInt($("#txtCavityCount").val());
+                let yearOfConstruction = parseInt($("#deYearOfConstruction").val()) || null;
+
+                if (!categoryId) {
+                    toastr.error("Please select a category.");
+                    return;
+                }
+                if (mouldCode == "") {
+                    toastr.error("Please enter mould code.");
+                    return;
+                }
+                if (!cavityCount) {
+                    toastr.error("Please enter cavity count.");
+                    return;
+                }
+                if (yearOfConstruction > new Date().getFullYear()) {
+                    toastr.error("Please enter a valid year of construction.");
+                    return;
+                }
+
+                let mould = {
+                    mouldId,
+                    mouldCode,
+                    mouldMeasure,
+                    categoryId,
+                    measurement,
+                    brand,
+                    rimSize,
+                    fix,
+                    cavityCount,
+                    yearOfConstruction,
+                    modifiedUserId,
+                    companyId
+                };
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Moulds",
+                    method: "POST",
+                    data: JSON.stringify(mould),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Mould saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindCavitiesGrid(mouldId) {
+                cavitiesGrid = $("#cavityContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/MouldCavities/" + mouldId,
+                    key: "cavityId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "cavityCode"
+                        },
+                        {
+                            dataField: "cavityId",
+                            caption: "Remove",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Remove",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        removeCavity(options.data);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function saveCavityData() {
+                let mouldId = parseInt($("#hiddenMouldId").val());
+                let cavityCode = $("#txtCavityCode").val();
+                
+                if (cavityCode == "") {
+                    toastr.error("Please enter a cavity code.");
+                    return;
+                }
+
+                let mouldCavity = {
+                    mouldId,
+                    cavityCode,
+                    modifiedUserId
+                };
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/MouldCavities/" + companyId,
+                    method: "POST",
+                    data: JSON.stringify(mouldCavity),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Mould cavity saved successfully.");
+                        $("#txtCavityCode").val("");
+                        cavitiesGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function removeCavity(mouldCavity) {
+                mouldCavity.modifiedUserId = modifiedUserId;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/MouldCavities/" + companyId,
+                    method: "DELETE",
+                    data: JSON.stringify(mouldCavity),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Cavity removed.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        cavitiesGrid.refresh();
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val("0");
+                $("#txtMouldCode").val("");
+                $("#txtMouldMeasure").val("");
+                $("#cmbCategory").val("").change();
+                $("#txtMeasurement").val("");
+                $("#txtRimSize").val("");
+                $("#txtBrand").val("");
+                $("#txtFix").val("");
+                $("#txtCavities").val("");
+                $("#txtCavitiesId").val("");
+                $("#deYearOfConstruction").val("")
+                $("#formModalLabel").text("New mould");
+            }
+        });
+    </script>
+}
+

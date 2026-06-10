@@ -1,0 +1,397 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="col-lg-6">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-4">
+                        <label for="cmbMachine">Resource Name </label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbMachine">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4">
+                        <label for="txtDaylightCount">No Of Daylights </label>
+                        <input type="text" class="form-control form-control-sm" id="txtDaylightCount" disabled />
+                    </div>
+                </div>
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <!--begin::Portlet-->
+            <div class="kt-portlet">
+                <div class="kt-portlet__head">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            Machine Moulds
+                        </h3>
+                    </div>
+                    <div class="kt-portlet__head-toolbar">
+                        <div class="kt-portlet__head-wrapper">
+                            <div class="kt-portlet__head-actions">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--begin::Form-->
+                <form class="kt-form" id="form">
+                    <div class="kt-portlet__body">
+                        <div id="machineMOuldsContainer">
+                            <h1>CONETNT HERE</h1>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            let machineMoulds = [];
+            let dataGrid = null;
+            let machineId = 0;
+            
+            let machineMouldsGrid = null;
+
+            bindMachineList();
+            //bindDataGrid(0);
+
+            bindMachineMouldsGrid();
+
+            $("#cmbMachine").on("change", function () {
+                machineId = parseInt($("#cmbMachine").val());
+
+                if (isNaN(machineId))
+                    machineId = 0;
+
+                getMachineDetails();
+                getLineData(machineId);
+            });
+
+            function getLineData(machineId) {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/MachineMoulds?companyId=" + companyId + "&machineId=" + machineId,
+                    method: "GET",
+                    success: function (result) {
+                        machineMoulds = result.data;
+                        bindDataGrid();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindMachineMouldsGrid() {
+
+                let companyId = 1;
+                linesGrid = $("#machineMOuldsContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/Machines/MachinesMoulds",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    wordWrapEnabled: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "machineCode",
+                            caption: "Machine Code"
+                        },
+                        {
+                            dataField: "machineName",
+                            caption: "Machine Name",
+                            sortOrder: "asc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "dayLightNumber",
+                            caption: "Daylight Number",
+                        },
+                        {
+                            dataField: "mouldName",
+                            caption: "Mould Measure",
+                        },
+                        {
+                            dataField: "mouldCode",
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindDataGrid() {
+                dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: machineMoulds,
+                    key: "mouldId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "dayLightNumber",
+                        },
+                        {
+                            dataField: "mouldId",
+                            caption: "Mould",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxSelectBox({
+                                    dataSource: new DevExpress.data.CustomStore({
+                                        loadMode: "raw",
+                                        key: "id",
+                                        load: function () {
+                                            return $.getJSON(apiUrl + "Manufacturing/Moulds/ShortList/" + companyId);
+                                        }
+                                    }),
+                                    valueExpr: "id",
+                                    displayExpr: "description",
+                                    value: options.data.mouldId,
+                                    searchEnabled: true,
+                                    onValueChanged: function (e) {
+                                        saveLineData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "machineMouldId",
+                            caption: "Actions",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.data.mouldId) {
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Remove",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                removeLine(options.data.machineMouldId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindMachineList() {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Machines/ShortList/type/2/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbMachine").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getMachineDetails() {
+                let machineId = parseInt($("#cmbMachine").val());
+
+                $("#txtDaylightCount").val("0");
+                
+                if (!machineId)
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Machines/Single/" + machineId,
+                    method: "GET",
+                    success: function (result) {
+                        $("#txtDaylightCount").val(result.dayLightCount);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function saveLineData(lineData, fieldValue) {
+                machineId = parseInt($("#cmbMachine").val());
+
+                if (lineData.column.dataField.includes('mouldId')) {
+                    if (fieldValue == lineData.data.mouldId)
+                        return;
+
+                    lineData.data.mouldId = fieldValue;
+                }
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/MachineMoulds/" + loggedInUserId,
+                    method: "POST",
+                    data: JSON.stringify(machineMoulds),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Record updated");
+                        getLineData(machineId);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        getLineData(machineId);
+                    }
+                });
+
+                
+            }
+
+            function removeLine(machineMouldId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The mould will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Manufacturing/MachineMoulds/" + machineMouldId + "/User/" + loggedInUserId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Mould removed");
+                                getLineData(machineId);
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+        });
+    </script>
+}
+

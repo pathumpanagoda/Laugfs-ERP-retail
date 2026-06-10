@@ -1,0 +1,563 @@
+﻿﻿
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            @{
+                                if (ViewBag.CanCreate)
+                                {
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const typeEnum = @ViewBag.TypeEnum
+        
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = typeEnum == 1 ? "@Url.Action("NewInbound", "SubContractOrders")" : "@Url.Action("NewOutbound", "SubContractOrders")";
+            });
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            bindDataGrid();
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+                $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/SubContractOrders?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString + "&typeEnum=" + typeEnum,
+                    key: "subContractOrderId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    wordWrapEnabled: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            width: 100,
+                        },
+                        {
+                            dataField: "docDate",
+                            dataType: "date",
+                            width: 100,
+                            format: "yyyy-MM-dd"
+                        },
+                        {
+                            dataField: "supplierName",
+                            caption: "Contractor",
+                            visible: typeEnum == 1
+                        },
+                        {
+                            dataField: "customerName",
+                            caption: "Contractor",
+                            visible: typeEnum == 2
+                        },
+                        {
+                            dataField: "remarks",
+                        },
+                        {
+                            dataField: "submittedDate",
+                            dataType: "date",
+                            width: 100,
+                            format: "yyyy-MM-dd",
+                            cellTemplate: function (container, options) {
+                                let submittedDate = options.value || options.data.expiryDate;
+
+                                if (submittedDate) {
+                                    container.text(getFormattedDate(submittedDate));
+                                }
+                            }
+                        },
+                        {
+                            dataField: "statusEnum",
+                            caption: "Status",
+                            allowFiltering: false,
+                            alignment: "center",
+                            width: 100,
+                            cellTemplate: function (container, options) {
+                                var html = "";
+
+                                if (options.data.statusEnum != null) {
+                                    var status = {
+                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                        2: { 'title': 'Submitted', 'class': ' kt-badge--success' },
+                                        3: { 'title': 'Converted', 'class': ' kt-badge--primary' },
+                                        4: { 'title': 'Cancelled', 'class': ' kt-badge--danger' }
+                                    };
+
+                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                }
+                                else {
+                                    html = "";
+                                }
+
+                                container.html(html);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 130,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.data.statusEnum == 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = typeEnum == 1 ? `@Url.Action("EditInbound", "SubContractOrders")/${options.data.subContractOrderId}`
+                                                    : `@Url.Action("EditOutbound", "SubContractOrders")/${options.data.subContractOrderId}`
+                                            }
+                                        }).appendTo(container);
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Submit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitSubContractOrder(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Cancel",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cancelSubContractOrder(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum == 2) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-rotate-right",
+                                            type: "normal",
+                                            hint: "Convert to GRN",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                convertToGRN(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum != 1) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = typeEnum == 1 ? `@Url.Action("EditInbound", "SubContractOrders")/${options.data.subContractOrderId}`
+                                                    : `@Url.Action("EditOutbound", "SubContractOrders")/${options.data.subContractOrderId}`
+                                            }
+                                        }).appendTo(container);
+                                }
+
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template: function (container, options) {
+                            $("<div>")
+                                .dxDataGrid({
+                                    dataSource: apiUrl + `Procurement/SubContractOrderLines/${options.data.subContractOrderId}/Company/${defaultCompanyId}`,
+                                    allowColumnReordering: true,
+                                    allowColumnResizing: true,
+                                    wordWrapEnabled: true,
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showBorders: true,
+                                    onContentReady: function () {
+                                        $(".dx-datagrid-table").addClass("table");
+                                        $(".dx-header-row").addClass("table-active");
+                                    },
+
+                                    columns: [
+                                        {
+                                            dataField: "productName"
+                                        },
+                                        {
+                                            dataField: "baseUnitOfMesureName",
+                                            caption: "Default UOM"
+                                        },
+                                        {
+                                            dataField: "docUnitOfMesureName",
+                                            caption: "Requesting UOM"
+                                        },
+                                        {
+                                            dataField: "expectedDeliveryDate",
+                                            dataType: "date",
+                                            width: 100,
+                                            format: "yyyy-MM-dd",
+                                        },
+                                        {
+                                            dataField: "deliveryDate",
+                                            dataType: "date",
+                                            width: 100,
+                                            format: "yyyy-MM-dd",
+                                            caption: "Customer Delivery Date"
+                                        },
+                                        {
+                                            dataField: "quantity",
+                                            width: 100,
+                                            format: "#,##0"
+                                        },
+                                        {
+                                            dataField: "onHandQuantity",
+                                            width: 100,
+                                            format: "#,##0"
+                                        },
+                                        {
+                                            dataField: "allocatedQuantity",
+                                            width: 100,
+                                            format: "#,##0"
+                                        },
+                                        {
+                                            dataField: "onShipmentQuantity",
+                                            width: 100,
+                                            format: "#,##0",
+                                            visible: typeEnum == 1
+                                        },
+                                        //{
+                                        //    dataField: "remarks",
+                                        //}
+                                    ],
+                                    paging: {
+                                        pageSize: 10
+                                    },
+                                    pager: {
+                                        showPageSizeSelector: true,
+                                        allowedPageSizes: [10, 20],
+                                        showInfo: true
+                                    },
+                                    groupPanel: {
+                                        visible: true
+                                    },
+                                    searchPanel: {
+                                        visible: false
+                                    },
+                                    filterRow: {
+                                        visible: true
+                                    },
+                                }).appendTo(container);
+                        }
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "SubContractOrder",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+
+            function cancelSubContractOrder(subContractOrder) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The sub contract order will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+
+                    if (result.value) {
+
+                        subContractOrder.action = "cancel";
+                        subContractOrder.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/SubContractOrders",
+                            method: "PUT",
+                            data: JSON.stringify(subContractOrder),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record cancelled.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitSubContractOrder(subContractOrder) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The contract order will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        subContractOrder.action = "submit";
+                        subContractOrder.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/SubContractOrders",
+                            method: "PUT",
+                            data: JSON.stringify(subContractOrder),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToGRN(subContractOrder) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The sub contract order will be converted to GRN!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        subContractOrder.action = "convertToGRN";
+                        subContractOrder.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/SubContractOrders",
+                            method: "PUT",
+                            data: JSON.stringify(subContractOrder),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (goodsReceiveNoteId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Sub contract order has been converted to a goods receive note.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "GRNS")/" + goodsReceiveNoteId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+        });
+    </script>
+}

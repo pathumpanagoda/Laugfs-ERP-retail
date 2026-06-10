@@ -1,0 +1,270 @@
+﻿
+@{
+    ViewBag.Title = "Internal Dispatch Approval";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Purchase Orders
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your internal dispatch approvals
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        @*<div class="kt-portlet__head-actions">
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_TxnWorkFlowStatusLines")
+
+@section scripts{
+
+
+    <script>
+
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+            let canApprove = @Json.Encode(ViewBag.CanApprove);
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            bindDataGrid();
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Inventory/InternalDispatches/ForApproval?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString + "&typeEnum=1",
+                    key: "InternalDispatchId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            width: 100,
+                            sortOrder: "desc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "docDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 150,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.data.txnWorkFlowId) {
+                                 if (canApprove) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-check",
+                                            type: "normal",
+                                            hint: "Approve",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                updateStatus(options.data, 2);
+                                            }
+                                        }).appendTo(container);
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Reject",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                updateStatus(options.data, 3);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "InternalDispatch_Approval",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function updateStatus(internalDispatch, statusEnum) {
+                internalDispatch.action = "update work flow";
+                internalDispatch.statusEnum = statusEnum;
+                internalDispatch.modifiedUserId = loggedInUserId;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/InternalDispatches",
+                    method: "PUT",
+                    data: JSON.stringify(internalDispatch),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        bindDataGrid();
+                    }
+                });
+            }
+        });
+
+    </script>
+
+    @Scripts.Render("~/Scripts/txnWorkFlowStatusLines.js");
+
+}

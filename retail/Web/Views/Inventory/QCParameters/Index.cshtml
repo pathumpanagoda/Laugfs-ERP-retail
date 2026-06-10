@@ -1,0 +1,332 @@
+﻿
+@{
+    ViewBag.Title = "QC Parameters";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New QC Parameter</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <div class="form-group row">
+                            <label for="txtDescription" class="form-control-label">Description</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm" id="txtDescription">
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtUOM" class="form-control-label">Unit Of Measure</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm" id="txtUOM">
+                        </div>
+                        <div class="form-group row">
+                            <label>Sequence Number</label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm bootstrap-touchspin-vertical-btn" id="txtSeqNumber" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val()); 
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/QCParameters/" + companyId,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "parameterId",
+                    },
+                    {
+                        dataField: "parameterDescription",
+                        caption: "Parameter"
+                    },
+                    {
+                        dataField: "unitOfMeasure",
+                    },
+                    {
+                        dataField: "parameterSequence",
+                        caption: "Sequence No"
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenId").val(options.data.parameterId);
+                                            $("#hiddenCreationDate").val(options.data.creationDate);
+                                            $("#txtDescription").val(options.data.parameterDescription);
+                                            $("#txtUOM").val(options.data.unitOfMeasure);
+                                            $("#txtSeqNumber").val(options.data.parameterSequence);
+                                            $("#formModalLabel").text("Edit QC Parameter");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                   icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        console.log(options.data);
+                                        toggleActivation(options.data.parameterId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "QCParameters",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Inventory/QCParameters/" + id + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let parameterId = parseInt($("#hiddenId").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let parameterDescription = $("#txtDescription").val();
+                let unitOfMeasure = $("#txtUOM").val();
+                let parameterSequence = parseInt($("#txtSeqNumber").val());
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                if (parameterDescription == "") {
+                    toastr.error("Description cannot be empty.");
+                    return;
+                }
+                if (unitOfMeasure == "") {
+                    toastr.error("Unit Of Measure cannot be empty.");
+                    return;
+                }
+
+                if (isNaN(parameterSequence)) {
+                    toastr.error("Please enter a sequence number.");
+                    return;
+                }
+
+                let vm = {
+                    parameterId,
+                    parameterDescription,
+                    unitOfMeasure,
+                    parameterSequence,
+                    creationDate,
+                    modifiedUserId,
+                    companyId
+                };
+
+                saveData(vm);
+            });
+
+            function saveData(vm) {
+                $.ajax({
+                    url: apiUrl + "Inventory/QCParameters",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#hiddenCreationDate").val(null); 
+                $("#txtDescription").val("");
+                $("#txtUOM").val("");
+                $("#txtSeqNumber").val("");
+                $("#formModalLabel").text("New QC Parameter");
+            }
+
+            $('#txtSeqNumber').TouchSpin({
+                buttondown_class: 'btn btn-secondary',
+                buttonup_class: 'btn btn-secondary',
+                verticalbuttons: true,
+                verticalup: '<i class="la la-angle-up"></i>',
+                verticaldown: '<i class="la la-angle-down"></i>',
+                min: 0,
+                max: 9999999999999999999
+            });
+        });
+    </script>
+}
+

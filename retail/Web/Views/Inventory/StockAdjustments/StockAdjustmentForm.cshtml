@@ -1,0 +1,809 @@
+﻿@{
+    ViewBag.Title = "Stock Adjustment Note";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "StockAdjustments")' class="kt-subheader__breadcrumbs-link">
+                        Stock Adjustments
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Stock Adjustment Note <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+
+                        <form class="kt-form" id="form">
+                            <div class="kt-portlet__foot d-flex justify-content-start">
+                                <div class="kt-form__actions">
+                                    <button type="button" id="btnSaveDraft" class="btn btn-primary">Save as Draft</button>
+                                    <button type="button" id="btnPostSan" class="btn btn-primary">Post SAN</button>
+                                    @*<a href="@Url.Action("Index", "StockAdjustments")" class="btn btn-secondary">Cancel</a>*@
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                </div>
+                
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label for="sanNumber">SAN Number <span class="require">*</span></label>
+                                <input type="text" class="form-control form-control-sm" id="sanNumber" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Doc Date </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" readonly />
+                            </div>
+
+                        </div>
+                        <!--<div class="form-group row">-->
+                            
+                            @*<div class="col-lg-6">
+                                <label for="sanTime">Time </label>
+                                <input type="time" class="form-control form-control-sm" id="sanTime" />
+                            </div>*@
+                        <!--</div>-->
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label for="sanEnteredUser">Entered User</label>
+                                <input type="text" class="form-control form-control-sm" id="sanEnteredUser" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="sanUpdateUser">Updated User </label>
+                                <input type="text" class="form-control form-control-sm" id="sanUpdateUser" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label for="sanProcessedUser">Processed User</label>
+                                <input type="text" class="form-control form-control-sm" id="sanProcessedUser" />
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+                <!--end::Accordion-->
+
+
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <!--begin::Portlet-->
+                        <div class="kt-portlet">
+                            
+                            <!--begin::Form-->
+                            <form class="kt-form" id="form">
+                                <div class="kt-portlet__body">
+                                    <div id="linesContainer"></div>
+                                </div>
+                                @*<div class="kt-portlet__foot">
+                                    <div class="kt-form__actions">
+                                        <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                        <a href="@Url.Action("Index", "StockAdjustments")" class="btn btn-secondary">Cancel</a>
+                                    </div>
+                                </div>*@
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    <!-- end:: Content -->
+</div>
+
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel">Add Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Add Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+    $(function () {
+        let vm = {
+            stockAdjustmentId: 0,
+            companyId: 0,           
+            modifiedUserId: 0,
+            stockAdjustmentLines: []
+        };
+
+        const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+        const loggedInUserId = parseInt($("#hiddenUserId").val());
+        const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+        const stockAdjustmentId = @ViewBag.Id;
+        let natureEnum = 0;
+        let readOnly = true;
+        let linesGrid = null;
+
+        if (stockAdjustmentId > 0)
+            initModel();
+        else {
+            $('#deDocDate').datepicker('update', getCurrentDate());
+            bindWarehouseList();
+            bindReasonList();
+            bindLinesGrid();
+            bindDepartmentList();
+        }
+
+        $("#btnSaveDraft").click(function () {
+            saveFormData();
+        });
+
+        $("#btnPostSan").click(function () {
+            saveFormData();
+        });
+
+        console.log(saveFormData.toString());
+
+        
+
+        $("#btnNewLine").on("click", function () {
+            clearFields();
+            bindProductList();
+            $('#lineModal').modal('show');
+        });
+
+        $("#cmbProduct").change(function () {
+            getProductDetails();
+        });
+
+        $("#txtSerialNumber").blur(function () {
+            let serialNumber = $("#txtSerialNumber").val();
+            bindUnitCostBySerialList(serialNumber);
+        });
+
+        $("#txtBatchNumber").blur(function () {
+            let batchNumber = $("#txtBatchNumber").val();
+            bindUnitCostByBatchList(batchNumber);
+        });
+
+        $("#cmbUnitCost").change(function () {
+            natureEnum = $("#hiddenProductNature").val();
+
+            let unitCost = $("#cmbUnitCost option:selected").text();
+            $("#txtUnitCost").val(unitCost);
+
+            if (natureEnum == 3) {
+                bindWarehouseQuantitiesBySerialNumber();
+            }
+            else if (natureEnum == 2) {
+                bindWarehouseQuantitiesByBatchNumber();
+            }
+            else {
+                bindWarehouseQuantities();
+            }
+
+        });
+
+        $("#btnAddLine").click(function () {
+            addLine();
+        });
+
+        function initModel() {
+            $.ajax({
+                url: apiUrl + "Inventory/StockAdjustments/Single/" + stockAdjustmentId,
+                method: "GET",
+                success: function (result) {
+                    vm = result;
+                    getLineData(false);
+
+                    readOnly = vm.statusEnum != 1 && vm.statusEnum != 6;
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getLineData(isRefresh) {
+            $.ajax({
+                url: apiUrl + `Inventory/StockAdjustmentLines/${stockAdjustmentId}/company/${defaultCompanyId}`,
+                method: "GET",
+                success: function (result) {
+                    vm.stockAdjustmentLines = result;
+
+                    if (isRefresh) { //lines grid update
+                        bindLinesGrid();
+                    }
+                    else
+                        bindControls();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindControls() {
+            $("#txtCode").val(vm.docNumber);
+            $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+
+            if (readOnly)
+                $("#btnPostSan").hide();
+
+            bindWarehouseList();
+            bindReasonList();
+            bindLinesGrid();
+            bindDepartmentList();
+
+        }
+
+        function bindLinesGrid() {
+            linesGrid = $("#linesContainer").dxDataGrid({
+                dataSource: vm.stockAdjustmentLines,
+                key: "generatedId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "stockAdjustmentId",
+                        caption: "SAN Number",
+                        width: 220
+                    },
+                    {
+                        dataField: "Remarks",
+                        caption: "Description",
+                        width: 310,
+                    },
+                    {
+                        dataField: "onHandQuantity",
+                        caption: "Physical Stock",
+                        width: 220,
+                    },
+                    {
+                        dataField: "amount",
+                        caption: "Amount (Rs.)",
+                        width: 220,
+                    },
+                    
+                ],
+                wordWrapEnabled: true,
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+        }
+
+        function saveFormData() {
+            let warehouseId = parseInt($("#cmbWarehouse").val());
+            let reasonId = parseInt($("#cmbReason").val());
+            let docDateInput = document.getElementById('#deDocDate');
+            let date = new Date(deDocDate.value);
+            let sanEnteredUser = loggedInUserId;
+            let sanUpdateUser = $("#sanUpdateUser").val();
+            let sanProcessedUser = $("#sanProcessedUser").val();
+            let companyId = defaultCompanyId;
+            let departmentId = parseInt($("#cmbDepartment").val());
+            let sanNumber = $("#sanNumber").val();
+
+            if (isNaN(stockAdjustmentId)) {
+                toastr.error("Please select a Stock Adjustment Note.");
+                return;
+            }
+            
+
+            $("#btnPostSan").attr("disabled", "disabled");
+
+            vm.stockAdjustmentId = stockAdjustmentId;
+            vm.companyId = companyId;
+            //vm.warehouseId = warehouseId;
+            //vm.reasonId = reasonId;
+            //vm.docDate = docDate;
+            //vm.modifiedUserId = modifiedUserId;
+            //vm.departmentId = departmentId;
+            vm.modifiedUserId = loggedInUserId;
+            vm.sanEnteredUser = sanEnteredUser;
+            vm.sanUpdateUser = sanUpdateUser;
+            vm.sanProcessedUser = sanProcessedUser;
+            const formattedDate = date.toISOString();
+
+            console.log(JSON.stringify(vm));
+            console.log(formattedDate);
+
+            $.ajax({
+                url: apiUrl + "Inventory/StockAdjustments",
+                method: "POST",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    swal.fire({
+                        "title": "Success",
+                        "text": "Record saved!",
+                        "type": "success",
+                        "confirmButtonClass": "btn btn-primary",
+                        "onClose": function (e) {
+                            window.location = "@Url.Action("Index", "StockAdjustments")";
+                        }
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    swal.fire({
+                        "title": "Error",
+                        "text": jqXHR.responseText,
+                        "type": "error",
+                        "confirmButtonClass": "btn btn-primary",
+                        "onClose": function (e) {
+                        }
+                    });
+
+                    $("#btnPostSan").removeAttr("disabled");
+                }
+            });
+        }
+
+        function removeLine(generatedId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The stock adjustment line will be removed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, cancel!',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                        var indexToRemove = -1;
+                        $.each(vm.stockAdjustmentLines, function (index, item) {
+                            if (item.generatedId == generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            vm.stockAdjustmentLines.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+
+                            linesGrid.refresh();
+                        }
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            })
+        }
+
+        // #region bind dropdowns
+
+        function bindWarehouseList() {
+            $("#cmbWarehouse").empty();
+                $("#cmbWarehouse").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Warehouses/ShortListWithWIP/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbWarehouse").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (vm.stockAdjustmentId > 0)
+                        $("#cmbWarehouse").val(vm.warehouseId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindReasonList() {
+            $.ajax({
+                url: apiUrl + "common/SupportData/ShortList/32/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbReason").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (vm.stockAdjustmentId > 0)
+                        $("#cmbReason").val(vm.reasonId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindProductList() {
+
+            $("#cmbProduct").empty();
+                $("#cmbProduct").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Products/NonServiceProductShortList/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbProduct").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindUnitCostList() {
+            let warehouseId = parseInt($("#cmbWarehouse").val());
+            let productId = parseInt($("#cmbProduct").val());
+
+            $("#cmbUnitCost").empty();
+            $("#cmbUnitCost").append(
+                $("<option></option>").val("").html("Select an option")
+            );
+
+            if (isNaN(productId) || isNaN(warehouseId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/WarehouseProducts/UnitCostShortList/Warehouse/" + warehouseId + "/Product/" + productId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbUnitCost").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindUnitCostBySerialList(serialNumber) {
+            let warehouseId = parseInt($("#cmbWarehouse").val());
+            let productId = parseInt($("#cmbProduct").val());
+
+            $("#cmbUnitCost").empty();
+            $("#cmbUnitCost").append(
+                $("<option></option>").val("").html("Select an option")
+            );
+
+            if (isNaN(productId) || isNaN(warehouseId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/WarehouseProducts/UnitCostBySerialShortList/Warehouse/" + warehouseId + "/Product/" + productId + "/Serial/" + serialNumber,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbUnitCost").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindUnitCostByBatchList(batchNumber) {
+            let warehouseId = parseInt($("#cmbWarehouse").val());
+            let productId = parseInt($("#cmbProduct").val());
+
+            $("#cmbUnitCost").empty();
+            $("#cmbUnitCost").append(
+                $("<option></option>").val("").html("Select an option")
+            );
+
+            if (isNaN(productId) || isNaN(warehouseId))
+                return;
+
+            let vm = {
+                warehouseId,
+                productId,
+                batchNumber
+            };
+
+            $.ajax({
+                url: apiUrl + "Inventory/WarehouseProducts/UnitCostByBatch",
+                method: "POST",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbUnitCost").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindUOMList(defaultUnitOfMeasureId) {
+                let productId = parseInt($("#cmbProduct").val());
+
+                $("#cmbUOM").empty();
+                $("#cmbUOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (defaultUnitOfMeasureId > 0)
+                            $("#cmbUOM").val(defaultUnitOfMeasureId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+        }
+
+        function bindDepartmentList() {
+            $("#cmbDepartment").empty();
+            $("#cmbDepartment").append(
+                $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        $("#cmbDepartment").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (vm.stockAdjustmentId == 0)
+                        bindDefaultDepartment();
+                    else
+                        $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindDefaultDepartment() {
+            $.ajax({
+                url: apiUrl + "Administration/Departments/DefaultDepartment/User/" + loggedInUserId + "/company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    if (result != null)
+                        $("#cmbDepartment").val(result.departmentId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+
+        function getProductDetails() {
+            let productId = parseInt($("#cmbProduct").val());
+
+            if (isNaN(productId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/Products/" + productId,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandQty").val("0");
+                    $("#txtAllocatedQty").val("0");
+                    $("#hiddenProductNature").val("0");
+                    bindUOMList(result.defaultUnitOfMeasureId);
+                    $("#hiddenProductNature").val(result.natureEnum);
+                    showBatchSerialData(result.natureEnum);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function showBatchSerialData(natureEnum) {
+            if (natureEnum == 3) {
+                $("#dvSerialRow").show();
+                $("#dvBatchRow").hide();
+            }
+            else if (natureEnum == 2) {
+                $("#dvSerialRow").hide();
+                $("#dvBatchRow").show();
+            }
+            else {
+                $("#dvSerialRow").hide();
+                $("#dvBatchRow").hide();
+                bindUnitCostList();
+            }
+
+        }
+
+        function bindWarehouseQuantities() {
+            let productId = $("#cmbProduct").val();
+            let warehouseId = $("#cmbWarehouse").val();
+            let warehouseProductId = $("#cmbUnitCost").val();
+
+            if (!productId || !warehouseId || !warehouseProductId)
+                return;
+
+            $.ajax({
+                url: apiUrl + `Inventory/WarehouseProducts/${warehouseProductId}/Warehouse/${warehouseId}/Product/${productId}`,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandQty").val(result.onHandQuantity);
+                    $("#txtAllocatedQty").val(result.allocatedQuantity);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindWarehouseQuantitiesBySerialNumber() {
+            let productId = $("#cmbProduct").val();
+            let warehouseId = $("#cmbWarehouse").val();
+            let warehouseProductId = $("#cmbUnitCost").val();
+            let serialNumber = $("#txtSerialNumber").val();
+
+            if (!productId || !warehouseId || !serialNumber || !warehouseProductId)
+                return;
+
+            $.ajax({
+                url: apiUrl + `Inventory/WarehouseProducts/${warehouseProductId}/Warehouse/${warehouseId}/Product/${productId}/SerialNumber/${serialNumber}`,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandQty").val(result.onHandQuantity);
+                    $("#txtAllocatedQty").val(result.allocatedQuantity);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindWarehouseQuantitiesByBatchNumber() {
+            let productId = parseInt($("#cmbProduct").val());
+            let warehouseId = parseInt($("#cmbWarehouse").val());
+            let warehouseProductId = parseInt($("#cmbUnitCost").val());
+            let batchNumber = $("#txtBatchNumber").val();
+
+            if (!productId || !warehouseId || !batchNumber || !warehouseProductId)
+                return;
+
+            let vm = {
+                warehouseProductId,
+                warehouseId,
+                productId,
+                batchNumber
+            };
+
+            $.ajax({
+                url: apiUrl + "Inventory/WarehouseProducts/ProductQuantityByWarehouse",
+                method: "POST",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    $("#txtOnHandQty").val(result.onHandQuantity);
+                    $("#txtAllocatedQty").val(result.allocatedQuantity);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+        // #endregion
+
+        function clearFields() {
+            $("#cmbProduct").val("").trigger("change");
+            $("#cmbUOM").val("").trigger("change");
+            $("#txtSerialNumber").val("");
+            $("#txtBatchNumber").val("");
+            $("#txtOnHandQty").val("0");
+            $("#txtAllocatedQty").val("");
+            $("#txtPhysicalQty").val("0");
+            $("#txtAdjustmentQty").val("0");
+            $("#hiddenGeneratedId").val("0");
+            $("#dvSerialRow").hide();
+            $("#dvBatchRow").hide();
+        }
+    });
+    </script>
+}
+

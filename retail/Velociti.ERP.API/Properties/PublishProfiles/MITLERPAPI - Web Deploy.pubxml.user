@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAds1c74+VHEC1or9XkcVCngAAAAACAAAAAAAQZgAAAAEAACAAAABYtWBByCVogDDdsFyd1FXeHcn1ikRPEe4dYpyURzBZQgAAAAAOgAAAAAIAACAAAAABuG4G7QVuJbovWpxXlW8BaCSabzu1YFBxJvqfjfpIHYAAAAClb+iRcep54kJsq2Piua7wht1WSYbSghZ77uHM0eCrXBWqiorboiClt0QTaWyP0VRUX2U4dOn/049Dctt7rTP3Kjmdv4krnWMnfn74K+SG0w4UEYrQxpm/EGDtxQYyscxifJ9LcApimWffaiBf+g5nNO8SLdpIDcoEjn5p9N+5A0AAAABd2tUFiHiCvCFCd77pQCXUDW/PVOZ3fr1p1+x+Z8WgFr2rh71Xxv7Vrfexr1EdUOEXS3AWdZVYsTIGOIsH7P4M</EncryptedPassword>
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="DefaultConnection">
+      <Value>Server=sandboxzone.database.windows.net%3bDatabase=MarangoniERP%3bTrusted_Connection=False%3bUser ID=sbadmin%3bPassword=4rfvVGY&amp;%3bMultipleActiveResultSets=true</Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+</Project>

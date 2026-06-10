@@ -1,0 +1,16 @@
+﻿
+@{
+    ViewBag.Title = "Report Viewer";
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        @Html.DevExpress().WebDocumentViewer(settings =>
+        {
+            settings.Name = "WebDocumentViewer";
+        }).Bind(ViewBag.ReportUrl).GetHtml()
+
+    </div>
+</div>
+

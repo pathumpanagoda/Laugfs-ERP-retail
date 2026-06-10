@@ -1,0 +1,297 @@
+﻿
+@{
+    ViewBag.Title = "Material Requisition Planning";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                    <i class="kt-font-brand flaticon2-line-chart"></i>
+                </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                            @{
+                                if (ViewBag.CanCreate)
+                                {
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm bg-primary" id="btnNewPRN">
+                                        New PRN
+                                    </button>
+                                }
+                            }
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="pivotgrid" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let currentDateString = getFormattedDate(new Date());
+
+            $("#btnNewPRN").click(function () {
+                window.location = "@Url.Action("New", "PurchaseReqNotes")"
+            });
+
+            // predefined ranges
+            var start = moment();
+            var end = moment().add(1, 'days');
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            bindDataGrid();
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+                minDate: start,
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                   'Today': [moment(), moment()]//,
+                   //'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                   //'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                   //'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                   //'This Month': [moment().startOf('month'), moment().endOf('month')],
+                   //'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function(start, end, label) {
+                    $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                    startDateString = start.format("YYYY-MM-DD");
+                    endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            var pivotGridInstance; 
+            function bindDataGrid() {
+                var pivotGrid = $("#pivotgrid").dxPivotGrid({
+                    showBorders: true,
+                    allowExpandAll: true,
+                    fieldChooser: {
+                        enabled: false
+                    },
+                    scrolling: {
+                        mode: "standard"
+                    },
+                    export: {  
+                        enabled: true,  
+                        fileName: "@ViewBag.Title"  
+                    },  
+                    fieldPanel: {
+                        visible: true
+                    },
+                    dataSource: {
+                        store: {
+                            type: "odata",
+                            url: apiUrl + "Manufacturing/MaterialRequisitionPlans/startDate/" + startDateString + "/endDate/" + endDateString + "/company/" + defaultCompanyId,
+                            key: "productName",
+                        },
+                        fields: [
+                            {
+                                dataField: "typeName",
+                                caption: "Type",
+                                area: "row",
+                                width: 100,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "productCode",
+                                caption: "Material Code",
+                                width: 80,
+                                area: "row",
+                                expanded: true,
+                            },
+                            {
+                                dataField: "productName",
+                                caption: "Material",
+                                width: 120,
+                                sortOrder: "desc",
+                                area: "row",
+                                sortIndex: 1,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "unitOfMeasureName",
+                                caption: "UOM",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "allocatedQuantity",
+                                caption: "Allocated Stock",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "reorderLevel",
+                                caption: "Re-Order Level",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "reorderQuantity",
+                                caption: "Re-Order Quantity",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "maximumLevel",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "safetyLevel",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "bufferStock",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "leadDays",
+                                caption: "Lead Time",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "onHandQuantity",
+                                caption: "On Hand Quantity",
+                                area: "row",
+                                width: 80,
+                                expanded: true,
+                            },
+                            {
+                                dataField: "startDateTime",
+                                caption: "Date",
+                                area: "column",
+                                dataType: "date",
+                                format: "yyyy-MM-dd",
+                            },
+                            {
+                                dataField: "requiredQuantity",
+                                caption: "Required Quantity",
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            },
+                            {
+                                dataField: "deficit",
+                                caption: "Deficit",
+                                area: "data",
+                                summaryType: "sum",
+                                dataType: "number",
+                            }
+                        ],
+                        retrieveFields: false,
+                    },
+                    onInitialized: function(e) {  
+                      pivotGridInstance = e.component;  
+                    },  
+                    onCellPrepared: function (e) {
+                        if (e.area == 'data' && e.cell.dataIndex == 1 && e.cell.value > 0) e.cellElement.css('background-color', 'red'); 
+                        if (e.area == 'data' && e.cell.dataIndex == 0) {
+                            var pivotGridDataSource = pivotGridInstance.getDataSource(),  
+                              drillDownDataSource = pivotGridDataSource.createDrillDownDataSource(e.cell);  
+                            drillDownDataSource.paginate(false);  
+                            drillDownDataSource.load().done(function (data) {
+                                if (data.length) {
+                                    DevExpress.data.query(data)
+                                        .sum("onHandQuantity")
+                                        .done(function (result) {
+                                            if (e.cell.value < result) {
+                                                e.cellElement.css("background-color", "#ede485");
+                                            }
+                                        });
+                                }
+                            });
+                        }
+                    },
+                }).dxPivotGrid("instance");
+
+                pivotGrid.option('showColumnGrandTotals', true);
+                pivotGrid.option('showRowGrandTotals', false);
+                pivotGrid.option('showColumnTotals', false);
+                pivotGrid.option('showRowTotals', false);
+            }
+        });
+    </script>
+}

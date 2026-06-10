@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Repositories\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="DevExpress.Xpo" Version="24.2.5" />
+    <PackageReference Include="EPPlus" Version="7.5.3" />
+    <PackageReference Include="SixLabors.Fonts" Version="1.0.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="System.Runtime" Version="4.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Velociti.ERP.Channel.Sql\Retail.ERP.Channel.Sql.csproj" />
+    <ProjectReference Include="..\Velociti.ERP.Domain\Retail.ERP.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

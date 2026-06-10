@@ -1,0 +1,12 @@
+﻿tr.dx-header-row td > div {
+    padding: 3px !important;
+}
+
+.dx-datagrid .dx-column-lines > td {
+    border-left: none !important;
+}
+
+
+.dx-datagrid .dx-row > td {
+    padding: 10px !important;
+}

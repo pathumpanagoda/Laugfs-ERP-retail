@@ -1,0 +1,48 @@
+﻿@using Web.Models
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>AOD Print Preview</title>
+
+    @Html.DevExpress().GetStyleSheets(
+    new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+    new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+)
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.Report }
+    )
+</head>
+<body>
+    <div>
+        @{
+            string client = System.Configuration.ConfigurationManager.AppSettings["Client"];
+
+            if (client == Enums.CLIENT_MITL)
+            {
+                @Html.DevExpress().WebDocumentViewer(settings =>
+           {
+               settings.Name = "WebDocumentViewer";
+           }).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new rptAODReceipt_StockTransfer(@ViewBag.Id))).GetHtml()
+            }
+            if (client == Enums.CLIENT_NEMSUI)
+            {
+                @Html.DevExpress().WebDocumentViewer(settings =>
+           {
+
+               settings.Name = "WebDocumentViewer";
+           }).Bind(new DevExpress.XtraReports.Web.CachedReportSourceWeb(new rptAODReceipt_StockTransfer_Nemsui(@ViewBag.Id))).GetHtml()
+            }
+        }
+        
+    </div>
+</body>
+</html>

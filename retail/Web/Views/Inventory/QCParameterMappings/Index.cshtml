@@ -1,0 +1,432 @@
+﻿
+@{
+    ViewBag.Title = "QC Parameter Mappings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New QC Parameter Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenParameterId" value="0" type="hidden" />
+                    <input id="hiddenProductId" value="0" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <div class="form-group row">
+                            <label for="cmbParameter" class="form-control-label">Parameter</label> <span class="require">*</span>
+                            <select class="form-control form-control-sm kt-select2" id="cmbParameter">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <label for="txtUOM" class="form-control-label">Unit Of Measure</label>
+                            <input type="text" class="form-control form-control-sm" id="txtUOM" disabled>
+                        </div>
+                        <div class="form-group row">
+                            <label for="cmbProduct" class="form-control-label">Product</label>
+                            <select class="form-control form-control-sm kt-select2" id="cmbProduct">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Min</label>
+                                <input type="number" id="txtMin" min="0" value="0" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Max</label>
+                                <input type="number" id="txtMax" min="0" value="0" class="form-control form-control-sm">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val()); 
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/QCParameterMappings/" + companyId,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "parameterId",
+                    },
+                    {
+                        dataField: "parameterDescription",
+                        caption: "Parameter",
+                        groupIndex: 0
+                    },
+                    
+                    {
+                        dataField: "productCode",
+                    },
+                    {
+                        dataField: "productName",
+                    },
+                    {
+                        dataField: "unitOfMeasure",
+                    },
+                    {
+                        dataField: "min",
+                    },
+                    {
+                        dataField: "max",
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            bindQCParameterList(options.data.parameterId);
+                                            bindProductList(options.data.productId);
+                                            $("#hiddenParameterId").val(options.data.parameterId);
+                                            $("#hiddenProductId").val(options.data.productId);
+                                            $("#hiddenCreationDate").val(options.data.creationDate);
+                                            $("#cmbParameter").attr("disabled", true);
+                                            $("#txtUOM").val(options.data.unitOfMeasure);
+                                            $("#txtUOM").attr("disabled", true);
+                                            $("#cmbProduct").attr("disabled", true);
+                                            $("#txtMin").val(options.data.min);
+                                            $("#txtMax").val(options.data.max);
+                                            $("#formModalLabel").text("Edit QC Parameter Mapping");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                   icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        console.log(options.data);
+                                        toggleActivation(options.data.parameterId, options.data.productId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "QCParameterMappings",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                grouping: {
+                    autoExpandAll: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+
+            function toggleActivation(parameterId, productId) {
+                $.ajax({
+                    url: apiUrl + "Inventory/QCParameterMappings/" + parameterId + "/Product/" + productId + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                bindQCParameterList(0);
+                bindProductList(0);
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let parameterId = parseInt($("#cmbParameter").val());
+                let productId = parseInt($("#cmbProduct").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let min = parseFloat($("#txtMin").val());
+                let max = parseFloat($("#txtMax").val());
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                if (isNaN(parameterId)) {
+                    toastr.error("Please select a parameter.");
+                    return;
+                }
+                if (isNaN(parameterId)) {
+                    toastr.error("Please select a parameter.");
+                    return;
+                }
+                if (max < min) {
+                    toastr.error("Max value cannot less than Min.");
+                    return;
+                }
+
+                let vm = {
+                    parameterId,
+                    productId,
+                    min,
+                    max,
+                    creationDate,
+                    modifiedUserId
+                };
+
+                saveData(vm);
+            });
+
+            $("#cmbParameter").change(function () {
+                getParameterDetails();
+            });
+
+            function getParameterDetails() {
+            let parameterId = parseInt($("#cmbParameter").val());
+
+            if (isNaN(parameterId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/QCParameters/Parameter/" + parameterId,
+                method: "GET",
+                success: function (result) {
+                    $("#txtUOM").val(result.unitOfMeasure);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+            function saveData(vm) {
+                $.ajax({
+                    url: apiUrl + "Inventory/QCParameterMappings",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenParameterId").val(0);
+                $("#hiddenProductId").val(0);
+                $("#hiddenCreationDate").val(null);
+                $("#cmbParameter").val("").trigger("change");
+                $("#txtUOM").val("");
+                $("#cmbProduct").val("").trigger("change");
+                $("#txtMin").val(0);
+                $("#txtMax").val(0);
+                $("#formModalLabel").text("New QC Parameter Mapping");
+            }
+
+            function bindQCParameterList(parameterId) {
+                $("#cmbParameter").empty();
+                $("#cmbParameter").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+
+                $.ajax({
+                url: apiUrl + "Inventory/QCParameters/ShortList/" + companyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbParameter").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (parameterId > 0)
+                        $("#cmbParameter").val(parameterId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+            function bindProductList(productId) {
+            $("#cmbProduct").empty();
+                $("#cmbProduct").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Products/GetFinishedGoodsShortList/Company/" + companyId + "/Category/" + 2,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbProduct").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (productId > 0)
+                        $("#cmbProduct").val(productId).trigger("change");
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        });
+    </script>
+}
+

@@ -1,0 +1,1055 @@
+﻿@model Web.Models.TransactionDocumentViewModel
+@{
+    ViewBag.Title = "Quotations";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--begin::UploadModal-->
+<div class="modal fade" id="uploadModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadModalLabel">Document Upload </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            @using (Html.BeginForm("UploadDocumentSave", "Quotations", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="modal-body">
+
+                    <div class="row" id="dvUploadMessage">
+                        @{
+                            if (ViewBag.Error == "1")
+                            {
+                                <div class="alert alert-danger" role="alert">
+                                    Error! @ViewBag.Message
+                                </div>
+                            }
+                            else if (ViewBag.Error == "0")
+                            {
+                                <div class="alert alert-success" role="alert">
+                                    Uploaded successfully.
+                                </div>
+                            }
+                        }
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            @Html.TextBoxFor(model => model.Files, "", new { type = "file", multiple = "multiple", @class = "form-control" })
+                            @Html.HiddenFor(model => model.TransactionId)
+                            @Html.HiddenFor(model => model.CompanyId)
+                            @Html.HiddenFor(model => model.CreatedUserId)
+
+                            <p class="help-block">user can upload single/ multiple files </p>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="docGridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-primary" value="Upload" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+            let canCreate = @Json.Encode(ViewBag.CanCreate);
+
+            var docGrid = null;
+
+            $("#CompanyId").val(defaultCompanyId);
+            $("#CreatedUserId").val(loggedInUserId);
+
+            if (@ViewBag.Error.ToString() == "0" || @ViewBag.Error.ToString() == "1") {
+                $("#dvUploadMessage").show();
+                bindDocGrid();
+                $('#uploadModal').modal('show');
+            }
+
+            function showUploadModal(data) {
+                $("#TransactionId").val(data.data.quotationId);
+                $("#dvUploadMessage").hide();
+
+                bindDocGrid();
+
+                $('#uploadModal').modal('show');
+            }
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+            var dataGrid = null;
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            bindDataGrid();
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+
+                dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/Quotations?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    key: "quotationId",
+                    //dataSource: DevExpress.data.AspNet.createStore({
+                    //    key: "quotationId",
+                    //    loadUrl: apiUrl + "Procurement/Quotations/All?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    //}),
+                    //remoteOperations: true,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    filterPanel: { visible: true },
+                    filterValue: [["statusName", "=", "New"]],
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            width: 100,
+                        },
+                        {
+                            dataField: "docDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd"
+                        },
+                        {
+                            dataField: "typeName"
+                        },
+                        {
+                            dataField: "supplierName"
+                        },
+                        {
+                            dataField: "versionNo",
+                        },
+                        {
+                            dataField: "netValue",
+                            format: "#,##0.00"
+                        },
+                        {
+                            dataField: "taxValueTotal",
+                            caption: "Tax Value",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "finalValue",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "submittedDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            cellTemplate: function (container, options) {
+                                let submittedDate = options.value || options.data.expiryDate;
+
+                                if (submittedDate) {
+                                    container.text(getFormattedDate(submittedDate));
+                                }
+                            }
+                        },
+                        {
+                            dataField: "statusName",
+                            caption: "Status",
+                            alignment: "center",
+                            cellTemplate: function (container, options) {
+                                var html = "";
+
+                                if (options.data.statusEnum != null) {
+                                    var status = {
+                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                        2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                                        3: { 'title': 'Confirmed', 'class': ' kt-badge--primary' },
+                                        4: { 'title': 'Reversed', 'class': ' kt-badge--dark' },
+                                        5: { 'title': 'Converted', 'class': ' kt-badge--primary' },
+                                        6: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                        7: { 'title': 'Completed', 'class': ' kt-badge--success' },
+                                        8: { 'title': 'Pending Approval', 'class': ' kt-badge--brand' },
+                                        9: { 'title': 'Approved', 'class': ' kt-badge--success' },
+                                        10: { 'title': 'Rejected', 'class': ' kt-badge--dark' }
+                                    };
+
+                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                }
+                                else {
+                                    html = "";
+                                }
+
+                                container.html(html);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 190,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+
+                                if (canUpdate && options.data.statusEnum != 4) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "fa fa-upload",
+                                        type: "normal",
+                                        hint: "Upload",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            showUploadModal(options);
+
+                                        }
+                                    }).appendTo(container);
+                                }
+
+                                if (options.data.statusEnum == 6) return;
+
+                                if (options.data.statusEnum == 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = options.data.typeEnum == 1 ? "@Url.Action("Edit", "Quotations")/" + options.data.quotationId
+                                                    : "@Url.Action("ServiceEdit", "Quotations")/" + options.data.quotationId;
+                                            }
+                                        }).appendTo(container);
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Submit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitQuotation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum == 2) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Send for Approval",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                sendForApproval(options.data.quotationId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 9) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: " la la-check-square",
+                                            type: "normal",
+                                            hint: "Confirm",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                confirmQuotation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 2 || options.data.statusEnum == 10) {
+                                    if (canCreate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-clone",
+                                            type: "normal",
+                                            hint: "Create a new version",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cloneQuotation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 3 || options.data.statusEnum == 5) {
+                                    let hint = "Convert to PO";
+                                    if (options.data.typeEnum == 2)
+                                        hint = "Convert to SO";
+
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-rotate-right",
+                                            type: "normal",
+                                            hint: hint,
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                if (options.data.typeEnum == 2) {
+                                                    convertToServiceOrder(options.data);
+                                                } else {
+
+                                                    convertToPurchaseOrder(options.data);
+                                                }
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum == 3 || options.data.statusEnum == 5) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: " la la-check",
+                                            type: "normal",
+                                            hint: "Complete",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                completeQuotation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum != 1 && options.data.statusEnum != 4 && options.data.statusEnum != 6) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-backward",
+                                            type: "normal",
+                                            hint: "Reverse",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                reverseQuotation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum > 1) {
+                                    console.log(options.data.docNumber);
+                                    console.log(options.data.statusEnum);
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                window.location = options.data.typeEnum == 1 ? "@Url.Action("Edit", "Quotations")/" + options.data.quotationId
+                                                    : "@Url.Action("ServiceEdit", "Quotations")/" + options.data.quotationId;
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                if (options.data.statusEnum == 1) {
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Cancel",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cancelQuotation(options.data.quotationId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template: function (container, options) {
+                            $("<div>")
+                                .dxDataGrid({
+                                    dataSource: apiUrl + "Procurement/QuotationLines/" + options.key.quotationId,
+                                    allowColumnReordering: true,
+                                    allowColumnResizing: true,
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showBorders: true,
+                                    onContentReady: function () {
+                                        $(".dx-datagrid-table").addClass("table");
+                                        $(".dx-header-row").addClass("table-active");
+                                    },
+
+                                    columns: [
+                                        {
+                                            dataField: "productName"
+                                        },
+                                        {
+                                            dataField: "baseUnitOfMeasureName",
+                                            visible: options.data.typeEnum == 1
+                                        },
+                                        {
+                                            dataField: "docUnitOfMeasureName",
+                                            visible: options.data.typeEnum == 1
+                                        },
+                                        {
+                                            dataField: "quantity",
+                                            format: "#,##0.###",
+                                            visible: options.data.typeEnum == 1
+                                        },
+                                        {
+                                            dataField: "price",
+                                            format: "#,##0.00"
+                                        },
+                                        {
+                                            dataField: "netValue",
+                                            format: "#,##0.00"
+                                        },
+                                        {
+                                            dataField: "taxValue",
+                                            format: "#,##0.00",
+                                        },
+                                        {
+                                            dataField: "remarks",
+                                        },
+                                        {
+                                            dataField: "warrantyPeriod",
+                                        }
+                                    ],
+                                    paging: {
+                                        pageSize: 10
+                                    },
+                                    pager: {
+                                        showPageSizeSelector: true,
+                                        allowedPageSizes: [10, 20],
+                                        showInfo: true
+                                    },
+                                    groupPanel: {
+                                        visible: true
+                                    },
+                                    searchPanel: {
+                                        visible: false
+                                    },
+                                    filterRow: {
+                                        visible: true
+                                    },
+                                }).appendTo(container);
+                        }
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "PRN",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function cancelQuotation(quotationId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations/" + quotationId + "/User/" + loggedInUserId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Record cancelled.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitQuotation(quotationData) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        quotationData.action = "submit";
+                        quotationData.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                                bindDataGrid();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function confirmQuotation(quotationData) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be confirmed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        quotationData.action = "confirm";
+                        quotationData.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Quotation confirmed.");
+                                bindDataGrid();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function completeQuotation(quotationData) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be confirmed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        quotationData.action = "complete";
+                        quotationData.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Quotation completed.");
+                                bindDataGrid();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function reverseQuotation(quotationData) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be reversed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        quotationData.action = "reverse";
+                        quotationData.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Quotation reversed.");
+                                bindDataGrid();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function cloneQuotation(quotationData) {
+                quotationData.action = "copy";
+                quotationData.createdUserId = loggedInUserId;
+
+
+                $.ajax({
+                    url: apiUrl + "Procurement/quotations",
+                    method: "PUT",
+                    data: JSON.stringify(quotationData),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Quotation has been cloned.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    },
+                    complete: function () {
+                        bindDataGrid();
+                    }
+                });
+            }
+
+            function convertToPurchaseOrder(quotationData) {
+                quotationData.action = "convert";
+                quotationData.createdUserId = loggedInUserId;
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be converted to purchase order!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (purchaseOrderId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Quotation has been converted to a purchase order.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "PurchaseOrders")/" + purchaseOrderId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                dataGrid.refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function convertToServiceOrder(quotationData) {
+                quotationData.action = "convert";
+                quotationData.createdUserId = loggedInUserId;
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation will be converted to service order!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(quotationData),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (purchaseOrderId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Quotation has been converted to a service order.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "ServiceOrders")/" + purchaseOrderId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                dataGrid.refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function sendForApproval(rowId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The record will be sent for approval!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        let vm = {
+                            quotationId: rowId,
+                            companyId: defaultCompanyId,
+                            modifiedUserId: loggedInUserId,
+                            action: "send for approval"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/quotations",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record sent for approval.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function bindDocGrid() {
+                let id = $("#TransactionId").val();
+
+                docGrid = $("#docGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Common/DocumentUpload/TransactionDocs/2/company/" + defaultCompanyId + "/" + id,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "fileName"
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Download",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $('<a>Download</a>')
+                                    .attr('href', "/assets/transRefDocs/" + options.data.fileName)
+                                    .attr('target', '_blank')
+                                    .appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Delete",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        deleteDoc(options.data.transactionDocumentId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: false
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function deleteDoc(docId) {
+                $.ajax({
+                    url: apiUrl + "Common/DocumentUpload/" + docId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Document Deleted.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        docGrid.refresh();
+                    }
+                });
+            }
+        });
+    </script>
+}

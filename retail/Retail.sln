@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Retail.ERP.Web", "Web\Retail.ERP.Web.csproj", "{CC189447-4579-434E-BD28-628E14FAEEB0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Retail.ERP.Domain", "Velociti.ERP.Domain\Retail.ERP.Domain.csproj", "{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Retail.ERP.Channel.Mock", "Velociti.ERP.Channel.Mock\Retail.ERP.Channel.Mock.csproj", "{2B4C5E53-EF22-4597-8951-F8B694C69BE1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Retail.ERP.Channel.Sql", "Velociti.ERP.Channel.Sql\Retail.ERP.Channel.Sql.csproj", "{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Retail.ERP.API", "Velociti.ERP.API\Retail.ERP.API.csproj", "{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		DebugLocal|Any CPU = DebugLocal|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC189447-4579-434E-BD28-628E14FAEEB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6CB5DD8-7A65-4B01-B027-D92B3FB9131B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B4C5E53-EF22-4597-8951-F8B694C69BE1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4671CC53-B080-489E-8AC4-7B3B2CF8F1B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E96BF2D-A051-4717-91CC-91EF6DD53DE3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {51E984F4-9EBA-4ACC-996C-3678760F9D24}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,1170 @@
+﻿
+@{
+    ViewBag.Title = "Purchase Requisition(PR) Listing";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            @*<div class="kt-portlet__head kt-portlet__head--lg">*@
+                @*<div class="kt-portlet__head-label">*@
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <!--<h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>-->
+                @*</div>*@
+                @*<div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">*@
+                        @*<div class="kt-portlet__head-actions">
+                                @{
+                                    if (ViewBag.CanCreate)
+                                    {
+                                        <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                            <i class="la la-plus"></i>
+                                            New Record
+                                        </button>
+                                    }
+                                }
+                            </div>*@
+                    @*</div>
+                </div>
+            </div>*@
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label for="" class="form-control-label">Item Category </label>
+                        <select id="cmbCategory" class="form-control form-control-sm kt-select2">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    </div>
+                    <div class="form-group row">
+                        <!--<div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                    <input type='text' class="form-control" readonly placeholder="Select date range" />
+                    <div class="input-group-append">
+                        <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                    </div>
+                </div>
+            </div>-->
+                        <!-- /input-group -->
+                        
+
+
+                        <div class="col-lg-6">
+                            <label>PR-Type </label>
+                            <select id="cmbRequestReason" class="form-control form-control-sm kt-select2">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Outlet</label>
+                            <select id="cmbDepartment" class="form-control form-control-sm kt-select2">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Date-From</label>
+                            <input type="text" class="form-control form-control-sm js-datepicker" id="dateFrom" />
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Date-To</label>
+                            <input type="text" class="form-control form-control-sm js-datepicker" id="dateTo" />
+                        </div>
+                    </div>
+                    <!--begin: Datatable -->
+                    @*<div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>*@
+
+                    <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        <div class="row">
+                            <!-- Tabs Navigation -->
+                            <ul class="nav nav-tabs d-flex w-50" id="prTabs">
+                                <li class="nav-item flex-grow-1 text-center">
+                                    <a class="nav-link active" data-toggle="tab" href="#openTab">Open</a>
+                                </li>
+                                <li class="nav-item flex-grow-1 text-center">
+                                    <a class="nav-link" data-toggle="tab" href="#acceptedTab">Accepted</a>
+                                </li>
+                                <li class="nav-item flex-grow-1 text-center">
+                                    <a class="nav-link" data-toggle="tab" href="#rejectedTab">Rejected</a>
+                                </li>
+                            </ul>
+                            <div class="col-md-3">
+                                <button type="button" id="btnView" class="btn btn-primary">View</button>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="tab-content">
+                                    <div id="openTab" class="tab-pane fade show active">
+                                        <div id="gridContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+    </div>
+</div>
+
+@section scripts{
+    @*<script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "PurchaseReqNotes")"
+            });
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                   'Today': [moment(), moment()],
+                   'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                   'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                   'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                   'This Month': [moment().startOf('month'), moment().endOf('month')],
+                   'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function(start, end, label) {
+                    $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                    startDateString = start.format("YYYY-MM-DD");
+                    endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            //var records = new DevExpress.data.CustomStore({
+            //    load: function (loadOptions) {
+            //        var deferred = $.Deferred(),
+            //            args = {};
+
+            //        args.parameterOne = defaultCompanyId;
+            //        args.parameterTwo = loggedInUserId;
+            //        args.startDate = startDateString;
+            //        args.endDate = endDateString;
+
+            //        $.ajax({
+            //            url: apiUrl + "Procurement/PurchaseReqNotes?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+            //            //contentType: "application/json; charset=utf-8",
+            //            //data: JSON.stringify(args),
+            //            method: "GET",
+            //            success: function (result) {
+            //                deferred.resolve(result);
+            //            },
+            //            error: function (e) {
+            //                console.log(e.responseText);
+            //                //deferred.reject("Data Loading Error");
+            //            }
+            //        });
+
+            //        return deferred.promise();
+            //    }
+            //});
+
+            bindDataGrid();
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/PurchaseReqNotes?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    key: "purchaseRequisitionNoteId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            width: 100,
+                        },
+                        {
+                            dataField: "docDate",
+                            dataType: "date",
+                            width: 100,
+                            format: "yyyy-MM-dd"
+                        },
+                        {
+                            dataField: "departmentName"
+                        },
+                        {
+                            dataField: "employeeName"
+                        },
+                        {
+                            dataField: "requestReason",
+                        },
+                        {
+                            dataField: "remarks",
+                        },
+                        {
+                            dataField: "submittedDate",
+                            dataType: "date",
+                            width: 100,
+                            format: "yyyy-MM-dd",
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Cancelled Date",
+                            dataType: "date",
+                            width: 100,
+                            format: "yyyy-MM-dd",
+                        },
+                        {
+                            dataField: "statusName",
+                            caption: "Status",
+                            alignment: "center",
+                            width: 100,
+                            cellTemplate: function (container, options) {
+                                var html = "";
+
+                                if (options.data.statusEnum != null) {
+                                    var status = {
+                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                        2: { 'title': 'Submitted', 'class': ' kt-badge--success' },
+                                        3: { 'title': 'Converted', 'class': ' kt-badge--primary' },
+                                        4: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                        5: { 'title': 'Reversed', 'class': ' kt-badge--dark' }
+                                    };
+
+                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                }
+                                else {
+                                    html = "";
+                                }
+
+                                container.html(html);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 130,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.data.statusEnum == 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId
+                                            }
+                                        }).appendTo(container);
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Submit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitPRN(options.data.purchaseRequisitionNoteId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Cancel",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cancelPRN(options.data.purchaseRequisitionNoteId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum > 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 2) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-backward",
+                                            type: "normal",
+                                            hint: "Reverse",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                reversePRN(options.data.purchaseRequisitionNoteId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 2) {
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-print",
+                                        stylingMode: "contained",
+                                        type: "default",
+                                        hint: "Print Receipt",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            printPRN(options.data.purchaseRequisitionNoteId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template: function (container, options) {
+                            $("<div>")
+                                .dxDataGrid({
+                                    dataSource: apiUrl + "Procurement/PurchaseReqNoteLines/" + options.key.purchaseRequisitionNoteId,
+                                    allowColumnReordering: true,
+                                    allowColumnResizing: true,
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showBorders: true,
+                                    onContentReady: function () {
+                                        $(".dx-datagrid-table").addClass("table");
+                                        $(".dx-header-row").addClass("table-active");
+                                    },
+
+                                    columns: [
+                                        {
+                                            dataField: "productName"
+                                        },
+                                        {
+                                            dataField: "baseUnitOfMeasureName"
+                                        },
+                                        {
+                                            dataField: "docUnitOfMeasureName",
+                                        },
+                                        {
+                                            dataField: "warehouseName",
+                                        },
+                                        {
+                                            dataField: "quantity",
+                                            format: "#,##0.###"
+                                        },
+                                        {
+                                            dataField: "price",
+                                            format: "#,##0.00"
+                                        },
+                                        {
+                                            dataField: "remarks",
+                                        },
+                                        {
+                                            dataField: "warrantyPeriod",
+                                        },
+                                        {
+                                            dataField: "expectedDeliveryDate",
+                                            width: 130,
+                                            dataType: "date",
+                                            format: "yyyy-MM-dd"
+                                        },
+                                        {
+                                            dataField: "statusName",
+                                            caption: "PO Status",
+                                            width: 120,
+                                            alignment: "center",
+                                            cellTemplate: function (container, options) {
+                                                var html = "";
+
+
+                                                console.log(options.data.statusEnum)
+                                                if (options.data.statusEnum != null) {
+                                                    var status = {
+                                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                                        2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                                                        3: { 'title': 'Shipped', 'class': ' kt-badge--primary' },
+                                                        4: { 'title': 'Reached Port', 'class': ' kt-badge--brand' },
+                                                        5: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                                        6: { 'title': 'Converted', 'class': 'kt-badge--brand' },
+                                                        7: { 'title': 'Closed', 'class': 'kt-badge--success' },
+                                                        8: { 'title': 'Reversed', 'class': 'kt-badge--dark' },
+                                                        9: { 'title': 'Confirmed', 'class': 'kt-badge--brand' },
+                                                    };
+
+                                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                                }
+                                                else {
+                                                    html = "";
+                                                }
+
+                                                container.html(html);
+                                            }
+
+                                        }
+                                    ],
+                                    paging: {
+                                        pageSize: 10
+                                    },
+                                    pager: {
+                                        showPageSizeSelector: true,
+                                        allowedPageSizes: [10, 20],
+                                        showInfo: true
+                                    },
+                                    groupPanel: {
+                                        visible: true
+                                    },
+                                    searchPanel: {
+                                        visible: false
+                                    },
+                                    filterRow: {
+                                        visible: true
+                                    },
+                                }).appendTo(container);
+                        }
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "PRN",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+
+            function cancelPRN(purchaseRequisitionNoteId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNotes/" + purchaseRequisitionNoteId + "/User/" + loggedInUserId,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Record cancelled.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitPRN(purchaseRequisitionNoteId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            purchaseRequisitionNoteId: purchaseRequisitionNoteId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNotes",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function reversePRN(purchaseRequisitionNoteId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PRN will be reversed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        let vm = {
+                            purchaseRequisitionNoteId: purchaseRequisitionNoteId,
+                            modifiedUserId: loggedInUserId,
+                            action: "reverse"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/PurchaseReqNotes",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record reversed.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function printPRN(id) {
+                window.open("@Url.Action("PrintPRNReceiptPreview", "PurchaseReqNotes")?id=" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }
+
+        });
+        </script>*@
+
+<script>
+    $(function () {
+        // Initialize with empty array while we load real data
+        let realData = [];
+        let companiesData = [];
+
+        // Initialize date pickers with today's date as default
+        $(".js-datepicker").datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            todayHighlight: true,
+            clearBtn: false,  // Remove the clear button
+            forceParse: false // Don't force parsing of input value
+        }).on('hide', function (e) {
+            // If the input is empty after hiding, restore the default value
+            if (!$(this).val()) {
+                if (this.id === 'dateFrom') {
+                    $(this).val(moment("2020-01-01").format("YYYY-MM-DD"));
+                } else if (this.id === 'dateTo') {
+                    $(this).val(moment().format("YYYY-MM-DD"));
+                }
+            }
+
+            // Validate date range after any date change
+            validateDateRange();
+        });
+
+        // Set default dates (today)
+        $("#dateFrom").val(moment("2020-01-01").format("YYYY-MM-DD"));
+        $("#dateTo").val(moment().format("YYYY-MM-DD"));
+        bindCategoryList();
+        bindDepartmentList();
+        bindRequestReasonList();
+
+        // Function to validate date range
+        function validateDateRange() {
+            let startDate = moment($("#dateFrom").val());
+            let endDate = moment($("#dateTo").val());
+
+            if (startDate.isValid() && endDate.isValid() && startDate.isAfter(endDate)) {
+                // Show error message
+                toastr.error("'Date From' cannot be after 'Date To'. Dates have been swapped.");
+
+                // Swap the dates
+                $("#dateFrom").val(endDate.format("YYYY-MM-DD"));
+                $("#dateTo").val(startDate.format("YYYY-MM-DD"));
+            }
+        }
+
+        // Function to update tab styles
+        function updateTabStyles() {
+            $("#prTabs .nav-link").each(function () {
+                if ($(this).hasClass("active")) {
+                    $(this).css({
+                        "background-color": "white",
+                        "color": "blue",
+                        "border": "1px solid blue",
+                    });
+                } else {
+                    $(this).css({
+                        "background-color": "gray",
+                        "color": "black",
+                        "border": "1px solid #ccc",
+                    });
+                }
+            });
+        }
+
+        function reversePRN(purchaseRequisitionNoteId) {
+    let loggedInUserId = parseInt($("#hiddenUserId").val());
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: 'btn btn-success',
+            cancelButton: 'btn btn-danger'
+        },
+        buttonsStyling: false
+    });
+
+    swalWithBootstrapButtons.fire({
+        title: 'Are you sure?',
+        text: "The PRN will be reversed!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.value) {
+
+            let vm = {
+                purchaseRequisitionNoteId: purchaseRequisitionNoteId,
+                modifiedUserId: loggedInUserId,
+                action: "reverse"
+            };
+
+            $.ajax({
+                url: apiUrl + "Procurement/PurchaseReqNotes",
+                method: "PUT",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function () {
+                    toastr.success("Record reversed.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    loadRealData("Approved").then(function() {
+    bindDataGrid();
+});
+                }
+            });
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+        }
+    });
+}
+
+        // Function to apply header styling
+        function applyHeaderStyling() {
+            $(".dx-datagrid-headers").css({
+                "background-color": "",
+                "color": ""
+            });
+
+            $(".dx-header-row > td").css({
+                "background-color": "#5867DD",
+                "color": "white",
+                "font-weight": "bold"
+            });
+        }
+
+        function bindCategoryList() {
+            //let employeeId = parseInt($("#cmbEmployee").val());
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            $("#cmbCategory").empty();
+            //$("#cmbDepartment").append(
+            //    $("<option></option>").val("All").html("All")
+            //);
+
+            //if (isNaN(employeeId))
+            //    return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/ProductHierarchy/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    //console.log("cats:", result);
+                    $.each(result.data, function (index, item) {
+                        $("#cmbCategory").append(
+                            $("<option></option>").val(item.productHierarchyId).html(item.description)
+                        );
+                    });
+
+                    //if (vm.purchaseRequisitionNoteId == 0)
+                    //bindDefaultDepartment();
+                    //else
+                    //$("#cmbDepartment").val(vm.departmentId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                    toastr.error("Error at Binding Categories");
+                }
+            });
+        }
+
+
+        function bindDepartmentList() {
+            //let employeeId = parseInt($("#cmbEmployee").val());
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            $("#cmbDepartment").empty();
+            $("#cmbDepartment").append(
+                $("<option></option>").val("All").html("All")
+            );
+
+            //if (isNaN(employeeId))
+            //    return;
+
+    $.ajax({
+        url: apiUrl + "Administration/Companies",
+        method: "GET",
+        success: function (result) {
+            //console.log("comps:", result);
+            companiesData = result.data;
+            console.log("comp:", companiesData);
+            $.each(result.data, function (index, item) {
+                $("#cmbDepartment").append(
+                    $("<option></option>").val(item.companyId).html(item.companyName)
+                );
+            });
+
+            //if (vm.purchaseRequisitionNoteId == 0)
+                //bindDefaultDepartment();
+            //else
+                //$("#cmbDepartment").val(vm.departmentId).trigger("change");
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            toastr.error(jqXHR.responseText);
+            toastr.error("Error at Binding Departments");
+        }
+    });
+}
+
+         function bindRequestReasonList() {
+         let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+         $("#cmbRequestReason").empty();
+         $("#cmbRequestReason").append(
+         $("<option></option>").val("All").html("All")
+             );
+
+             $("#cmbRequestReason").append(
+                 $("<option></option>").val(1).html("Standard")
+             );
+
+             $("#cmbRequestReason").append(
+                 $("<option></option>").val(2).html("On Demand")
+             );
+
+    //$.ajax({
+    //    url: apiUrl + "common/SupportData/ShortList/22/Company/" + defaultCompanyId,
+    //    method: "GET",
+    //    success: function (result) {
+    //        $.each(result, function (index, item) {
+    //            console.log("item id: ", item.id);
+    //            $("#cmbRequestReason").append(
+    //                $("<option></option>").val(item.id).html(item.description)
+    //            );
+    //        });
+
+    //        //if (vm.purchaseRequisitionNoteId > 0)
+    //            //$("#cmbRequestReason").val(vm.requestReasonId).trigger("change");
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        toastr.error(jqXHR.responseText);
+    //        toastr.error("Error at Binding Reason List");
+    //    }
+    //});
+}
+
+        // Function to load data from API with date filtering
+        function loadRealData(statusFilter = "Open") {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+
+            // Get dates from inputs or use today as default
+            let startDate = $("#dateFrom").val() || moment("2020-01-01").format("YYYY-MM-DD");
+            let endDate = $("#dateTo").val() || moment().format("YYYY-MM-DD");
+
+            // Validate dates before making the request
+            validateDateRange();
+
+            return $.ajax({
+                url: apiUrl + "Procurement/PurchaseReqNotes?companyId=" + defaultCompanyId +
+                    "&userId=" + loggedInUserId +
+                    "&startDate=" + startDate +
+                    "&endDate=" + endDate,
+                method: "GET",
+                success: function (result) {
+                    // Map the API response
+                    console.log("Result:", result);
+                    realData = result.map(item => {
+
+                        // Find the company name for this item's companyId
+                        const company = companiesData.find(c => c.companyId === item.companyId);
+                        const companyName = company ? company.companyName : "Nemsu Stores";
+
+                        let prTypeDisplay;
+                        if (item.requestReasonId === 49 || item.requestReasonId === 50) {
+                            prTypeDisplay = "Standard";
+                        }
+                        else if (item.requestReasonId === 4 || item.requestReasonId === 51) {
+                            prTypeDisplay = "On Demand";
+                        }
+                        else {
+                            prTypeDisplay = "-";
+                        }
+
+                        return {
+                            purchaseRequisitionNoteId: item.purchaseRequisitionNoteId,
+                            companyId: item.companyId,
+                            docNumber: item.docNumber,
+                            docDate: moment(item.docDate).format("YYYY-MM-DD"),
+                            time: moment(item.creationDate).format("hh:mm A"),
+                            outlet: companyName,
+                            outletId: item.departmentId,
+                            supplier: "Nemsu Stores",
+                            prType: prTypeDisplay,
+                            prTypeId: item.requestReasonId,
+                            status: item.statusName,
+                            statusName: item.statusName,
+                            remarks: item.remarks
+                        };
+                    });
+                    //console.log("Mapped:", realData);
+                    // Filter data based on status
+                    const statusMap = {
+                        "New": "Open",
+                        "Submitted": "Approved",
+                        "Converted": "Approved",
+                        "Cancelled": "Rejected"
+                    };
+
+                    realData = realData.filter(item => {
+                        const mappedStatus = statusMap[item.status] || item.status;
+                        return mappedStatus.toLowerCase() === statusFilter.toLowerCase();
+                    });
+                },
+                error: function (e) {
+                    console.log("Error loading data:", e.responseText);
+                    realData = [];
+                }
+            });
+        }
+
+        $("#btnView").on("click", function () {
+            // Validate dates before loading data
+            validateDateRange();
+            applyFilters();
+        });
+
+        function bindDataGrid() {
+    let $gridContainer = $("#gridContainer");
+
+    // Check if any row has statusName === "Cancelled"
+    const shouldShowRemarksColumn = realData.some(item => item.statusName === "Cancelled");
+
+    // Define columns dynamically
+    const columns = [
+        { type: "selection", width: 50 },
+        { dataField: "docNumber", caption: "PR Number" },
+        { dataField: "docDate", dataType: "date", caption: "Date", format: "yyyy-MM-dd" },
+        { dataField: "time", caption: "Time" },
+        { dataField: "outlet", caption: "Outlet" }
+    ];
+
+    if (shouldShowRemarksColumn) {
+        columns.push({
+            dataField: "remarks",
+            caption: "Rejected Reason",
+            calculateCellValue: function (rowData) {
+                return rowData.statusName === "Cancelled" ? rowData.remarks : null;
+            },
+            cellTemplate: function (container, options) {
+                if (options.data.statusName === "Cancelled") {
+                    $("<div>").text(options.data.remarks).appendTo(container);
+                } else {
+                    $("<div>").text("").appendTo(container);
+                }
+            }
+        });
+    }
+
+    columns.push(
+        { dataField: "prType", caption: "PR Type" },
+        {
+            dataField: "action",
+            caption: "Actions",
+            width: 130,
+            allowSorting: false,
+            allowFiltering: false,
+            cellTemplate: function (container, options) {
+                $("<div class='ml-2'/>").dxButton({
+                    icon: "la la-bars",
+                    type: "normal",
+                    hint: "View",
+                    elementAttr: { class: "btn btn-xs" },
+                    onClick: function (e) {
+                        window.location = "@Url.Action("View", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId + "?actionType=view";
+                    }
+                }).appendTo(container);
+
+                if (options.data.statusName === "New") {
+                    $("<div class='ml-2'/>").dxButton({
+                        icon: "la la-edit",
+                        type: "normal",
+                        hint: "Edit",
+                        elementAttr: { class: "btn btn-xs" },
+                        onClick: function (e) {
+                            window.location = "@Url.Action("Edit", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId;
+                        }
+                    }).appendTo(container);
+
+                    $("<div class='ml-2'/>").dxButton({
+                        icon: "la la-forward",
+                        type: "normal",
+                        hint: "Approve/Reject",
+                        elementAttr: { class: "btn btn-xs" },
+                        onClick: function (e) {
+                            window.location = "@Url.Action("ApproveReject", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId + "?actionType=approve";
+                        }
+                    }).appendTo(container);
+                }
+
+                if (options.data.statusName === "Submitted") {
+                    $("<div class='ml-2'/>").dxButton({
+                        icon: "la la-print",
+                        type: "normal",
+                        hint: "Print",
+                        elementAttr: { class: "btn btn-xs" },
+                        onClick: function (e) {
+                            window.location = "@Url.Action("Print", "PurchaseReqNotes")/" + options.data.purchaseRequisitionNoteId + "?actionType=print";
+                        }
+                    }).appendTo(container);
+
+                    $("<div class='ml-2'/>").dxButton({
+                        icon: "la la-backward",
+                        type: "normal",
+                        hint: "Reverse",
+                        elementAttr: { class: "btn btn-xs" },
+                        onClick: function (e) {
+                            reversePRN(options.data.purchaseRequisitionNoteId);
+                        }
+                    }).appendTo(container);
+                }
+            }
+        }
+    );
+
+    if ($gridContainer.hasClass("dx-widget")) {
+        let gridInstance = $gridContainer.dxDataGrid("instance");
+        if (gridInstance) {
+            gridInstance.option("columns", columns); // Update columns dynamically
+            gridInstance.option("dataSource", realData);
+            applyHeaderStyling();
+            return;
+        }
+    }
+
+    $gridContainer.dxDataGrid({
+        dataSource: realData,
+        keyExpr: "purchaseRequisitionNoteId",
+        selection: { mode: "multiple", showCheckBoxesMode: "always" },
+        columns: columns,
+        paging: { pageSize: 10 },
+        filterRow: { visible: true },
+        showBorders: true,
+        rowAlternationEnabled: true,
+        onContentReady: function () {
+            applyHeaderStyling();
+        }
+    });
+}
+
+
+        // Initialize with "Open" status and today's date
+        loadRealData("Open").then(function () {
+            filterDataByComboBoxes();
+            bindDataGrid();
+            updateTabStyles(); // Apply initial tab styles
+        });
+
+        // Tab click handler
+        $("#prTabs .nav-link").on("click", function () {
+            $("#prTabs .nav-link").removeClass("active");
+            $(this).addClass("active");
+            updateTabStyles(); // Update styles when tab changes
+            applyFilters();
+        });
+
+        // Function to apply all filters (date, status, prType, outlet)
+        function applyFilters() {
+            let activeTab = $("#prTabs .nav-link.active").text().trim();
+            let statusFilter = (activeTab === "Open") ? "Open" :
+                (activeTab === "Accepted") ? "Approved" : "Rejected";
+
+            loadRealData(statusFilter).then(function () {
+                // Apply additional filters after loading data
+                filterDataByComboBoxes();
+                bindDataGrid();
+            });
+        }
+
+        // Function to filter data based on combo box selections
+        function filterDataByComboBoxes() {
+            let prTypeFilter = $("#cmbRequestReason").val();
+            let outletFilter = $("#cmbDepartment").val();
+
+            if (prTypeFilter !== "All") {
+                if (prTypeFilter == "1") {
+                    // Show items with prTypeId 49 or 50
+                    realData = realData.filter(item => item.prTypeId == 49 || item.prTypeId == 50);
+                }
+                else if (prTypeFilter == "2") {
+                    // Show items with prTypeId 4 or 51
+                    realData = realData.filter(item => item.prTypeId == 4 || item.prTypeId == 51);
+                }
+            }
+
+            if (outletFilter !== "All") {
+                realData = realData.filter(item => item.companyId == outletFilter);
+            }
+        }
+    });
+</script>
+}

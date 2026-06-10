@@ -1,0 +1,2966 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "PurchaseOrders")' class="kt-subheader__breadcrumbs-link">
+                        Purchase Orders
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+        <div class="d-flex justify-content-end mb-4">
+            <!-- Flex container to push buttons right -->
+            <button type="button" class="btn btn-primary mr-2" id="btnApprove" style="display: none;">
+                <i class="la la-check"></i> Approve
+            </button>
+            <button type="button" class="btn btn-danger mr-2" id="btnReject" style="display: none;">
+                <i class="la la-times"></i> Reject
+            </button>
+            <button type="button" class="btn btn-primary" id="btnPrint" style="display: none;">
+                <i class="la la-print"></i> Print
+            </button>
+        </div>
+
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Purchase Order Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-lg-3">
+                                <label>Doc Number</label>
+                                <input type="text" class="form-control form-control-sm" id="txtCode" disabled/>
+                            </div>
+                            <div class="col-lg-3" style="display: none;">
+                                <label>Version</label>
+                                <input type="text" class="form-control form-control-sm" id="txtVersion" disabled />
+                            </div>
+                            <div class="col-lg-3">
+                                <label>Order Type</label>  <span class="require">*</span>
+                                <select id="cmbOrderType" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                    <option value="1">Local</option>
+                                    <option value="2">Import</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3" style="display: none;">
+                                <label>Currency </label> <span class="require">*</span>
+                                <select id="cmbCurrency" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            @*<div class="col-lg-3">
+            <label>Shipping Term</label>
+            <select id="cmbShippingTerm" class="form-control form-control-sm kt-select2">
+                <option value="">Select an option</option>
+                <option value="0">None</option>
+                <option value="1">FOB</option>
+                <option value="2">CIF</option>
+                <option value="3">CNF</option>
+                <option value="4">EXW</option>
+                <option value="5">FCA</option>
+                <option value="6">FAS</option>
+                <option value="7">CFR</option>
+                <option value="8">CIP</option>
+                <option value="9">CPT</option>
+                <option value="10">DAF</option>
+                <option value="11">DES</option>
+                <option value="12">DEQ</option>
+                <option value="13">DDU</option>
+                <option value="14">DDP</option>
+                <option value="15">DAT</option>
+                <option value="16">DAP</option>
+                <option value="17">Free up to Factory</option>
+            </select>
+        </div>*@
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-3">
+                                <label>Document Date </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" />
+                            </div>
+                            <div class="col-lg-3">
+                                <label>Supplier </label> <span class="require">*</span>
+                                <select id="cmbSupplier" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3" style="display: none;">
+                                <label for="txtExchangeRate">Exchange Rate </label> <span class="require">*</span>
+                                <input type="number" class="form-control form-control-sm" id="txtExchangeRate" />
+                            </div>
+                            @*<div class="col-lg-3">
+                                    <label>Bank Details</label>
+                                    <select id="cmbAccount" class="form-control form-control-sm kt-select2">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>*@
+                        </div>
+                        @*<div class="form-group row">
+                            <div class="col-lg-3">
+                                    <label>Supplier Reference</label>
+                                    <input type="text" class="form-control form-control-sm" id="txtSupplierReference" />
+                                </div>
+                                <div class="col-lg-3">
+                                    <label>Port Of Shipment</label>
+                                    <input type="text" class="form-control form-control-sm" id="txtPortOfShipment" />
+                                </div>
+                                <div class="col-lg-3">
+                                    <label>Packing Method</label>
+                                    <select id="cmbPackingMethod" class="form-control form-control-sm kt-select2">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-3">
+                                    <label>Payment Term</label>
+                                    <select id="cmbPaymentTerm" class="form-control form-control-sm kt-select2">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                        </div>*@
+                        <div class="form-group row">
+                            @*<div class="col-lg-3">
+                                    <label>Delivery Address</label>
+                                    <textarea id="txtDeliveryAddress" class="form-control form-control-sm"></textarea>
+                                </div>*@
+                            <div class="col-lg-3">
+                                <label>Supplier Address</label>
+                                <textarea id="txtSupplierAddress" class="form-control form-control-sm"></textarea>
+                            </div>
+                            @*<div class="col-lg-3">
+                                    <label>Order Terms</label>
+                                    <textarea id="txtOrderTerms" class="form-control form-control-sm"></textarea>
+                                </div>*@
+                            <div class="col-lg-3" style="display: none;">
+                                <label>Description</label>
+                                <textarea id="txtDescription" class="form-control form-control-sm"></textarea>
+                            </div>
+                        </div>
+                        @*<div class="form-group row">
+                            
+                            <div class="col-lg-3" style="display: none;">
+                                <label>Requester </label> <span class="require">*</span>
+                                <select id="cmbEmployee" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3" style="display: none;">
+                                <label>Requested Department </label> <span class="require">*</span>
+                                <select id="cmbDepartment" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3" style="display: none;">
+                                @*<label>Fixed Asset Purchase</label>
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox kt-checkbox--tick kt-checkbox--success">
+                                            <input type="checkbox" id="cbFixedAssetPurchase">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                <label for="cmbAssetType">Asset Type</label> <span class="require">*</span>
+                                <select id="cmbAssetType" class="form-control form-control-sm kt-select2">
+                                    <option value="0">N/A</option>
+                                    <option value="1">Asset Purchase</option>
+                                    <option value="2">Asset Value Addition</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-3">
+                                    <label>Price List </label>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbPriceList">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                        </div>*@
+                        <input id="hiddenId" value="0" type="hidden" />
+                        <input id="hiddenCreationDate" type="hidden" />
+                        <input id="hiddenCreatedUserId" value="0" type="hidden" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Purchase Order Lines
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    @*<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                        <i class="la la-plus"></i>
+                                        Add Line
+                                    </button>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                            @*<div class="form-group row mt-4">
+                                    <label class="col-lg-6 col-form-label" style="font-size: 1.2rem;font-weight: 500;color:#48465b">Additional Charges</label>
+                                    <div class="col-lg-6">
+                                        <button class="btn btn-brand btn-elevate btn-icon-sm  pull-right" id="btnNewChargeLine" type="button">
+                                            <i class="la la-plus"></i>
+                                            Add Charge Line
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="" id="chargeLinesContainer"></div>*@
+
+                            <div class="form-group row mt-3">
+                                @*<div class="col-lg-4">
+                                        <label>Basis Of Apportionment </label> <span class="require">*</span><label></label>
+                                        <select id="cmbApportionment" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                            @*<option value="1">Line Total Of Each Line Item</option>
+                                            <option value="2">Quantity Of Each Line Item</option>
+                                            <option value="3">Manual – Percentage based</option>
+                                                <option value="4">Manual – Value Based</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label>Total Allocated Charges </label>
+                                        <input type="text" id="txtTotalAllocatedCharges" class="form-control form-control-sm" value="0.00" disabled>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label>Total Un-Allocated Charges </label>
+                                        <input type="text" id="txtTotalUnAllocatedCharges" class="form-control form-control-sm" value="0.00" disabled>
+                                    </div>*@
+                            </div>
+                            <div class="form-group row justify-content-end">
+                                <label class="col-lg-2 col-form-label">Gross Value</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtGrossValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+                            @*<div class="form-group row">
+                                    <label class="col-lg-2 col-form-label">Line Discount</label>
+                                    <div class="col-lg-2">
+                                        <input type="text" id="txtLineDiscount" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-lg-2 col-form-label">Doc Discount</label>
+                                    <div class="col-lg-2">
+                                        <input type="number" id="txtDocDiscount" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>*@
+                            <div class="form-group row justify-content-end">
+                                <label class="col-lg-2 col-form-label">Net Value</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtNetValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group row justify-content-end">
+                                <label class="col-lg-2 col-form-label">Tax Value</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtTaxValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+                            @*<div class="form-group row">
+                                    <label class="col-lg-2 col-form-label">Total Charges </label>
+                                    <div class="col-lg-2">
+                                        <input type="text" id="txtTotalCharges" class="form-control form-control-sm" value="0.00" disabled>
+                                    </div>
+                                </div>*@
+                            <div class="form-group row justify-content-end">
+                                <label class="col-lg-2 col-form-label">Final Value</label>
+                                <div class="col-lg-2">
+                                    <input type="text" id="txtFinalValue" class="form-control form-control-sm" disabled>
+                                </div>
+                            </div>
+
+                            <!-- Rejection Section (Hidden by default) -->
+                            <div id="rejectionSection" style="display: none;">
+                                <div class="form-group row mt-2">
+                                    <label class="col-lg-2 col-form-label text-danger">Reasons for Rejection</label>
+                                </div>
+                                <div class="form-group row">
+                                    <textarea id="txtRejectionReasons" class="form-control form-control-sm" rows="3" style="width: 50%;"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "PurchaseOrders")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lineModalLabel">Line Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenLineId" value="0" type="hidden" />
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Allocated Qty</label>
+                            <input type="text" class="form-control form-control-sm" id="txtAllocatedQty" disabled />
+                        </div>
+                        <div class="col-lg-6">
+                            <label>On Shipment Qty</label>
+                            <input type="text" class="form-control form-control-sm" id="txtOnShipmentQty" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Balance Qty</label>
+                            <input type="text" class="form-control form-control-sm" id="txtBalanceQty" disabled />
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Ref Doc Number</label>
+                            <input type="text" class="form-control form-control-sm" id="txtRefDocNumber" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Fixed Asset Group</label>
+                            <select id="cmbFixedAssetGroup" class="form-control form-control-sm kt-select2" disabled>
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Fixed Asset</label>
+                            <select id="cmbFixedAsset" class="form-control form-control-sm kt-select2" disabled>
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Individual Registration</label>
+                            <div class="kt-checkbox-list">
+                                <label class="kt-checkbox kt-checkbox--tick kt-checkbox--success">
+                                    <input type="checkbox" id="cbIndividualReg">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Registration With Tax</label>
+                            <div class="kt-checkbox-list">
+                                <label class="kt-checkbox kt-checkbox--tick kt-checkbox--success">
+                                    <input type="checkbox" id="cbRegWithTax">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::NewLineModal-->
+<div class="modal fade" id="newLineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="newLineModalLabel">New Line Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Product</label><span class="require">*</span>
+                            <select id="cmbProduct" class="form-control form-control-sm kt-select2">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Quantity</label><span class="require">*</span>
+                            <input type="number" class="form-control form-control-sm" id="txtQty" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label>Requested UOM</label><span class="require">*</span>
+                            <select id="cmbRequestedUOM" class="form-control form-control-sm kt-select2">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Unit Price</label>
+                            <input type="number" class="form-control form-control-sm" id="txtUnitPrice" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label for="txtRemarks">Description</label>
+                            <textarea class="form-control form-control-sm" maxlength="255" id="txtRemarks"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnNewAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::ExpiryDate PopUp-->
+<div class="modal fade" id="expiryDateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body" id="productExpiryDate">
+                @*<form>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Product</label><span class="require">*</span>
+                                <select id="cmbProduct" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>*@
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::chargeLineModal-->
+<div class="modal fade" id="chargeLineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="newLineModalLabel">New Additional Charge Line Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label for="cmbChargeGroup" class="form-control-label">Charge Group </label> <span class="require">*</span>
+                            <select id="cmbChargeGroup" class="form-control form-control-sm kt-select2">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <label for="txtChargeValue">Charge Value </label> <span class="require">*</span>
+                            <input type="number" class="form-control form-control-sm" id="txtChargeValue" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-6">
+                            <label for="txtCurrency">Currency </label>
+                            <input type="text" class="form-control form-control-sm" id="txtCurrency" readonly />
+                        </div>
+                        <div class="col-lg-6">
+                            <label for="txtChargeExchangeRate">Exchange Rate </label>
+                            <input type="text" class="form-control form-control-sm" id="txtChargeExchangeRate" readonly />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-2">
+                            <div class="kt-checkbox-list">
+                                <label class="kt-checkbox kt-checkbox--primary">
+                                    <input type="checkbox" id="chkAllocated"> Allocated
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnSaveChargeLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+
+        let vm = {
+            statusEnum: 1,
+            purchaseOrderAdditionalCharge: {
+                purchaseOrderAdditionalChargeLines: []
+            }
+        };
+
+        const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+        const loggedInUserId = parseInt($("#hiddenUserId").val());
+        const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+            const purchaseOrderId = @ViewBag.Id;
+        const actionType = "@ViewBag.ActionType";
+
+        let client = '@System.Configuration.ConfigurationManager.AppSettings["Client"]';
+
+        const assetType = {
+            NA: 0,
+            ASSET_PURCHASE: 1,
+            ASSET_VALUE_ADDITION: 2
+        };
+
+        let backDateEnabledUserIds = [@ViewBag.backDateEnabledUserIds];
+        let linesGrid = null;
+        let isDocDiscDisable = false;
+        let chargeLinesGrid = null;
+
+        enableDisableForm();
+        if (purchaseOrderId > 0)
+            initModel();
+        else {
+            $('#deDocDate').datepicker('update', getCurrentDate());
+            bindCurrencyList();
+            bindSupplierList();
+            bindPaymentTermList();
+            //bindAccountList();
+            bindPackingMethodList();
+            //bindCompanyDetails();
+            //bindFixedAssetGroupList();
+            //bindFixedAssetList();
+            bindLinesGrid();
+            //bindEmployeeList();
+            //bindProductList();
+            bindChargeGroupList();
+            bindAdditionalChargeLinesGrid();
+            bindPriceList();
+        }
+
+        function enableDisableForm() {
+            if (purchaseOrderId != 0) {
+                $("#cmbSupplier").attr("disabled", true);
+            } else {
+                $("#cmbSupplier").attr("disabled", false);
+            }
+        }
+
+        $("#cmbCurrency").on("change", function() {
+            //If LKR
+            if ($(this).val() == 79) {
+                $("#txtExchangeRate").val("1.00");
+                $("#txtExchangeRate").attr("disabled", true);
+            } else {
+                $("#txtExchangeRate").val("");
+                $("#txtExchangeRate").attr("disabled", false);
+            }
+        });
+
+        $("#cmbSupplier").on("change", function () {
+            //bindProductList($(this).val());
+            getSupplierDetails();
+        });
+
+        $("#cbFixedAssetPurchase").change(function () {
+            let value = $(this).is(":checked");
+
+            if (value) {
+                $("#cmbFixedAssetGroup").prop("disabled", false);
+            }
+            else {
+                $("#cmbFixedAssetGroup").val("").change();
+                $("#cmbFixedAssetGroup").prop("disabled", true);
+
+                //let index = vm.purchaseOrderLines.findIndex(p => p.fixedAssetGroupId > 0);
+                //if (index > -1) {
+                //    toastr.error("Fixed asset groups added to lines. Cannot change the value.");
+                //    $(this).prop('checked', true);
+                //}
+            }
+        });
+
+        $("#txtDocDiscount").blur(function () {
+            updateHeaderValues();
+        });
+
+        $("#btnAddLine").click(function () {
+            saveModalDetails();
+        });
+
+        $("#btnNewAddLine").click(function () {
+            saveNewModalDetails();
+        });
+
+        $("#btnSave").click(function () {
+            saveFormData();
+        });
+
+            $("#btnApprove").click(function () {
+                console.log(vm.purchaseOrderId);
+                submitPurchaseOrder(vm.purchaseOrderId);
+            });
+
+            $("#btnReject").click(function () {
+                $("#rejectionSection").toggle(); // Toggle visibility
+                //$("#txtRejectionReasons").val(""); // Clear any existing text
+                let rejectedReason = $("#txtRejectionReasons").val();
+                if (!rejectedReason) {
+                    toastr.error("Please enter reason(s) for rejection.");
+                    return;
+                }
+                console.log(vm.purchaseOrderId);
+                cancelPO(vm.purchaseOrderId, rejectedReason);
+                $("#txtRejectionReasons").val("");
+                $("#rejectionSection").toggle();
+            });
+
+        $("#btnPrint").click(function () {
+            window.location = "@Url.Action("PrintPreview", "PurchaseOrders")/" + @ViewBag.Id;
+        });
+
+        $("#btnNewChargeLine").click(function () {
+            clearFields();
+            let currencyId = $("#cmbCurrency").val();
+
+            if (!currencyId) {
+                toastr.error("Please select a currency.");
+                return;
+            }
+
+            $("#txtCurrency").val($("#cmbCurrency option:selected").text());
+            $("#txtChargeExchangeRate").val((parseFloat($("#txtExchangeRate").val()) || 0).toFixed(2));
+            $("#chargeLineModal").modal("show");
+        });
+
+        $("#btnSaveChargeLine").click(function () {
+            saveChargeLineData();
+        });
+
+        $("#cmbAssetType").change(function () {
+            let assetTypeEnum = $(this).val();
+
+            if (assetTypeEnum == assetType.ASSET_PURCHASE) {
+                $("#cmbFixedAssetGroup").attr("disabled", false);
+                $("#cmbFixedAsset").attr("disabled", true);
+
+            } else if (assetTypeEnum == assetType.ASSET_VALUE_ADDITION) {
+                $("#cmbFixedAssetGroup").attr("disabled", true);
+                $("#cmbFixedAsset").attr("disabled", false);
+            } else {
+                $("#cmbFixedAssetGroup").attr("disabled", true);
+                $("#cmbFixedAsset").attr("disabled", true);
+            }
+        });
+
+            function initModel() {
+                console.log("Init model");
+            $.ajax({
+                url: apiUrl + "Procurement/PurchaseOrders/Single/" + purchaseOrderId,
+                method: "GET",
+                success: function (result) {
+                    console.log("result:", result);
+                    vm = result;
+                    //getLineData(false);
+                    //getAdditionCharges();
+                    bindControls();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getSupplierDetails() {
+
+            let supplierId = parseInt($("#cmbSupplier").val());
+
+            if (isNaN(supplierId)) {
+                return;
+            }
+
+            $.ajax({
+                url: apiUrl + "Procurement/Supplier/" + supplierId,
+                method: "GET",
+                success: function (result) {
+                    if (!isNaN(result.data.priceListId)) {
+                        $("#cmbPriceList").val(result.data.priceListId).trigger("change");
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+            function getLineData(isRefresh) {
+                console.log("get line data");
+            $.ajax({
+                url: apiUrl + "Procurement/PurchaseOrderLines/" + purchaseOrderId + "/company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    console.log("lines:", result);
+                    vm.purchaseOrderLines = result;
+
+                    if (isRefresh) { //lines grid update
+                        bindLinesGrid();
+                        updateHeaderValues();
+                    }
+                    else
+                        bindControls();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getAdditionCharges() {
+            $.ajax({
+                url: `${apiUrl}Procurement/PurchaseOrderAdditionalCharges/PurchaseOrder/${purchaseOrderId}`,
+                method: "GET",
+                success: function (result) {
+                    vm.purchaseOrderAdditionalCharge = result || { purchaseOrderAdditionalChargeLines: [] };
+                    vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.forEach((purchaseOrderAdditionalCharge) => {
+                        purchaseOrderAdditionalCharge.generatedId = generateUUID();
+                    });
+
+                    if (result)
+                        bindAdditionalChargeControls();
+
+                    bindAdditionalChargeLinesGrid();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindControls() {
+            $("#hiddenId").val(vm.purchaseOrderId);
+            $("#hiddenCreationDate").val(vm.creationDate);
+            $("#hiddenCreatedUserId").val(vm.createdUserId);
+            $("#txtCode").val(vm.docNumber);
+            $("#txtVersion").val(vm.versionNo);
+            $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+            $("#txtSupplierReference").val(vm.supplierReference);
+            $("#txtPortOfShipment").val(vm.portOfShipment);
+            $("#txtOrderTerms").val(vm.orderTerms);
+            $("#txtDescription").val(vm.remarks);
+            $("#cmbShippingTerm").val(vm.shippingTermId).trigger("change");
+            $("#cbFixedAssetPurchase").prop('checked', vm.isFixedAssetPurchase).change();
+            $("#cmbOrderType").val(vm.orderTypeEnum || "").change();
+            $("#cmbEmployee").val(vm.employeeId);
+            $("#cmbDepartment").val(vm.departmentId);
+            $("#cmbAssetType").val(vm.assetTypeEnum || 0).change();
+
+            vm.purchaseOrderLines.forEach(function (s) {
+                if (s.taxGroupId > 0)
+                    isDocDiscDisable = true;
+            });
+
+            if (isDocDiscDisable) {
+                $("#txtDocDiscount").attr("disabled", true);
+            }
+
+            if (vm.grossValueTotal != null) {
+                var formattedValue = vm.grossValueTotal.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtGrossValue").val(formattedValue);
+            }
+            if (vm.lineDiscTotal != null) {
+                var formattedValue = vm.lineDiscTotal.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtLineDiscount").val(formattedValue);
+            }
+            if (vm.netValue != null) {
+                var formattedValue = vm.netValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtNetValue").val(formattedValue);
+            }
+            else
+                $("#txtNetValue").val(0);
+
+            if (vm.docDiscValue != null)
+                $("#txtDocDiscount").val(vm.docDiscValue.toFixed(4));
+
+            if (vm.taxValueTotal != null) {
+                var formattedValue = vm.taxValueTotal.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtTaxValue").val(formattedValue);
+            }
+            else
+                $("#txtTaxValue").val(0);
+
+            if (vm.finalValue != null) {
+                var formattedValue = vm.finalValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtFinalValue").val(formattedValue);
+            }
+            else {
+                if (vm.netValue != null) {
+                    var formattedValue = vm.netValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                    $("#txtFinalValue").val(formattedValue);
+                }
+                else
+                    $("#txtFinalValue").val("0");
+            }
+            if (actionType == "view" || (vm.statusEnum != 1 && vm.statusEnum != 10)) {
+                $("#btnNewLine").hide();
+                $("#btnSave").hide();
+                $("#btnNewChargeLine").hide();
+            }
+
+            if (actionType == "approve") {
+                $("#btnApprove").toggle();
+                $("#btnReject").toggle();
+                $("#btnNewLine").hide();
+                $("#btnSave").hide();
+                $("#btnNewChargeLine").hide();
+            }
+
+            if (actionType == "print") {
+                $("#btnPrint").toggle();
+            }
+
+            if (vm.assetTypeEnum == assetType.ASSET_PURCHASE || vm.assetTypeEnum == assetType.ASSET_VALUE_ADDITION)
+                $("#cmbAssetType").attr("disabled", true);
+
+            if (!backDateEnabledUserIds.includes(loggedInUserId))
+                $("#deDocDate").attr("disabled", true);
+            else
+                $("#deDocDate").removeAttr("disabled", true);
+
+            bindCurrencyList();
+            bindSupplierList();
+            bindPaymentTermList();
+            //bindAccountList();
+            bindPackingMethodList();
+            bindSupplierDetails();
+            //bindCompanyDetails();
+            //bindFixedAssetGroupList();
+            //bindFixedAssetList();
+            bindLinesGrid();
+            //bindEmployeeList();
+            //bindProductList();
+            bindChargeGroupList();
+            bindPriceList();
+        }
+
+        function bindAdditionalChargeControls() {
+            $("#txtTotalCharges").val(vm.purchaseOrderAdditionalCharge.totalCharges.toFixed(2));
+            $("#cmbApportionment").val(vm.purchaseOrderAdditionalCharge.apportionmentEnum).change();
+            $("#txtTotalAllocatedCharges").val(vm.purchaseOrderAdditionalCharge.totalAllocatedCharges.toFixed(2));
+            $("#txtTotalUnAllocatedCharges").val(vm.purchaseOrderAdditionalCharge.totalUnAllocatedCharges.toFixed(2));
+            }
+
+            function initializeGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.purchaseOrderLines,
+                    key: "generatedId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productCode",
+                            width: 160
+                        },
+                        {
+                            dataField: "productName",
+                            caption: "Product Name",
+                            width: 200
+                        },
+                        //{
+                        //    dataField: "registrationName",
+                        //    caption: "Product Registered Name",
+                        //    width: 200
+                        //},
+                        //{
+                        //    caption: "Description",
+                        //    dataField: "remarks",
+                        //    width: 200
+                        //},
+                        {
+                            dataField: "quantity_dup",
+                            caption: "PO Qty",
+                            format: "#,##0.###",
+                            calculateCellValue: function (data) {
+                                return data.quantity; // Maps back to the original field
+                            },
+                            width: 100
+                        },
+                        {
+                            dataField: "quantity",
+                            caption: "Edited Qty",
+                            format: "#,##0.###",
+                            width: 100,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    disabled: (actionType=="view"||(!(vm.statusEnum == 1 || vm.statusEnum == 10))),
+                                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+
+                        //{
+                        //    dataField: "baseUnitOfMeasureName",
+                        //    caption: "Default UOM"
+                        //},
+                        {
+                            dataField: "docUnitOfMeasureName",
+                            caption: "Req UOM",
+                            width: 100,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxSelectBox({
+                                    dataSource: new DevExpress.data.CustomStore({
+                                        loadMode: "raw",
+                                        key: "id",
+                                        load: function () {
+                                            return $.getJSON(apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + options.data.productId);
+                                        }
+                                    }),
+                                    disabled: (true),
+                                    valueExpr: "id",
+                                    displayExpr: "description",
+                                    value: options.data.docUnitOfMeasureId,
+                                    onValueChanged: function (e) {
+                                        saveLineData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "price_dup",
+                            caption: "Cost",
+                            format: "#,##0",
+                            calculateCellValue: function (data) {
+                                return data.price; // Maps back to the original field
+                            },
+                            width: 60
+                        },
+                        //{
+                        //    dataField: "expectedDeliveryDate",
+                        //    dataType: "date",
+                        //    width: 130,
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxDateBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            displayFormat: "yyyy-MM-dd",
+                        //            onValueChanged: function (e) { saveLineData(options, e.component.option("value")) }
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        //{
+                        //    dataField: "warrantyPeriod",
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxTextBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) }
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        //{
+                        //    dataField: "lastPurchasePrice",
+                        //    format: "#,##0.0000",
+                        //    width: 200
+                        //},
+                        {
+                            dataField: "price",
+                            caption: "Selling Price",
+                            format: "#,##0.0000",
+                            width: 80,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    disabled: (true),
+                                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "grossValue",
+                            format: "#,##0.00",
+                            width: 80
+                        },
+                        //{
+                        //    dataField: "discountValue",
+                        //    format: "#,##0.0000",
+                        //    width: 80,
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxNumberBox({
+                        //            value: options.value,
+                        //            disabled: (actionType == "view" || (!(vm.statusEnum == 1 || vm.statusEnum == 10))),
+                        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                        //            step: 0
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        {
+                            dataField: "netValue",
+                            format: "#,##0.00",
+                            width: 80
+                        },
+                        //{
+                        //    dataField: "taxGroupId",
+                        //    caption: "Tax Group",
+                        //    width: 120,
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxSelectBox({
+                        //            dataSource: new DevExpress.data.CustomStore({
+                        //                loadMode: "raw",
+                        //                key: "id",
+                        //                load: function () {
+                        //                    return $.getJSON(apiUrl + "Finance/TaxGroups/ReceivableShortList/" + defaultCompanyId);
+                        //                }
+                        //            }),
+                        //            valueExpr: "id",
+                        //            displayExpr: "description",
+                        //            value: options.data.taxGroupId,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            onValueChanged: function (e) {
+                        //                saveLineData(options, e.component.option("value"));
+                        //            }
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        {
+                            dataField: "taxValue",
+                            format: "#,##0.00",
+                            width: 80
+                        },
+                        {
+                            dataField: "total",
+                            format: "#,##0.00",
+                            width: 80,
+                            calculateDisplayValue: function (data) {
+                                // Add netValue and taxValue, handling cases where they might be null/undefined
+                                const net = data.netValue || 0;
+                                const tax = data.taxValue || 0;
+                                return net + tax;
+                            }
+                        },
+                        //{
+                        //    dataField: "tolerance",
+                        //    width: 70,
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxNumberBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                        //            step: 0
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        //{
+                        //    dataField: "deliveryDate",
+                        //    dataType: "date",
+                        //    width: 130,
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxDateBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            displayFormat: "yyyy-MM-dd",
+                        //            onValueChanged: function (e) { saveLineData(options, e.component.option("value")) }
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        //{
+                        //    dataField: "deliveryWeek",
+                        //    caption: "Del Week",
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxNumberBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                        //            step: 0
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        //{
+                        //    dataField: "leadDays",
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxNumberBox({
+                        //            value: options.value,
+                        //            disabled: (vm.statusEnum > 1),
+                        //            disabled: (vm.statusEnum > 1),
+                        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+                        //            step: 0
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        {
+                            dataField: "generatedId",
+                            caption: "Actions",
+                            width: 120,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                //$("<div class='ml-2'/>").dxButton({
+                                //    icon: "la la-bars",
+                                //    type: "normal",
+                                //    hint: "Details",
+                                //    elementAttr: {
+                                //        class: "btn btn-xs"
+                                //    },
+                                //    onClick: function (e) {
+                                //        showLineModal(options);
+                                //        console.log(options);
+                                //    }
+                                //}).appendTo(container);
+
+                                if (vm.statusEnum == 1) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options.data.generatedId);
+                                        }
+                                    }).appendTo(container);
+                                }
+
+
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindLinesGrid() {
+                if (purchaseOrderId != 0) {
+                    // Fetch all product data first
+                    const productPromises = vm.purchaseOrderLines.map(line =>
+                        $.ajax({
+                            url: apiUrl + "Inventory/Products/" + line.productId,
+                            method: "GET"
+                        })
+                    );
+
+                    // Wait for all AJAX calls to complete
+                    Promise.all(productPromises)
+                        .then(results => {
+                            // Update each line with product data
+                            results.forEach((result, index) => {
+                                vm.purchaseOrderLines[index].productCode = result.productCode;
+                                vm.purchaseOrderLines[index].productName = result.productDescription;
+                            });
+
+                            // Now bind the grid with fully populated data
+                            initializeGrid();
+                        })
+                        .catch(error => {
+                            toastr.error("Error loading product data.");
+                            console.error(error);
+                            initializeGrid(); // Fallback: Bind grid even if some data fails
+                        });
+                } else {
+                    initializeGrid();
+                }
+
+            //linesGrid = $("#linesContainer").dxDataGrid({
+            //    dataSource: vm.purchaseOrderLines,
+            //    key: "generatedId",
+            //    allowColumnReordering: true,
+            //    allowColumnResizing: true,
+            //    columnAutoWidth: true,
+            //    onContentReady: function () {
+            //        $(".dx-datagrid-table").addClass("table");
+            //        $(".dx-header-row").addClass("table-active");
+            //    },
+            //    columns: [
+            //        {
+            //            dataField: "productCode",
+            //            width: 160
+            //        },
+            //        {
+            //            dataField: "productName",
+            //            caption: "Product Name",
+            //            width: 200
+            //        },
+            //        //{
+            //        //    dataField: "registrationName",
+            //        //    caption: "Product Registered Name",
+            //        //    width: 200
+            //        //},
+            //        //{
+            //        //    caption: "Description",
+            //        //    dataField: "remarks",
+            //        //    width: 200
+            //        //},
+            //        {
+            //            dataField: "quantity_dup",
+            //            caption: "PO Qty",
+            //            format: "#,##0.###",
+            //            calculateCellValue: function (data) {
+            //                return data.quantity; // Maps back to the original field
+            //            },
+            //            width: 100
+            //        },
+            //        {
+            //            dataField: "quantity",
+            //            caption: "Edited Qty",
+            //            format: "#,##0.###",
+            //            width: 100,
+            //            cellTemplate: function (container, options) {
+            //                $("<div class='ml-2' />").dxNumberBox({
+            //                    value: options.value,
+            //                    disabled: (!(vm.statusEnum == 1 || vm.statusEnum == 10)),
+            //                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //                    step: 0
+            //                }).appendTo(container);
+            //            }
+            //        },
+
+            //        //{
+            //        //    dataField: "baseUnitOfMeasureName",
+            //        //    caption: "Default UOM"
+            //        //},
+            //        {
+            //            dataField: "docUnitOfMeasureName",
+            //            caption: "Req UOM",
+            //            width: 100,
+            //            cellTemplate: function (container, options) {
+            //                $("<div class='ml-2' />").dxSelectBox({
+            //                    dataSource: new DevExpress.data.CustomStore({
+            //                        loadMode: "raw",
+            //                        key: "id",
+            //                        load: function () {
+            //                            return $.getJSON(apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + options.data.productId);
+            //                        }
+            //                    }),
+            //                    disabled: (vm.statusEnum > 1),
+            //                    valueExpr: "id",
+            //                    displayExpr: "description",
+            //                    value: options.data.docUnitOfMeasureId,
+            //                    onValueChanged: function (e) {
+            //                        saveLineData(options, e.component.option("value"));
+            //                    }
+            //                }).appendTo(container);
+            //            }
+            //        },
+            //        {
+            //            dataField: "price_dup",
+            //            caption: "Cost",
+            //            format: "#,##0",
+            //            calculateCellValue: function (data) {
+            //                return data.price; // Maps back to the original field
+            //            },
+            //            width: 60
+            //        },
+            //        //{
+            //        //    dataField: "expectedDeliveryDate",
+            //        //    dataType: "date",
+            //        //    width: 130,
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxDateBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            displayFormat: "yyyy-MM-dd",
+            //        //            onValueChanged: function (e) { saveLineData(options, e.component.option("value")) }
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        //{
+            //        //    dataField: "warrantyPeriod",
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxTextBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) }
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        //{
+            //        //    dataField: "lastPurchasePrice",
+            //        //    format: "#,##0.0000",
+            //        //    width: 200
+            //        //},
+            //        {
+            //            dataField: "price",
+            //            caption: "Unit Price",
+            //            format: "#,##0.0000",
+            //            width: 80,
+            //            cellTemplate: function (container, options) {
+            //                $("<div class='ml-2' />").dxNumberBox({
+            //                    value: options.value,
+            //                    disabled: (!(vm.statusEnum == 1 || vm.statusEnum == 10)),
+            //                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //                    step: 0
+            //                }).appendTo(container);
+            //            }
+            //        },
+            //        {
+            //            dataField: "grossValue",
+            //            format: "#,##0.00",
+            //            width: 80
+            //        },
+            //        {
+            //            dataField: "discountValue",
+            //            format: "#,##0.0000",
+            //            width: 80,
+            //            cellTemplate: function (container, options) {
+            //                $("<div class='ml-2' />").dxNumberBox({
+            //                    value: options.value,
+            //                    disabled: (!(vm.statusEnum == 1 || vm.statusEnum == 10)),
+            //                    onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //                    step: 0
+            //                }).appendTo(container);
+            //            }
+            //        },
+            //        {
+            //            dataField: "netValue",
+            //            format: "#,##0.00",
+            //            width: 80
+            //        },
+            //        //{
+            //        //    dataField: "taxGroupId",
+            //        //    caption: "Tax Group",
+            //        //    width: 120,
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxSelectBox({
+            //        //            dataSource: new DevExpress.data.CustomStore({
+            //        //                loadMode: "raw",
+            //        //                key: "id",
+            //        //                load: function () {
+            //        //                    return $.getJSON(apiUrl + "Finance/TaxGroups/ReceivableShortList/" + defaultCompanyId);
+            //        //                }
+            //        //            }),
+            //        //            valueExpr: "id",
+            //        //            displayExpr: "description",
+            //        //            value: options.data.taxGroupId,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            onValueChanged: function (e) {
+            //        //                saveLineData(options, e.component.option("value"));
+            //        //            }
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        {
+            //            dataField: "taxValue",
+            //            format: "#,##0.00",
+            //            width: 80
+            //        },
+            //        {
+            //            dataField: "total",
+            //            format: "#,##0.00",
+            //            width: 80,
+            //            calculateDisplayValue: function (data) {
+            //                // Add netValue and taxValue, handling cases where they might be null/undefined
+            //                const net = data.netValue || 0;
+            //                const tax = data.taxValue || 0;
+            //                return net + tax;
+            //            }
+            //        },
+            //        //{
+            //        //    dataField: "tolerance",
+            //        //    width: 70,
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxNumberBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //        //            step: 0
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        //{
+            //        //    dataField: "deliveryDate",
+            //        //    dataType: "date",
+            //        //    width: 130,
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxDateBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            displayFormat: "yyyy-MM-dd",
+            //        //            onValueChanged: function (e) { saveLineData(options, e.component.option("value")) }
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        //{
+            //        //    dataField: "deliveryWeek",
+            //        //    caption: "Del Week",
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxNumberBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //        //            step: 0
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        //{
+            //        //    dataField: "leadDays",
+            //        //    cellTemplate: function (container, options) {
+            //        //        $("<div class='ml-2' />").dxNumberBox({
+            //        //            value: options.value,
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            disabled: (vm.statusEnum > 1),
+            //        //            onFocusOut: function (e) { saveLineData(options, e.component.option("value")) },
+            //        //            step: 0
+            //        //        }).appendTo(container);
+            //        //    }
+            //        //},
+            //        {
+            //            dataField: "generatedId",
+            //            caption: "Actions",
+            //            width: 120,
+            //            allowSorting: false,
+            //            allowFiltering: false,
+            //            cellTemplate: function (container, options) {
+            //                $("<div class='ml-2'/>").dxButton({
+            //                    icon: "la la-bars",
+            //                    type: "normal",
+            //                    hint: "Details",
+            //                    elementAttr: {
+            //                        class: "btn btn-xs"
+            //                    },
+            //                    onClick: function (e) {
+            //                        showLineModal(options);
+            //                        console.log(options);
+            //                    }
+            //                }).appendTo(container);
+
+            //                if (vm.statusEnum == 1) {
+            //                    $("<div class='ml-2'/>").dxButton({
+            //                        icon: "la la-remove",
+            //                        type: "normal",
+            //                        hint: "Remove",
+            //                        elementAttr: {
+            //                            class: "btn btn-xs"
+            //                        },
+            //                        onClick: function (e) {
+            //                            removeLine(options.data.generatedId);
+            //                        }
+            //                    }).appendTo(container);
+            //                }
+
+
+            //            }
+            //        }
+            //    ],
+            //    wordWrapEnabled: true,
+            //    paging: {
+            //        pageSize: 10
+            //    },
+            //    pager: {
+            //        showPageSizeSelector: true,
+            //        allowedPageSizes: [10, 20],
+            //        showInfo: true
+            //    },
+            //    groupPanel: {
+            //        visible: false
+            //    },
+            //    searchPanel: {
+            //        visible: false
+            //    },
+            //    filterRow: {
+            //        visible: true
+            //    },
+            //    showBorders: true,
+            //    rowAlternationEnabled: true,
+            //    showRowLines: true
+            //}).dxDataGrid("instance");
+        }
+
+        function bindPriceList() {
+            $.ajax({
+                url: apiUrl + "Common/SupportData/ShortList/39/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbPriceList").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    if (@ViewBag.Id > 0) {
+                        $("#cmbPriceList").val(vm.priceListId).trigger("change");
+                    }
+                    else {
+                        $("#cmbPriceList").val("").change();
+                    }
+                }
+            });
+        }
+
+        function bindAdditionalChargeLinesGrid() {
+            chargeLinesGrid = $("#chargeLinesContainer").dxDataGrid({
+                dataSource: vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines,
+                key: "generatedId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "chargeGroupName",
+                        caption: "Charge Group"
+                    },
+                    {
+                        dataField: "chargeValue",
+                        caption: "Charge Value",
+                        format: "#,##0.0000",
+                        width: 200,
+                    },
+                    {
+                        dataField: "finalChargeValue",
+                        caption: "Final Charge Value",
+                        format: "#,##0.0000",
+                        width: 200,
+                    },
+                    {
+                        dataField: "isAllocated",
+                        caption: "Allocated",
+                        type: "boolean",
+                        width: 100,
+                        alignment: "center"
+                    },
+                    {
+                        dataField: "generatedId",
+                        caption: "Actions",
+                        width: 80,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            if (vm.statusEnum == 1 || vm.statusEnum == 10) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Remove",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        removeChargeLine(options.data.generatedId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }
+                ],
+                wordWrapEnabled: true,
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: false
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+        }
+
+        function saveLineData(lineData, fieldValue) {
+            console.log("line data: ", lineData);
+
+            if (lineData.column.dataField == 'quantity') {
+                //console.log(fieldValue);
+                fieldValue = parseInt(fieldValue);
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.quantity)
+                    return;
+
+                lineData.data.quantity = fieldValue;
+            }
+            if (lineData.column.dataField.includes('docUnitOfMeasureName')) {
+                if (!fieldValue) {
+                    toastr.error('Not a valid UOM');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.docUnitOfMeasureId)
+                    return;
+
+                lineData.data.docUnitOfMeasureId = fieldValue;
+            }
+            if (lineData.column.dataField == 'supplierQuantity') {
+                fieldValue = parseInt(fieldValue);
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.supplierQuantity)
+                    return;
+
+                lineData.data.supplierQuantity = fieldValue;
+            }
+            if (lineData.column.dataField == 'expectedDeliveryDate') {
+                if (fieldValue == lineData.data.expectedDeliveryDate)
+                    return;
+
+                lineData.data.expectedDeliveryDate = getFormattedDate(fieldValue);
+            }
+            if (lineData.column.dataField == 'warrantyPeriod') {
+                if (fieldValue == lineData.data.warrantyPeriod)
+                    return;
+
+                lineData.data.warrantyPeriod = fieldValue;
+            }
+            if (lineData.column.dataField.includes('taxGroupId')) {
+                if (fieldValue == lineData.data.taxGroupId) {
+                    toastr.error("Error at Tax Group Id");
+                    return;
+                }
+
+
+                lineData.data.taxGroupId = fieldValue;
+                lineData.data.taxValue = 0;
+            }
+            if (lineData.column.dataField == 'price') {
+                fieldValue = parseFloat(fieldValue);
+
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    lineData.data.price = 0;
+                    linesGrid.refresh();
+                    return;
+                }
+
+                let value = parseFloat(fieldValue.toFixed(4));
+                if (value == lineData.data.price)
+                    return;
+
+                lineData.data.price = value;
+            }
+            if (lineData.column.dataField == 'discountValue') {
+                fieldValue = parseFloat(fieldValue);
+
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    lineData.data.discountValue = 0;
+                    linesGrid.refresh();
+                    return;
+                }
+
+                let value = parseFloat(fieldValue.toFixed(4));
+                if (value == lineData.data.discountValue)
+                    return;
+
+                lineData.data.discountValue = value;
+            }
+            if (lineData.column.dataField == 'tolerance') {
+                fieldValue = parseFloat(fieldValue);
+
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    lineData.data.tolerance = 0;
+                    linesGrid.refresh();
+                    return;
+                }
+
+                let value = parseFloat(fieldValue.toFixed(4));
+                if (value == lineData.data.tolerance)
+                    return;
+
+                lineData.data.tolerance = value;
+            }
+            if (lineData.column.dataField == 'deliveryDate') {
+                if (fieldValue == lineData.data.deliveryDate)
+                    return;
+
+                lineData.data.deliveryDate = getFormattedDate(fieldValue);
+            }
+            if (lineData.column.dataField == 'deliveryWeek') {
+                fieldValue = parseInt(fieldValue);
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.deliveryWeek)
+                    return;
+
+                lineData.data.deliveryWeek = fieldValue;
+            }
+            if (lineData.column.dataField == 'leadDays') {
+                fieldValue = parseInt(fieldValue);
+                if (isNaN(fieldValue) || fieldValue < 0) {
+                    toastr.error('Not a valid value.');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.leadDays)
+                    return;
+
+                lineData.data.leadDays = fieldValue;
+            }
+            if (lineData.column.dataField.includes('fixedAssetGroupId')) {
+                if (!fieldValue) {
+                    toastr.error('Not a valid fixed asset group');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.fixedAssetGroupId)
+                    return;
+
+                lineData.data.fixedAssetGroupId = fieldValue;
+            }
+            if (lineData.column.dataField.includes('fixedAssetRegisterId')) {
+                if (!fieldValue) {
+                    toastr.error('Not a valid fixed asset');
+                    linesGrid.refresh();
+                    return;
+                }
+
+                if (fieldValue == lineData.data.fixedAssetRegisterId)
+                    return;
+
+                lineData.data.fixedAssetRegisterId = fieldValue;
+            }
+            if (lineData.column.dataField == 'isIndividualRegistryMech') {
+                if (fieldValue == lineData.data.isIndividualRegistryMech)
+                    return;
+
+                lineData.data.isIndividualRegistryMech = fieldValue;
+            }
+            if (lineData.column.dataField == 'isAcquisitionWithTax') {
+                if (fieldValue == lineData.data.isAcquisitionWithTax)
+                    return;
+
+                lineData.data.isAcquisitionWithTax = fieldValue;
+            }
+
+            lineData.data.modifiedUserId = loggedInUserId;
+
+            let grossValue = lineData.data.quantity * lineData.data.price;
+            let discountValue = lineData.data.discountValue;
+            let taxValue = 0;
+
+            let netValue = 0;
+            if (discountValue) {
+                netValue = grossValue - parseFloat(discountValue.toFixed(4));
+                if (netValue < 0) {
+                    toastr.error('Not a valid discount.');
+                    lineData.data.discountValue = 0;
+                    linesGrid.refresh();
+                    return;
+                }
+            }
+            else {
+                discountValue = 0;
+                netValue = grossValue;
+            }
+
+            lineData.data.grossValue = grossValue;
+            lineData.data.discountValue = parseFloat(discountValue.toFixed(4));
+            lineData.data.netValue = netValue;
+
+            //if (lineData.data.taxGroupId > 0) {
+
+            //    let model = {
+            //        taxGroupId: lineData.data.taxGroupId,
+            //        SampleValue: netValue
+            //    };
+
+            //    $.ajax({
+            //        url: apiUrl + "Finance/TaxGroups/Calculate",
+            //        method: "POST",
+            //        data: JSON.stringify(model),
+            //        contentType: "application/json; charset=utf-8",
+            //        success: function (result) {
+            //            taxValue = parseFloat(result.toFixed(4));
+            //            lineData.data.netValue = netValue;
+            //            lineData.data.taxValue = taxValue;
+
+            //        },
+            //        error: function (jqXHR, textStatus, errorThrown) {
+            //            toastr.error("Error at Tax Calculate");
+            //            toastr.error(jqXHR.responseText);
+            //        },
+            //        complete: function () {
+            //            linesGrid.refresh();
+            //            updateHeaderValues();
+            //        }
+            //    });
+            //}
+
+            linesGrid.refresh();
+            updateHeaderValues();
+        }
+
+        function saveModalDetails() {
+            var generatedId = $("#hiddenLineId").val();//parseInt($("#hiddenLineId").val());
+            let isFixedAssetPurchase = $("#cbFixedAssetPurchase").is(":checked");
+            var assetTypeEnum = $("#cmbAssetType").val();
+
+            var fixedAssetGroupId = parseInt($("#cmbFixedAssetGroup").val()) || null;
+            var fixedAssetId = parseInt($("#cmbFixedAsset").val()) || null;
+            var isIndividualRegistryMech = $("#cbIndividualReg").is(":checked");
+            var isAcquisitionWithTax = $("#cbRegWithTax").is(":checked");
+
+            if (assetTypeEnum == assetType.ASSET_PURCHASE && !fixedAssetGroupId) {
+                toastr.error("Please select a fixed asset group.");
+                return;
+            }
+
+            if (assetTypeEnum == assetType.ASSET_VALUE_ADDITION && !fixedAssetId) {
+                toastr.error("Please select a fixed asset.");
+                return;
+            }
+
+
+            var lineIndex = -1;
+            $.each(vm.purchaseOrderLines, function (index, item) {
+                if (item.generatedId == generatedId) {
+                    lineIndex = index;
+                }
+            });
+
+            var line = vm.purchaseOrderLines[lineIndex];
+            line.fixedAssetGroupId = fixedAssetGroupId;
+            line.fixedAssetId = fixedAssetId;
+            line.isIndividualRegistryMech = isIndividualRegistryMech;
+            line.isAcquisitionWithTax = isAcquisitionWithTax;
+
+            if (assetTypeEnum == assetType.ASSET_PURCHASE || assetTypeEnum == assetType.ASSET_VALUE_ADDITION)
+                $("#cmbAssetType").attr("disabled", true);
+
+            if (!isNaN(generatedId)) {
+                $.ajax({
+                    url: apiUrl + 'Procurement/PurchaseOrderLines',
+                    method: 'POST',
+                    data: JSON.stringify(line),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        $('#lineModal').modal('hide');
+                        toastr.success('Record saved successfully.');
+                        bindLinesGrid();
+                        //getLineData(true);
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+            else {
+                $('#lineModal').modal('hide');
+                toastr.success('Record saved successfully.');
+                bindLinesGrid();
+            }
+        }
+
+        function saveNewModalDetails() {
+
+            if (vm.purchaseOrderLines == null) {
+                vm.purchaseOrderLines = [];
+            }
+            var generatedId = parseInt($("#hiddenLineId").val());
+
+            var productId = parseInt($("#cmbProduct").val());
+            var quantity = parseFloat($("#txtQty").val());
+            var requestedUOM = parseInt($("#cmbRequestedUOM").val());
+            var unitPrice = parseFloat($("#txtUnitPrice").val());
+            var remarks = $("#txtRemarks").val();
+
+            if (isNaN(productId)) {
+                toastr.error("Please select a product");
+                return;
+            }
+            if (isNaN(quantity)) {
+                toastr.error("Please set the quantity");
+                return;
+            }
+            if (isNaN(requestedUOM)) {
+                toastr.error("Please select a unit of measure");
+                return;
+            }
+
+            if (vm.purchaseOrderLines.findIndex(li => li.productId == productId) > -1) {
+                toastr.error("Product already exists.");
+                return;
+            }
+
+            if (isNaN(unitPrice)) {
+                toastr.error("Please Enter a Unit Price.");
+                return;
+            }
+
+            $.ajax({
+                url: apiUrl + 'Inventory/Products/' + productId,
+                method: 'GET',
+                contentType: "application/json; charset=utf-8",
+                success: function (resultProduct) {
+                    $.ajax({
+                        url: apiUrl + 'Inventory/WarehouseProducts/Company/' + defaultCompanyId + '/Product/' + productId,
+                        method: 'GET',
+                        contentType: "application/json; charset=utf-8",
+                        success: function (result) {
+                            let newPurchaseOrderLine = {};
+                            newPurchaseOrderLine.generatedId = generatedId != 0 ? generatedId: generateUUID();
+                            newPurchaseOrderLine.productId = productId;
+                            newPurchaseOrderLine.price = unitPrice;
+                            newPurchaseOrderLine.productCode = resultProduct.productCode;
+                            newPurchaseOrderLine.productName = resultProduct.productDescription;
+                            newPurchaseOrderLine.baseUnitOfMeasureId = resultProduct.defaultUnitOfMeasureId;
+                            newPurchaseOrderLine.baseUnitOfMeasureName = resultProduct.defaultUOM;
+                            newPurchaseOrderLine.quantity = quantity;
+                            newPurchaseOrderLine.docUnitOfMeasureId = requestedUOM;
+                            newPurchaseOrderLine.allocatedQuantity = result.allocatedQuantityLong;
+                            newPurchaseOrderLine.onHandQuantity = result.onHandQuantityLong;
+                            newPurchaseOrderLine.onShipmentQuantity = result.onShipmentQuantityLong;
+                            newPurchaseOrderLine.balanceQuantity = result.onHandQuantityLong - result.allocatedQuantityLong;
+                            newPurchaseOrderLine.grossValue = isNaN(unitPrice) ? null : unitPrice * quantity;
+                            newPurchaseOrderLine.discountValue = 0;
+                            newPurchaseOrderLine.netValue = newPurchaseOrderLine.grossValue;
+                            newPurchaseOrderLine.registrationName = resultProduct.registrationName;
+                            newPurchaseOrderLine.lastPurchasePrice = resultProduct.lastPurchasePrice;
+                            newPurchaseOrderLine.remarks = remarks;
+
+                            vm.purchaseOrderLines.push(newPurchaseOrderLine);
+
+                            bindLinesGrid();
+                            updateHeaderValues();
+                            $("#remarks").val("");
+                            $('#newLineModal').modal('hide');
+
+                            $('#expiryDateModal').modal('show');
+
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                        }
+                    });
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                }
+            });
+        }
+
+        function saveChargeLineData() {
+            let chargeGroupId = parseInt($("#cmbChargeGroup").val());
+            let chargeValue = parseFloat($("#txtChargeValue").val());
+            let chargeGroupName = $("#cmbChargeGroup option:selected").text();
+            let isAllocated = $("#chkAllocated").is(":checked");
+            let generatedId = generateUUID();
+
+            if (!chargeGroupId) {
+                toastr.error("Please select a charge group.");
+                return;
+            }
+
+            if (!chargeValue || chargeValue < 0) {
+                toastr.error("Invalid charge value.");
+                return;
+            }
+
+            vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.push({
+                chargeGroupId,
+                chargeGroupName,
+                chargeValue,
+                finalChargeValue: chargeValue,
+                isAllocated,
+                generatedId,
+                purchaseOrderAdditionalChargeId: vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeId || 0,
+                modifiedUserId: loggedInUserId
+            });
+
+            toastr.success("Line saved.");
+
+            $("#chargeLineModal").modal("hide");
+            chargeLinesGrid.refresh();
+            updateChargeHeaderValues();
+        }
+
+        function saveFormData() {
+            let docNumber = $("#txtCode").val();
+            let docDate = $("#deDocDate").val();
+            let currencyId = parseInt($("#cmbCurrency").val());
+            let exchangeRate = parseFloat($("#txtExchangeRate").val());
+            let shippingTermId = parseInt($("#cmbShippingTerm").val());
+            let supplierId = parseInt($("#cmbSupplier").val());
+            let paymentTermId = parseInt($("#cmbPaymentTerm").val());
+            let accountId = parseInt($("#cmbAccount").val());
+            let supplierReference = $("#txtSupplierReference").val();
+            let portOfShipment = $("#txtPortOfShipment").val();
+            let shipmentPackingMethodId = parseInt($("#cmbPackingMethod").val());
+            let orderTerms = $("#txtOrderTerms").val();
+            let remarks = $("#txtDescription").val();
+            let supplierAddress = $("#txtSupplierAddress").val();
+            let shippingAddress = $("#txtDeliveryAddress").val();
+            let docDiscValue = parseFloat($("#txtDocDiscount").val());
+            let isFixedAssetPurchase = $("#cbFixedAssetPurchase").is(":checked");
+            let orderTypeEnum = parseInt($("#cmbOrderType").val());
+            let employeeId = parseInt($("#cmbEmployee").val()) || 3;
+            let departmentId = parseInt($("#cmbDepartment").val()) || 8;
+            let apportionmentEnum = parseInt($("#cmbApportionment").val()) || null;
+            let assetTypeEnum = parseInt($("#cmbAssetType").val());
+            let totalChargeValue = 0;
+            let totalAllocatedCharges = 0;
+            let totalUnAllocatedCharges = 0;
+            let modifiedUserId = loggedInUserId;
+            let companyId = defaultCompanyId;
+
+            if (isNaN(currencyId)) {
+                toastr.error("Please select a currency.");
+                return;
+            }
+            if (isNaN(exchangeRate) || exchangeRate <= 0) {
+                toastr.error('Invalid exchange rate.');
+                return;
+            }
+            if (docDate == "") {
+                toastr.error("Please select a document date.");
+                return;
+            }
+
+            //if (!orderTypeEnum) {
+            //    toastr.error("Please select an order type.");
+            //    return;
+            //}
+            if (!employeeId) {
+                toastr.error("Please select an employee.");
+                return;
+            }
+            if (!departmentId) {
+                toastr.error("Please select a department");
+                return;
+            }
+            if (vm.purchaseOrderLines.length == 0) {
+                toastr.error("There are no lines to save.");
+                return;
+            }
+
+            //if (isFixedAssetPurchase) {
+            //    let index = vm.purchaseOrderLines.findIndex(p => p.fixedAssetGroupId == null);
+            //    if (index > -1) {
+            //        toastr.error("Fixed asset group missing in some lines.");
+            //        return;
+            //    }
+            //}
+            //else {
+            //    let index = vm.purchaseOrderLines.findIndex(p => p.fixedAssetGroupId > 0);
+            //    if (index > -1) {
+            //        toastr.error("Fixed asset group set in some lines.");
+            //        return;
+            //    }
+            //}
+
+            //if (vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.length > 0 && !apportionmentEnum) {
+            //    toastr.error("Please select basis of apportionment.");
+            //    return;
+            //}
+
+            //if (assetTypeEnum == assetType.ASSET_PURCHASE && vm.purchaseOrderLines.findIndex(li => !li.fixedAssetGroupId) > -1) {
+            //    toastr.error("Please select fixed asset groups for lines.");
+            //    return;
+            //}
+
+            //if (assetTypeEnum == assetType.ASSET_VALUE_ADDITION && vm.purchaseOrderLines.findIndex(li => !li.fixedAssetId) > -1) {
+            //    toastr.error("Please select fixed asset for lines.");
+            //    return;
+            //}
+
+            if (isNaN(docDiscValue)) {
+                docDiscValue = 0;
+            }
+            else
+                docDiscValue = parseFloat(docDiscValue.toFixed(4));
+
+            $("#btnSave").attr("disabled", "disabled");
+
+            if (purchaseOrderId == 0) {
+                vm.action = "new";
+                vm.typeEnum = 1;
+                vm.versionNo = 1;
+            } else {
+                vm.action = "update";
+            }
+
+            //if (vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.length > 0) {
+            //    totalChargeValue = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+            //    let allocatedChargeLines = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.filter(p => p.isAllocated);
+            //    let unAllocatedChargeLines = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.filter(p => !p.isAllocated);
+
+            //    if (allocatedChargeLines.length > 0)
+            //        totalAllocatedCharges = allocatedChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+
+            //    if (unAllocatedChargeLines.length > 0)
+            //        totalUnAllocatedCharges = unAllocatedChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+            //}
+
+            vm.purchaseOrderId = purchaseOrderId;
+            vm.docNumber = docNumber;
+            vm.docDate = docDate;
+            vm.currencyId = currencyId;
+            vm.exchangeRate = exchangeRate;
+            vm.shippingTermId = shippingTermId;
+            vm.paymentTermId = paymentTermId;
+            vm.accountId = accountId;
+            vm.supplierReference = supplierReference;
+            vm.portOfShipment = portOfShipment;
+            vm.shipmentPackingMethodId = shipmentPackingMethodId;
+            vm.orderTerms = orderTerms;
+            vm.remarks = remarks;
+            vm.supplierAddress = supplierAddress;
+            vm.shippingAddress = shippingAddress;
+            vm.docDiscValue = docDiscValue;
+            vm.isFixedAssetPurchase = isFixedAssetPurchase;
+            vm.modifiedUserId = modifiedUserId;
+            vm.companyId = companyId;
+            vm.supplierId = supplierId;
+            vm.orderTypeEnum = orderTypeEnum;
+            vm.assetTypeEnum = assetTypeEnum;
+            vm.employeeId = employeeId;
+            vm.departmentId = departmentId;
+            //vm.purchaseOrderAdditionalCharge.apportionmentEnum = apportionmentEnum;
+            //vm.purchaseOrderAdditionalCharge.purchaseOrderId = purchaseOrderId;
+            //vm.purchaseOrderAdditionalCharge.modifiedUserId = loggedInUserId;
+            //vm.purchaseOrderAdditionalCharge.createdUserId = loggedInUserId;
+            //vm.purchaseOrderAdditionalCharge.currencyId = currencyId;
+            //vm.purchaseOrderAdditionalCharge.exchangeRate = exchangeRate;
+            //vm.purchaseOrderAdditionalCharge.totalCharges = totalChargeValue;
+            //vm.purchaseOrderAdditionalCharge.totalAllocatedCharges = totalAllocatedCharges;
+            //vm.purchaseOrderAdditionalCharge.totalUnAllocatedCharges = totalUnAllocatedCharges;
+
+            console.log(vm);
+            console.log(JSON.stringify(vm));
+
+            $.ajax({
+                url: apiUrl + "Procurement/PurchaseOrders",
+                method: "POST",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    swal.fire({
+                        "title": "Success",
+                        "text": "Record saved!",
+                        "type": "success",
+                        "confirmButtonClass": "btn btn-secondary",
+                        "onClose": function (e) {
+                            window.location = "@Url.Action("Index", "PurchaseOrders")";
+                        }
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    swal.fire({
+                        "title": "Error",
+                        "text": jqXHR.responseText,
+                        "type": "error",
+                        "confirmButtonClass": "btn btn-secondary",
+                        "onClose": function (e) {
+                        }
+                    });
+
+                    $("#btnSave").removeAttr("disabled");
+                }
+            });
+        }
+
+        function removeLine(generatedId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The purchase order line will be removed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, cancel!',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    var indexToRemove = -1;
+                    $.each(vm.purchaseOrderLines, function (index, item) {
+                        if (item.generatedId == generatedId) {
+                            indexToRemove = index;
+                        }
+                    });
+
+                    if (indexToRemove > -1) {
+                        vm.purchaseOrderLines.splice(indexToRemove, 1);
+                        toastr.success("Line removed.");
+
+                        linesGrid.refresh();
+                        updateHeaderValues();
+                    }
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+
+                if (vm.purchaseOrderLines.length == 0)
+                    $("#cmbAssetType").attr("disabled", false);
+            });
+        }
+
+        function removeChargeLine(generatedId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The additional charge line will be removed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, cancel!',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    var indexToRemove = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.findIndex(p => p.generatedId == generatedId);
+
+                    if (indexToRemove > -1) {
+                        vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.splice(indexToRemove, 1);
+                        toastr.success("Line removed.");
+
+                        chargeLinesGrid.refresh();
+                        updateChargeHeaderValues();
+                    }
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            })
+        }
+
+        function showLineModal(lineData) {
+            $("#lineModalLabel").text("Line Details - " + lineData.data.productName);
+            $("#hiddenLineId").val(lineData.data.generatedId);
+
+            $("#txtAllocatedQty").val(lineData.data.allocatedQuantity);
+            $("#txtOnShipmentQty").val(lineData.data.onShipmentQuantity);
+            $("#txtBalanceQty").val(lineData.data.balanceQuantity);
+            $("#txtRefDocNumber").val(lineData.data.refDocNumber);
+            $("#cmbFixedAssetGroup").val(lineData.data.fixedAssetGroupId || "").change();
+            $("#cmbFixedAsset").val(lineData.data.fixedAssetId || "").change();
+            $("#cbIndividualReg").prop('checked', lineData.data.isIndividualRegistryMech);
+            $("#cbRegWithTax").prop('checked', lineData.data.isAcquisitionWithTax);
+
+            $('#lineModal').modal('show');
+        }
+
+        function updateHeaderValues() {
+            var grossValue = 0;
+            var lineDiscount = 0;
+            var docDiscount = parseFloat($("#txtDocDiscount").val());
+            var netValue = 0;
+            var taxValue = 0;
+            var finalValue = 0;
+            var totalCharges = 0;
+
+            //if (vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.length > 0) {
+            //    totalCharges = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+            //}
+
+            if (isNaN(docDiscount)) {
+                docDiscount = 0;
+                $("#txtDocDiscount").val("0.00");
+            }
+
+            vm.purchaseOrderLines.forEach(function (s) {
+                grossValue += s.grossValue;
+
+                if(s.discountValue)
+                    lineDiscount += parseFloat(s.discountValue);
+
+                if (s.taxGroupId > 0) {
+                    isDocDiscDisable = true;
+                    taxValue += s.taxValue;
+                }
+            });
+
+            if (isDocDiscDisable) {
+                $("#txtDocDiscount").attr("disabled", true);
+            }
+
+            if(vm.purchaseOrderLines.length > 0)
+                netValue = grossValue - lineDiscount - docDiscount;
+
+            if (grossValue == 0 && docDiscount > 0) {
+                toastr.error("Gross value is zero. Invalid discount value.");
+                $("#txtDocDiscount").val("0.00");
+                return;
+            }
+            if (netValue < 0) {
+                toastr.error("Invalid discount value.");
+                $("#txtDocDiscount").val("0.00");
+                return;
+            }
+
+            finalValue = netValue + taxValue + totalCharges;
+            vm.netValue = netValue;
+            vm.finalValue = finalValue;
+
+
+            var formattedValue = grossValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtGrossValue").val(formattedValue);
+
+            var formattedValue = lineDiscount.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtLineDiscount").val(formattedValue);
+
+            var formattedValue = netValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtNetValue").val(formattedValue);
+
+            var formattedValue = taxValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtTaxValue").val(formattedValue);
+
+            var formattedValue = finalValue.toFixed(4);//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            $("#txtFinalValue").val(formattedValue);
+
+            $("#txtTotalCharges").val(totalCharges.toFixed(4));//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+        }
+
+        function updateChargeHeaderValues() {
+            updateHeaderValues();
+            let totalAllocatedCharges = 0;
+            let totalUnAllocatedCharges = 0;
+
+            let allocatedChargeLines = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.filter(p => p.isAllocated);
+            let unAllocatedChargeLines = vm.purchaseOrderAdditionalCharge.purchaseOrderAdditionalChargeLines.filter(p => !p.isAllocated);
+
+            if (allocatedChargeLines.length > 0)
+                totalAllocatedCharges = allocatedChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+
+            if (unAllocatedChargeLines.length > 0)
+                totalUnAllocatedCharges = unAllocatedChargeLines.map(p => p.chargeValue).reduce((previous, current) => previous + current);
+
+            $("#txtTotalAllocatedCharges").val(totalAllocatedCharges.toFixed(4));//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+            $("#txtTotalUnAllocatedCharges").val(totalUnAllocatedCharges.toFixed(4));//.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+        }
+
+        function clearFields() {
+            $("#cmbChargeGroup").val("").change();
+            $("#txtChargeValue").val("");
+            $("#chkAllocated").prop("checked", false);
+        }
+
+        // #region bind dropdowns
+        function bindCurrencyList() {
+            $.ajax({
+                url: apiUrl + "Administration/Currency/ShortList",
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        $("#cmbCurrency").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    $("#cmbCurrency").val(vm.currencyId).trigger("change");
+                    $('#txtExchangeRate').val(vm.exchangeRate);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindSupplierList() {
+            $.ajax({
+                url: apiUrl + "Procurement/Supplier/ShortList/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbSupplier").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    $("#cmbSupplier").val(vm.supplierId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindPaymentTermList() {
+            $.ajax({
+                url: apiUrl + "Common/SupportData/ShortList/4/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbPaymentTerm").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    $("#cmbPaymentTerm").val(vm.paymentTermId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindAccountList() {
+            $.ajax({
+                url: apiUrl + "Finance/Accounts/ShortList/" + defaultCompanyId + "/Type/1",
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbAccount").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    $("#cmbAccount").val(vm.accountId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindPackingMethodList() {
+            $.ajax({
+                url: apiUrl + "Common/SupportData/ShortList/19/Company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbPackingMethod").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    $("#cmbPackingMethod").val(vm.shipmentPackingMethodId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindSupplierDetails() {
+            $.ajax({
+                url: apiUrl + "Procurement/Supplier/" + vm.supplierId,
+                method: "GET",
+                success: function (result) {
+                    //if (vm.shippingAddress)
+                    //    $("#txtDeliveryAddress").val(vm.shippingAddress);
+                    //else
+                    //    $("#txtDeliveryAddress").val(result.data.shippingAddress);
+
+                    if (vm.supplierAddress)
+                        $("#txtSupplierAddress").val(vm.supplierAddress);
+                    else
+                        $("#txtSupplierAddress").val(result.data.billingAddress);
+
+                    if(!vm.shippingTermId)
+                        $("#cmbShippingTerm").val(result.data.deliveryTermEnum).change();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindCompanyDetails() {
+            $.ajax({
+                url: apiUrl + "Administration/Companies/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    if (vm.shippingAddress)
+                        $("#txtDeliveryAddress").val(vm.shippingAddress);
+                    else
+                        $("#txtDeliveryAddress").val(result.streetAddress);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindFixedAssetGroupList() {
+            $.ajax({
+                url: apiUrl + "Common/SupportData/ShortList/16/company/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbFixedAssetGroup").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+            function bindProductList(supplierId) {
+            if (supplierId != null && supplierId != "") {
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/ShortList/Company/" + defaultCompanyId + "/Supplier/" + supplierId,
+                    //url: apiUrl + "Inventory/Products/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+        }
+
+        $("#cmbProduct").on("change", function() {
+            bindRequestedUom($(this).val());
+            bindPriceListProductDefaultPrice();
+            getProductLicenseExpiryDate($(this).val());
+        });
+            function getProductLicenseExpiryDate(productId) {
+                var output = '';
+                var liceneDescription = '';
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductLicenceRegistration/ProductLicence/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        if (result.data) {
+                            if (result.data.licenseTypeEnum == 1) {
+                                liceneDescription = 'Licence';
+                            } else if (result.data.licenseTypeEnum == 2) {
+                                liceneDescription = 'Registered';
+                            } else if (result.data.licenseTypeEnum == 3) {
+                                liceneDescription = 'NonLicence';
+                            } else if (result.data.licenseTypeEnum == 4) {
+                                liceneDescription = 'LicenceAndRegistered';
+                            }
+                            var date = new Date(result.data.dateOfExpiry)
+                            output += '<h5 class="modal-title" id="expiryDateModalLabel">' + result.data.productName + '(' + liceneDescription + ') will be expired on ' + ((date.getMonth() > 8) ? (date.getMonth() + 1) : ('0' + (date.getMonth() + 1))) + '/' + ((date.getDate() > 9) ? date.getDate() : ('0' + date.getDate())) + '/' + date.getFullYear() + '</h5>';
+                            document.getElementById('productExpiryDate').innerHTML = output
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+        function bindRequestedUom(productId) {
+            if (isNaN(productId)) {
+                $("#cmbProduct").empty();
+                $("#cmbProduct").append(
+                    $("<option></option>").val("").html("Select An Option")
+                );
+
+                $("#cmbRequestedUOM").empty();
+                $("#cmbRequestedUOM").append(
+                    $("<option></option>").val("").html("Select An Option")
+                );
+                return;
+            }
+
+            $.ajax({
+                url: apiUrl + "Inventory/ProductUnitOfMeasures/ShortList/" + productId,
+                method: "GET",
+                success: function (result) {
+                    $("#cmbRequestedUOM").empty();
+                    $.each(result, function (index, item) {
+                        $("#cmbRequestedUOM").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (client == clientsEnum.Sothys) {
+                        $.ajax({
+                            url: apiUrl + "Inventory/ProductUnitOfMeasures/SecondaryUOM/product/" + productId,
+                            method: "GET",
+                            success: function (resultSecondaryUOM) {
+                                $("#cmbRequestedUOM").val(resultSecondaryUOM.unitOfMeasureId).trigger("change");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindPriceListProductDefaultPrice() {
+
+            var productId = parseInt($("#cmbProduct").val());
+            var priceListId = parseInt($("#cmbPriceList").val());
+
+            if (isNaN(priceListId)) {
+                return;
+            }
+
+            $.ajax({
+                url: apiUrl + "Sales/PriceLists/" + priceListId + "/Product/" + productId,
+                method: "GET",
+                success: function (result) {
+                    console.log(result);
+                    $("#txtUnitPrice").val(result.price);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindFixedAssetList() {
+            $.ajax({
+                url: apiUrl + "FixedAssets/FixedAssets/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbFixedAsset").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        $("#btnNewLine").click(function () {
+            let suppId = parseInt($("#cmbSupplier").val());
+            //let pricelistId = parseInt($("#cmbPriceList").val());
+
+            if (isNaN(suppId)) {
+                toastr.error("Please Select A Supplier.");
+                return;
+            }
+
+            //if (isNaN(pricelistId)) {
+            //    toastr.error("Please Select A Price List.");
+            //    return;
+            //}
+
+            $('#newLineModal').modal('show');
+        });
+
+        $("#cmbEmployee").change(function () {
+            bindDepartmentList();
+        });
+
+        function bindEmployeeList() {
+            $.ajax({
+                url: apiUrl + "HR/Employees/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        $("#cmbEmployee").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (!loggedInEmployeeId && !vm.employeeId) return;
+
+                    if (purchaseOrderId == 0)
+                        $("#cmbEmployee").val(loggedInEmployeeId).trigger("change");
+                    else
+                        $("#cmbEmployee").val(vm.employeeId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindDepartmentList() {
+            let employeeId = parseInt($("#cmbEmployee").val());
+
+            $("#cmbDepartment").empty();
+            $("#cmbDepartment").append(
+                $("<option></option>").val("").html("Select an option")
+            );
+
+            if (isNaN(employeeId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        $("#cmbDepartment").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (vm.purchaseOrderId == 0)
+                        bindDefaultDepartment();
+                    else
+                        $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindDefaultDepartment() {
+            let employeeId = parseInt($("#cmbEmployee").val());
+
+            $.ajax({
+                url: apiUrl + "HR/Employees/" + employeeId + "/defaultdepartment/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    if (result != null)
+                        $("#cmbDepartment").val(result.departmentId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindChargeGroupList() {
+            $.ajax({
+                url: `${apiUrl}Common/SupportData/ShortList/34/Company/${defaultCompanyId}`,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbChargeGroup").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+            }
+
+        function cancelPO(purchaseOrderId, remarks) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The PO will be cancelled!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Procurement/purchaseOrders/" + purchaseOrderId + "/User/" + loggedInUserId + "?remarks=" + encodeURIComponent(remarks),
+                            method: "DELETE",
+                            success: function () {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record cancelled!",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Index", "PurchaseOrders")";
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                swal.fire({
+                                    "title": "Error",
+                                    "text": jqXHR.responseText,
+                                    "type": "error",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                    }
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function submitPurchaseOrder(purchaseOrderId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The purchase order will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        let vm = {
+                            purchaseOrderId: purchaseOrderId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/purchaseOrders",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Record Submitted!",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Index", "PurchaseOrders")";
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+
+        // #endregion
+    });
+    </script>
+}

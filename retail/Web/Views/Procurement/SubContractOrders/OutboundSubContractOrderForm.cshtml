@@ -1,0 +1,844 @@
+﻿﻿
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Sub Contract Order Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <!--begin::Form-->
+                        <form class="kt-form" id="form">
+                            <div class="kt-portlet__body">
+                                <div class="form-group row" id="dvCode" style="display:none">
+                                    <div class="col-lg-6">
+                                        <label>Doc Number </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Document Date </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" readonly />
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label for="cmbContractor" class="form-control-label">Contractor </label> <span class="require">*</span>
+                                        <select class="form-control form-control-sm kt-select2" id="cmbContractor">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Requested Department </label> <span class="require">*</span>
+                                        <select id="cmbDepartment" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Delivery Address</label>
+                                        <textarea id="txtDeliveryAddress" class="form-control form-control-sm"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group row">                                   
+                                    <div class="col-lg-6">
+                                        <label>Remarks</label>
+                                        <textarea id="txtHeaderRemarks" class="form-control form-control-sm"></textarea>
+                                    </div>
+                                </div>
+                                <input id="hiddenId" value="0" type="hidden" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Sub Contract Order Line Details
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                        <i class="la la-plus"></i>
+                                        Add Line
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lineModalLabel">Add Sub Contract Order Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbType" class="form-control-label">Type </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbType">
+                            <option value="">Select an option</option>
+                            <option value="1">Tyre / Compound</option>
+                            <option value="2">Raw Materials</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbProduct" class="form-control-label">Product </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbProduct">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="dvBOM">
+                        <label for="cmbBOM" class="form-control-label">Bill Of Material </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbBOM">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbUOM" class="form-control-label">Requesting UOM </label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbUOM">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Delivery Date </label> 
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="deExpectedDeliveryDate" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Delivery Date</label>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="deCustomerDeliveryDate" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity </label> <span class="require">*</span>
+                        <input type="number" id="txtQty" min="1" onkeydown="if(event.key==='.' || event.key==='+'){event.preventDefault();}" class="form-control form-control-sm">
+                    </div>
+                    <input type="hidden" id="hiddenGeneratedId" value="" />
+                    <input type="hidden" id="hiddenDocUOMId" value="" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const subContractOrderId = @ViewBag.SubContractOrderId;
+            const typeEnum = @ViewBag.TypeEnum;
+            let backDateEnabledUserIds = [@ViewBag.BackDateEnabledUserIds];
+
+            let vm = {
+                subContractOrderId:0,
+                subContractOrderLines: []
+            };
+            let linesGrid = null;
+
+            $("#dvBOM").hide();
+
+            if (subContractOrderId > 0)
+                initModel();
+            else {
+                $("#deDocDate").val(getFormattedDate(new Date()));
+                // bindDeliveryAddressField();
+                bindLinesGrid();
+                bindProductList();
+                bindContractorList();
+                bindDepartmentList();
+            }
+
+            $("#btnNewLine").on("click", function () {
+                $('#lineModal').modal('show');
+
+                clearFields();
+            });
+
+            $("#btnCancel").click(function () {
+                window.location = typeEnum == 1 ? "@Url.Action("Inbound", "SubContractOrders")" : "@Url.Action("Outbound", "SubContractOrders")";
+            });
+
+            $("#btnAddLine").click(function () {
+                addLine();
+            });
+
+            $("#btnSave").click(function () {
+                saveSubContractOrderData();
+            });
+
+            $("#cmbType").on("change", function () {
+                var type = parseInt($("#cmbType").val());
+
+                if (type == 1)
+                    $("#dvBOM").show();
+                else
+                    $("#dvBOM").hide();
+            });
+
+            $("#cmbProduct").on("change", function () {
+                $("#hiddenDocUOMId").val("");
+                bindUOMList();
+                bindBOMList();
+            });
+
+            $("#cmbContractor").on("change", function () {
+                bindDeliveryAddressField();
+            });
+
+            function initModel() {
+
+                $("#dvCode").show();
+
+                $.ajax({
+                    url: apiUrl + "Procurement/SubContractOrders/Single/" + subContractOrderId,
+                    method: "GET",
+                    success: function (result) {
+                        vm.subContractOrderId = result.subContractOrderId;
+                        vm.docNumber = result.docNumber;
+                        vm.docDate = result.docDate;
+                        vm.statusEnum = result.statusEnum;
+                        vm.supplierId = result.supplierId;
+                        vm.customerId = result.customerId;
+                        vm.refDocNumber = result.refDocNumber;
+                        vm.typeEnum = result.typeEnum;
+                        vm.remarks = result.remarks;
+                        vm.deliveryAddress = result.deliveryAddress;
+
+                        $.each(result.subContractOrderLines, function (index, item) {
+                            item.generatedId = generateUUID();
+                        });
+
+                        vm.subContractOrderLines = result.subContractOrderLines;
+
+                        bindControls();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindControls() {
+                $("#hiddenId").val(vm.subContractOrderId);
+                $("#txtCode").val(vm.docNumber);
+                $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+                $("#txtHeaderRemarks").val(vm.remarks);
+                $("#txtDeliveryAddress").val(vm.deliveryAddress);
+
+                if (!backDateEnabledUserIds.includes(loggedInUserId))
+                    $("#deDocDate").attr("disabled", true);
+                else
+                    $("#deDocDate").removeAttr("disabled", true);
+
+                if (vm.typeEnum == 1)
+                    $("#cmbContractor").val(vm.supplierId).change();
+                else
+                    $("#cmbContractor").val(vm.customerId).change();
+
+                if (vm.statusEnum != 1) {
+                    $("#btnNewLine").hide();
+                    $("#btnSave").hide();
+                }
+
+                bindLinesGrid();
+                bindProductList();
+                bindContractorList();
+                bindDepartmentList();
+            }
+
+            function bindDeliveryAddressField() {
+                let contractorId = parseInt($("#cmbContractor").val());
+
+                $("#txtDeliveryAddress").val("");
+
+                if (isNaN(contractorId))
+                    return;
+
+                if (subContractOrderId > 0 && (contractorId == vm.supplierId || contractorId == vm.customerId)) {
+                    $("#txtDeliveryAddress").val(vm.deliveryAddress);
+                    return;
+                }
+
+                let endPoint = typeEnum == 1 ? `Procurement/Supplier/${contractorId}` : `Sales/Customers/Single/${contractorId}`; 
+
+                $.ajax({
+                    url: apiUrl + endPoint,
+                    method: "GET",
+                    success: function (result) {
+                        if(typeEnum == 1)
+                            $("#txtDeliveryAddress").val(result.data.shippingAddress);
+                        else
+                            $("#txtDeliveryAddress").val(result.shippingAddress);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function addLine() {
+                let billOfMaterialId = null;
+                let typeEnum = parseInt($("#cmbType").val());
+
+                if (typeEnum == 1) {
+                    let billOfMaterialId = parseInt($("#cmbBOM").val());
+
+                    if (isNaN(billOfMaterialId)) {
+                        toastr.error("Please select bill of material.");
+                        return;
+                    }
+                }
+
+                let productId = parseInt($("#cmbProduct").val());
+                let docUnitOfMeasureId = parseInt($("#cmbUOM").val()) || null;
+                let quantity = parseInt($("#txtQty").val());
+                let expectedDeliveryDate = $("#deExpectedDeliveryDate").val()|| null;
+                let deliveryDate = $("#deCustomerDeliveryDate").val() || null;
+                let modifiedUserId = loggedInUserId;
+                let generatedId = generateUUID();
+                let productName = $("#cmbProduct option:selected").text();
+                let hiddenGeneratedId = $("#hiddenGeneratedId").val();
+                let docUnitOfMesureName = docUnitOfMeasureId ? $("#cmbUOM option:selected").text() : "";
+                //let remarks = $("#txtRemarks").val();
+
+                if (!productId) {
+                    toastr.error("Please select a product.");
+                    return;
+                }
+
+                if (isNaN(quantity) || quantity < 1) {
+                    toastr.error("Please enter a valid quantity.");
+                    return;
+                }
+
+                //check for duplicate item
+                let duplicateItem = false;
+
+                if (!hiddenGeneratedId) {
+                    vm.subContractOrderLines.forEach(function (s) {
+                        if (s.productId == productId)
+                            duplicateItem = true;
+                    });
+                }
+
+                if (duplicateItem) {
+                    toastr.error("Product already added.");
+                    return;
+                }
+
+                if (hiddenGeneratedId) {
+                    let indexToRemove = vm.subContractOrderLines.findIndex(i => i.generatedId == hiddenGeneratedId);
+                    vm.subContractOrderLines.splice(indexToRemove, 1);
+                }
+
+                let line = {
+                    subContractOrderLineId: 0,
+                    subContractOrderId,
+                    productId,
+                    typeEnum,
+                    billOfMaterialId,
+                    expectedDeliveryDate,
+                    deliveryDate,
+                    quantity,
+                    productName,
+                    docUnitOfMeasureId,
+                    docUnitOfMesureName,
+                    modifiedUserId,
+                    generatedId,
+                    createdUserId: modifiedUserId
+                };
+
+                $.ajax({
+                    url: apiUrl + `Inventory/WarehouseProducts/Company/${defaultCompanyId}/Product/${productId}`,
+                    method: "GET",
+                    success: function (result) {
+                        line.onHandQuantity = result.onHandQuantityLong;
+                        line.allocatedQuantity = result.allocatedQuantityLong;
+                        line.onShipmentQuantity = result.onShipmentQuantityLong;
+                        line.baseUnitOfMeasureId = result.baseUOMId;
+                        line.baseUnitOfMesureName = result.baseUOMName;
+
+                        vm.subContractOrderLines.push(line);
+                        linesGrid.refresh();
+                        clearFields();
+                        $('#lineModal').modal('hide');
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindLinesGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.subContractOrderLines,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    wordWrapEnabled: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productName",
+                            caption: "Product Name"
+                        },
+                        {
+                            dataField: "baseUnitOfMesureName",
+                            caption: "Default UOM"
+                        },
+                        {
+                            dataField: "docUnitOfMesureName",
+                            caption: "Document UOM"
+                        },
+                        {
+                            dataField: "quantity",
+                            caption: "Quantity"
+                        },
+                        {
+                            dataField: "onHandQuantity"
+                        },
+                        {
+                            dataField: "allocatedQuantity"
+                        },
+                        {
+                            dataField: "onShipmentQuantity",
+                            visible: typeEnum == 1
+                        },
+                        {
+                            dataField: "expectedDeliveryDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd"
+                        },
+                        {
+                            dataField: "deliveryDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            caption: "Customer Delivery Date"
+                        },
+                        //{
+                        //    dataField: "remarks",
+                        //    caption: "Remarks"
+                        //},
+                        {
+                            dataField: "generatedId",
+                            caption: "Action",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (vm.statusEnum == 1 || subContractOrderId == 0) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            billOfMaterialId = options.data.billOfMaterialId;
+                                            $("#hiddenGeneratedId").val(options.value);
+                                            $("#cmbType").val(options.data.typeEnum).change();
+                                            if (options.data.typeEnum == 1)
+                                                $("#cmbBOM").val(options.data.billOfMaterialId).change();
+                                            $("#cmbProduct").val(options.data.productId).change();
+                                            $("#hiddenDocUOMId").val(options.data.docUnitOfMeasureId || "");
+                                            $("#deExpectedDeliveryDate").val(getFormattedDate(options.data.expectedDeliveryDate));
+                                            $("#deCustomerDeliveryDate").val(options.data.deliveryDate ? getFormattedDate(options.data.deliveryDate) : "");
+                                            $("#txtQty").val(options.data.quantity);
+                                            $("#lineModalLabel").text("Edit Sub Contract Order Line");
+                                            $("#lineModal").modal("show");
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options.value);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindProductList() {
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/FinishedAndSemiFinishedProductShortList/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindBOMList() {  
+                $("#cmbBOM").empty();
+                $("#cmbBOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+                var productId = parseInt($("#cmbProduct").val());
+
+                if (!productId)
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfMaterials/ShortList/" + defaultCompanyId + "/Product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbBOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (vm.subContractOrderId > 0 && vm.productId == productId)
+                            $("#cmbBOM").val(vm.billOfMaterialId || "").change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindUOMList() {
+                let productId = parseInt($("#cmbProduct").val());
+
+                $("#cmbUOM").empty();
+                $("#cmbUOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (!productId)
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductUnitOfMeasures/ShortList/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbUOM").val($("#hiddenDocUOMId").val()).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindContractorList() {
+                let contractorUrl = typeEnum == 1 ? "Procurement/Supplier/ShortList/Company/" : "Sales/Customers/ShortList/";
+
+                $.ajax({
+                    url: apiUrl + contractorUrl + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbContractor").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (typeEnum == 1 && vm.supplierId)
+                            $("#cmbContractor").val(vm.supplierId).change();
+                        else if (vm.customerId)
+                            $("#cmbContractor").val(vm.customerId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDepartmentList() {
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (vm.subContractOrderId == 0)
+                            bindDefaultDepartment();
+                        else
+                            $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDefaultDepartment() {
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/DefaultDepartment/User/" + loggedInUserId + "/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        if (result != null)
+                            $("#cmbDepartment").val(result.departmentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+
+            function removeLine(generatedId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The sub contract order line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        var indexToRemove = -1;
+                        $.each(vm.subContractOrderLines, function (index, item) {
+                            if (item.generatedId == generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            vm.subContractOrderLines.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+
+                            linesGrid.refresh();
+                        }
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            function clearFields() {
+                $("#cmbType").val("").trigger("change");
+                $("#cmbBOM").val("").trigger("change");
+                $("#cmbProduct").val("").trigger("change");
+                $("#txtQty").val("0");
+                $('#deExpectedDeliveryDate').val("");
+                $('#deCustomerDeliveryDate').val("");
+                $("#hiddenGeneratedId").val("");
+                $("#hiddenDocUOMId").val("");
+                $("#lineModalLabel").text("Add Sub Contract Order Line");
+            }
+
+            function saveSubContractOrderData() {
+                let contractorId = parseInt($("#cmbContractor").val());
+                let docDate = $("#deDocDate").val();
+                let remarks = $("#txtHeaderRemarks").val();
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+                let deliveryAddress = $("#txtDeliveryAddress").val();
+                let departmentId = parseInt($("#cmbDepartment").val());
+
+                if (!docDate) {
+                    toastr.error("Please select a document date.");
+                    return;
+                }
+
+                if (!contractorId) {
+                    toastr.error("Please select a contractor.");
+                    return;
+                }
+
+                if (vm.subContractOrderLines.length == 0) {
+                    toastr.error("Please enter lines.");
+                    return;
+                }
+
+                if (vm.subContractOrderLines.findIndex(li => li.typeEnum == 1) == -1 || vm.subContractOrderLines.findIndex(li => li.typeEnum == 2) == -1) {
+                    toastr.error("Lines should contain at least one tyre / compound line and one raw materials line.");
+                    return;
+                }
+
+                if (isNaN(departmentId)) {
+                    toastr.error("Please select a department.");
+                    return;
+                }
+
+                $("#btnSave").attr("disabled", "disabled");
+
+                if (typeEnum == 1) {
+                    vm.supplierId = contractorId;
+                    vm.customerId = null;
+                }
+                else {
+                    vm.supplierId = null;
+                    vm.customerId = contractorId;
+                }
+
+                vm.subContractOrderId = subContractOrderId;
+                vm.docDate = docDate;
+                vm.remarks = remarks;
+                vm.modifiedUserId = modifiedUserId;
+                vm.createdUserId = modifiedUserId;
+                vm.companyId = companyId;
+                vm.deliveryAddress = deliveryAddress;
+                vm.typeEnum = typeEnum;
+                vm.departmentId = departmentId;
+
+                $.ajax({
+                    url: apiUrl + "Procurement/SubContractOrders",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = typeEnum == 1 ? "@Url.Action("Inbound", "SubContractOrders")" : "@Url.Action("Outbound", "SubContractOrders")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+        });
+    </script>
+}

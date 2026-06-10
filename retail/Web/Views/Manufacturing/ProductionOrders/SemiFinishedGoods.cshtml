@@ -1,0 +1,531 @@
+﻿
+@{
+	ViewBag.Title = "Compund Production Orders";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+	<!-- begin:: Subheader -->
+	<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+		<div class="kt-container  kt-container--fluid ">
+			<div class="kt-subheader__main">
+				<h3 class="kt-subheader__title">
+				</h3>
+				<span class="kt-subheader__separator kt-hidden"></span>
+				<div class="kt-subheader__breadcrumbs">
+					<a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+						Home
+					</a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<a class="kt-subheader__breadcrumbs-link">
+						Manufacturing
+					</a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end:: Subheader -->
+	<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+		<div class="kt-portlet kt-portlet--mobile mt-3">
+			<div class="kt-portlet__head kt-portlet__head--lg">
+				<div class="kt-portlet__head-label">
+					@*<span class="kt-portlet__head-icon">
+							<i class="kt-font-brand flaticon2-line-chart"></i>
+						</span>*@
+					<h3 class="kt-portlet__head-title">
+						Manage your @ViewBag.Title
+					</h3>
+				</div>
+				<div class="kt-portlet__head-toolbar">
+					<div class="kt-portlet__head-wrapper">
+						@*<div class="kt-portlet__head-actions">
+								<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+									<i class="la la-plus"></i>
+									New Record
+								</button>
+							</div>*@
+					</div>
+				</div>
+			</div>
+
+			<div class="kt-portlet__body">
+				<div class="form-group row">
+					<div class="col-lg-5 col-md-9 col-sm-9 input-group">
+						<div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+							<input type='text' class="form-control" readonly placeholder="Select date range" />
+							<div class="input-group-append">
+								<span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+							</div>
+						</div>
+					</div><!-- /input-group -->
+					<div class="col-md-3">
+						<button type="button" id="btnView" class="btn btn-primary">View</button>
+					</div>
+				</div>
+
+				<!--begin: Datatable -->
+				<div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+					<div class="row">
+						<div class="col-sm-12">
+							<div id="gridContainer" class=""></div>
+						</div>
+					</div>
+				</div>
+				<!--end: Datatable -->
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts{
+    <script>
+		$(function () {
+			let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+			let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+			// predefined ranges
+			var start = moment().subtract(29, 'days');
+			var end = moment();
+
+			let startDateString = start.format("YYYY-MM-DD");
+			let endDateString = end.format("YYYY-MM-DD");
+
+			$('.reportrange').daterangepicker({
+				buttonClasses: ' btn',
+				applyClass: 'btn-primary',
+				cancelClass: 'btn-secondary',
+
+				startDate: start,
+				endDate: end,
+				ranges: {
+					'Today': [moment(), moment()],
+					'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+					'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+					'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+					'This Month': [moment().startOf('month'), moment().endOf('month')],
+					'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+				}
+			}, function (start, end, label) {
+				$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+				startDateString = start.format("YYYY-MM-DD");
+				endDateString = end.format("YYYY-MM-DD");
+			});
+			$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+			bindDataGrid();
+
+			$("#btnView").on("click", function () {
+				bindDataGrid();
+			});
+
+			function bindDataGrid() {
+				var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/ProductionOrders/GetForSemiFinishedGoods?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+					key: "productionOrderId",
+					allowColumnReordering: true,
+					allowColumnResizing: true,
+					columnAutoWidth: true,
+					onContentReady: function () {
+						$(".dx-datagrid-table").addClass("table");
+						$(".dx-header-row").addClass("table-active");
+					},
+					columns: [
+						{
+							dataField: "docNumber",
+							width: 100,
+							sortOrder: "desc",
+							sortIndex: 1
+						},
+						{
+							dataField: "refDocType",
+							caption: "Group",
+						},
+						{
+							dataField: "typeText",
+							caption: "Type",
+							width: 100,
+						},
+						{
+							dataField: "productCode",
+							caption: "Product Code",
+							width: 100,
+						},
+						{
+							dataField: "productDescription",
+							caption: "Product",
+							width: 150,
+						},
+						{
+							dataField: "quantity",
+							format: "#,##0",
+							width: 100
+						},
+						{
+							dataField: "plannedWeight",
+							format: "#,##0.00",
+							width: 100
+						},
+						{
+							dataField: "actualWeight",
+							format: "#,##0.00",
+							width: 100
+						},
+						{
+							dataField: "actualStartDateTime",
+							dataType: "date",
+							format: "yyyy-MM-dd HH:mm",
+							width: 150
+						},
+						{
+							dataField: "actualEndDateTime",
+							caption: "Actual Completed Date Time",
+							dataType: "date",
+							format: "yyyy-MM-dd HH:mm",
+							width: 150
+						},
+						{
+							dataField: "barcode",
+							caption: "Batch Code",
+						},
+						{
+							dataField: "statusName",
+							caption: "Status",
+							alignment: "center",
+							cellTemplate: function (container, options) {
+								var html = "";
+
+								if (options.data.statusEnum != null) {
+									var status = {
+										1: { 'title': 'Scheduled', 'class': 'kt-badge--warning' },
+										2: { 'title': 'Planned Start', 'class': ' kt-badge--info' },
+										3: { 'title': 'Bar-code Scanned', 'class': ' kt-badge--primary' },
+										4: { 'title': 'Production Started', 'class': ' kt-badge--info' },
+										5: { 'title': 'Planned End', 'class': ' kt-badge--info' },
+										6: { 'title': 'Handling Started', 'class': ' kt-badge--success' },
+										7: { 'title': 'Production Complete', 'class': ' kt-badge--success' },
+										8: { 'title': 'Scrapped', 'class': ' kt-badge--danger' },
+									};
+
+									var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+								}
+								else {
+									html = "";
+								}
+
+								container.html(html);
+							}
+                        },
+                        {
+                            dataField: "productionOrderId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "fa fa-print",
+                                    type: "normal",
+                                    hint: "Print",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        showBarcodePrintPreview(options.data);
+
+                                    }
+                                }).appendTo(container);
+
+                            }
+                        }
+					],
+					masterDetail: {
+						enabled: true,
+						template: function (container, options) {
+							$("<div>")
+								.dxDataGrid({
+									dataSource: apiUrl + "Manufacturing/ProductionOrderLines/ForSemiFinished/" + options.key.productionOrderId,
+									key: "productionOrderLineId",
+									allowColumnReordering: true,
+									allowColumnResizing: true,
+									wordWrapEnabled: true,
+									columnAutoWidth: true,
+									rowAlternationEnabled: true,
+									showRowLines: true,
+									showBorders: true,
+									onContentReady: function () {
+										$(".dx-datagrid-table").addClass("table");
+										$(".dx-header-row").addClass("table-active");
+									},
+									columns: [
+										{
+											dataField: "sequenceNo",
+											width: 70,
+											sortOrder: "asc",
+											sortIndex: 1
+										},
+										{
+											dataField: "machineCode",
+											width: 200
+										},
+										{
+											dataField: "machineName",
+											width: 200
+										},
+										{
+											dataField: "actualStartDateTime",
+											dataType: "date",
+											format: "yyyy-MM-dd HH:mm",
+											width: 150
+										},
+										{
+											dataField: "actualEndDateTime",
+											caption: "Handling Completed Date Time",
+											dataType: "date",
+											format: "yyyy-MM-dd HH:mm",
+											width: 150
+										},
+										{
+											dataField: "machineCost",
+											caption: "Actual Machine Cost",
+											format: "#,##0.00",
+											width: 100
+										},
+										{
+											dataField: "overheadCost",
+											caption: "Actual Overhead Cost",
+											format: "#,##0.00",
+											width: 100
+										},
+										{
+											dataField: "labourCost",
+											caption: "Actual Labour Cost",
+											format: "#,##0.00",
+											width: 100
+										}
+									],
+									masterDetail: {
+										enabled: true,
+										template: masterDetailTemplate
+									},
+									paging: {
+										pageSize: 10
+									},
+									pager: {
+										showPageSizeSelector: true,
+										allowedPageSizes: [10, 20],
+										showInfo: true
+									},
+									groupPanel: {
+										visible: true
+									},
+									searchPanel: {
+										visible: false
+									},
+									filterRow: {
+										visible: true
+									},
+								}).appendTo(container);
+						}
+					},
+					selection: {
+						mode: "multiple",
+						showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+					},
+					"export": {
+						enabled: true,
+						fileName: "@ViewBag.Title",
+						allowExportSelectedData: true
+					},
+					paging: {
+						pageSize: 10
+					},
+					pager: {
+						showPageSizeSelector: true,
+						allowedPageSizes: [10, 20],
+						showInfo: true
+					},
+					groupPanel: {
+						visible: true
+					},
+					searchPanel: {
+						visible: false
+					},
+					filterRow: {
+						visible: true
+					},
+					wordWrapEnabled: true,
+					showBorders: true,
+					rowAlternationEnabled: true,
+					showRowLines: true
+				}).dxDataGrid("instance");
+			}
+
+			function showBarcodePrintPreview(data) {
+                window.open("@Url.Action("BarcodePrintPreview", "ProductionOrders")?barcode=" + data.barcode + "&productName=" + data.productDescription, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+			}
+
+			function masterDetailTemplate(_, masterDetailOptions) {
+				return $("<div>").dxTabPanel({
+					items: [{
+						title: "Products",
+						template: createProductsTabTemplate(masterDetailOptions.data.productionOrderLineId)
+					},{
+						title: "Machine Overheads",
+						template: createMachineOverheadsTabTemplate(masterDetailOptions.data.productionOrderLineId)
+					},{
+						title: "Allocated Employees",
+						template: createAllocatedEmployeesTabTemplate(masterDetailOptions.data.productionOrderLineId)
+					},]
+				});
+
+			}
+
+			function createProductsTabTemplate(productionOrderLineId) {
+				return function () {
+					return $("<div>").dxDataGrid({
+                        dataSource: `${apiUrl}Manufacturing/ProductionOrderLineDetails/Products/${productionOrderLineId}`,
+						key: "productionOrderLineDetailId",
+						allowColumnReordering: true,
+						allowColumnResizing: true,
+						columnAutoWidth: true,
+						rowAlternationEnabled: true,
+						showRowLines: true,
+						showBorders: true,
+						onContentReady: function () {
+							$(".dx-datagrid-table").addClass("table");
+							$(".dx-header-row").addClass("table-active");
+						},
+						columns: [
+							{
+								dataField: "productCode",
+								width: 200
+							},
+							{
+								dataField: "productDescription",
+								width: 200
+							},
+							{
+								dataField: "unitOfMeasure",
+								caption: "UOM",
+								width: 100
+							},
+							{
+								dataField: "quantity",
+								format: "#,##0",
+								width: 100
+							}
+						],
+						paging: {
+							pageSize: 10
+						},
+						pager: {
+							showPageSizeSelector: true,
+							allowedPageSizes: [10, 20],
+							showInfo: true
+						},
+						groupPanel: {
+							visible: true
+						},
+						searchPanel: {
+							visible: false
+						},
+						filterRow: {
+							visible: true
+						},
+					});
+				}
+			}
+
+			function createMachineOverheadsTabTemplate(productionOrderLineId) {
+				return function () {
+					return $("<div>").dxDataGrid({
+						dataSource: `${apiUrl}Manufacturing/ProductionOrderLineDetails/MachineOverheadsForSemiFinished/${productionOrderLineId}`,
+						allowColumnReordering: true,
+						allowColumnResizing: true,
+						columnAutoWidth: true,
+						rowAlternationEnabled: true,
+						showRowLines: true,
+						showBorders: true,
+						onContentReady: function () {
+							$(".dx-datagrid-table").addClass("table");
+							$(".dx-header-row").addClass("table-active");
+						},
+						columns: [
+							{
+								dataField: "overheadName",
+								width: 200
+							},
+							{
+								dataField: "actualOverheadCost",
+								format: "#,##0.00",
+								width: 200
+							}
+						],
+						paging: {
+							pageSize: 10
+						},
+						pager: {
+							showPageSizeSelector: true,
+							allowedPageSizes: [10, 20],
+							showInfo: true
+						},
+						groupPanel: {
+							visible: true
+						},
+						searchPanel: {
+							visible: false
+						},
+						filterRow: {
+							visible: true
+						},
+					});
+				}
+			}
+
+			function createAllocatedEmployeesTabTemplate(productionOrderLineId) {
+				return function () {
+					return $("<div>").dxDataGrid({
+						dataSource: `${apiUrl}Manufacturing/ProductionOrderLineDetails/AllocatedEmployees/${productionOrderLineId}`,
+						allowColumnReordering: true,
+						allowColumnResizing: true,
+						columnAutoWidth: true,
+						rowAlternationEnabled: true,
+						showRowLines: true,
+						showBorders: true,
+						onContentReady: function () {
+							$(".dx-datagrid-table").addClass("table");
+							$(".dx-header-row").addClass("table-active");
+						},
+						columns: [
+							{
+								dataField: "actualEmployee",
+								width: 200
+							}
+						],
+						paging: {
+							pageSize: 10
+						},
+						pager: {
+							showPageSizeSelector: true,
+							allowedPageSizes: [10, 20],
+							showInfo: true
+						},
+						groupPanel: {
+							visible: true
+						},
+						searchPanel: {
+							visible: false
+						},
+						filterRow: {
+							visible: true
+						},
+					});
+				}
+			}
+		});
+    </script>
+}

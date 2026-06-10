@@ -1,0 +1,427 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">ViewBag.AddHeader</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="cmbType" class="form-control-label">Type *</label>
+                        <select class="form-control kt-select2 form-control-sm" id="cmbType" name="cmbType">
+                            <option value="">Select an option</option>
+                            <option value="1">Customer</option>
+                            <option value="2">Supplier</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDescription" class="form-control-label">Description *</label>
+                        <input type="text" class="form-control form-control-sm" id="txtDescription">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtStartDay" class="form-control-label">Start Day *</label>
+                        <input type="text" class="form-control form-control-sm bootstrap-touchspin-vertical-btn" id="txtStartDay">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtEndDay" class="form-control-label">End Day *</label>
+                        <input type="text" class="form-control form-control-sm bootstrap-touchspin-vertical-btn" id="txtEndDay">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Administration/AgingBuckets/company/" + companyId,
+                key: "agingBucketId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "agingBucketId",
+                    },
+                    {
+                        dataField: "typeName",
+                        caption: "Type",
+                        sortOrder: "asc",
+                        sortIndex: 1
+                    },
+                    {
+                        dataField: "description",
+                    },
+                    {
+                        dataField: "startDays",
+                    },
+                    {
+                        dataField: "endDays",
+                    },
+                    {
+                        dataField: "statusName",
+                        caption: "Status",
+                        width: 120,
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            var html = "";
+
+                            if (options.data.statusEnum != null) {
+                                var status = {
+                                    1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                    2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                                    3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                };
+
+                                var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                            }
+                            else {
+                                html = "";
+                            }
+
+                            container.html(html);
+                        }
+                    },
+
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 120,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.data.statusEnum == 1 || options.data.statusEnum == 3) {
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: options.value == null ? "la la-remove" : "la la-check",
+                                        type: "normal",
+                                        hint: options.value == null ? "Deactivate" : "Activate",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            toggleActivation(options.data.agingBucketId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (options.data.statusEnum == 1) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            console.log(options.data);
+                                            $("#hiddenId").val(options.data.agingBucketId);
+                                            $("#cmbType").val(options.data.typeEnum).trigger("change");
+                                            $("#txtDescription").val(options.data.description);
+                                            $("#txtStartDay").val(options.data.startDays);
+                                            $("#txtEndDay").val(options.data.endDays);
+                                            $("#formModalLabel").text("@ViewBag.EditHeader");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-arrow-right",
+                                        type: "normal",
+                                        hint: "Submit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            submitAgingBucket(options.data.agingBucketId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Export",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+            
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Administration/AgingBuckets/" + id + "/loggedInUser/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            function submitAgingBucket(agingBucketId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "Aging bucket will be submitted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        let vm = {
+                            agingBucketId: agingBucketId,
+                            modifiedUserId: loggedInUserId,
+                            action: "submit"
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Administration/AgingBuckets",
+                            method: "PUT",
+                            data: JSON.stringify(vm),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record submitted.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                dataGrid.refresh();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let agingBucketId = parseInt($("#hiddenId").val());
+                let typeEnum = parseInt($("#cmbType").val());
+                let description = $("#txtDescription").val();
+                let startDays = parseInt($("#txtStartDay").val());
+                let endDays = parseInt($("#txtEndDay").val());
+
+                if (isNaN(typeEnum)) {
+                    toastr.error("Type cannot be empty.");
+                    return;
+                }
+                if (description == "") {
+                    toastr.error("Description cannot be empty.");
+                    return;
+                }
+                if (isNaN(startDays) || startDays < 0) {
+                    toastr.error("Invalid start day.");
+                    return;
+                }
+                if (isNaN(endDays) || endDays < 0) {
+                    toastr.error("Invalid end day.");
+                    return;
+                }
+
+                let agingBuckets = {
+                    companyId,
+                    agingBucketId,
+                    typeEnum,
+                    description,
+                    startDays,
+                    endDays,
+                    modifiedUserId: loggedInUserId,
+                    integerData: typeEnum
+                };
+
+                saveData(agingBuckets);
+            });
+
+            function saveData(agingBuckets) {
+                $.ajax({
+                    url: apiUrl + "Administration/AgingBuckets",
+                    method: "POST",
+                    data: JSON.stringify(agingBuckets),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#txtCode").val("");
+                $("#cmbType").val("").trigger("change");                
+                $("#txtDescription").val("");
+                $("#txtStartDay").val(0);
+                $("#txtEndDay").val(0);
+                $("#formModalLabel").text("@ViewBag.AddHeader");
+            }
+
+            $('#txtStartDay, #txtEndDay').TouchSpin({
+                buttondown_class: 'btn btn-secondary',
+                buttonup_class: 'btn btn-secondary',
+                verticalbuttons: true,
+                verticalup: '<i class="la la-angle-up"></i>',
+                verticaldown: '<i class="la la-angle-down"></i>',
+                min: 0,
+                max: 99999999
+            });
+        });
+    </script>
+}
+

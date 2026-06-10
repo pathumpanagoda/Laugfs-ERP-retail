@@ -1,0 +1,616 @@
+﻿@{
+    ViewBag.Title = "Supplementary Manufacturers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Procurement
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New Supplementary Manufacturer</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmManufacturer">
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenCode" value="" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <label for="cmbCategory">Category </label> <span class="require">*</span>
+                            <select class="form-control form-control-sm kt-select2" id="cmbCategory">
+                            <option value="">Select an option</option>
+                            <option value="1">001</option>
+                            <option value="2">002</option>
+                            <option value="3">003</option>
+
+                       </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtManufacturerDescription" class="form-control-label">Manufacturer Description </label> <span class="require">*</span>
+                        <textarea class="form-control form-control-sm" id="txtManufacturerDescription" maxlength="50"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtAddress" class="form-control-label">Address</label>
+                        <textarea class="form-control form-control-sm" id="txtAddress" maxlength="255"></textarea>
+                    </div>
+                    @*<div class="form-group">
+                            <label for="txtContactPersonName" class="form-control-label">Contact Person Name</label>
+                            <input type="text" class="form-control form-control-sm" id="txtContactPersonName">
+                        </div>
+                        <div class="form-group">
+                            <label for="txtContactNo" class="form-control-label">Contact No</label>
+                            <input type="tel" class="form-control form-control-sm" id="txtContactNo">
+                        </div>
+                        <div class="form-group">
+                            <label for="txtEmail" class="form-control-label">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="txtEmail">
+                        </div>*@
+                    <div class="form-group">
+                        <label for="txtTaxRegistrationNo" class="form-control-label">Tax Registration No</label>
+                        <input type="text" class="form-control form-control-sm" maxlength="50" id="txtTaxRegistrationNo">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDescription" class="form-control-label">Description</label>
+                        <textarea class="form-control form-control-sm" id="txtDescription" maxlength="255"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin:: Contact Modal-->
+<div class="modal fade" id="contactFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="contactFormModalLabel">Manage Contacts</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form id="frmContact">
+                            <input id="hiddenSupplementaryManufacturerId" value="0" type="hidden" />
+                            <input id="hiddenContactId" value="0" type="hidden" />
+                            <div class="form-group">
+                                <label for="txtContactPersonName" class="form-control-label">Contact Person Name </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm" id="txtContactPersonName">
+                            </div>
+                            <div class="form-group">
+                                <label for="txtContactNo" class="form-control-label">Contact No</label>
+                                <input type="text" class="form-control form-control-sm" id="txtContactNo" name="txtContactNo">
+                            </div>
+                            <div class="form-group">
+                                <label for="txtEmail" class="form-control-label">Email</label>
+                                <input class="form-control form-control-sm" id="txtEmail" name="txtEmail">
+                            </div>
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnContactSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kt-portlet__body mt-4">
+                    <!--begin: Datatable -->
+                    <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="contactGridContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            bindDivisionList();
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Procurement/SupplementaryManufacturers/" + companyId,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "supplementaryManufacturerId"
+                    },
+                    {
+                        dataField: "supplementaryManufacturerCode",
+                        caption: "Code"
+                    },
+                    {
+                        dataField: "supplementaryManufacturerDescription",
+                        caption: "Manufacturer Description"
+                    },
+                    {
+                        dataField: "address"
+                    },
+                    {
+                        dataField: "taxRegistrationNo"
+                    },
+                    {
+                        dataField: "categoryName",
+                        caption: "Category"
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 150,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenId").val(options.data.supplementaryManufacturerId);
+                                            $("#hiddenCode").val(options.data.supplementaryManufacturerCode);
+                                            $("#hiddenCreationDate").val(options.data.creationDate);
+                                            $("#cmbCategory").val(options.data.categoryId).change();
+                                            $("#txtAddress").val(options.data.address);
+                                            $("#txtTaxRegistrationNo").val(options.data.taxRegistrationNo);
+                                            $("#txtDescription").val(options.data.notes);
+                                            $("#txtManufacturerDescription").val(options.data.supplementaryManufacturerDescription);
+                                            $("#formModalLabel").text("Edit Supplementary Manufacturer");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "fas fa-address-book",
+                                        type: "normal",
+                                        hint: "Contacts",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenSupplementaryManufacturerId").val(options.data.supplementaryManufacturerId);
+                                            bindContactGridContainer();
+                                            $('#contactFormModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.supplementaryManufacturerId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplementaryManufacturers/" + id + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let supplementaryManufacturerId = parseInt($("#hiddenId").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let supplementaryManufacturerCode = $("#hiddenCode").val();
+                let supplementaryManufacturerDescription = $("#txtManufacturerDescription").val();
+                let taxRegistrationNo = $("#txtTaxRegistrationNo").val();
+                let notes = $("#txtDescription").val();
+                let address = $("#txtAddress").val();
+                let categoryId = parseInt($("#cmbCategory").val());
+
+                if (!categoryId) {
+                    toastr.error("Please select a category.");
+                    return;
+                }
+
+                if (!supplementaryManufacturerDescription) {
+                    toastr.error("Supplementary manufacturer description field is required.");
+                    return;
+                }
+
+                let supplementaryManufacturer = {
+                    supplementaryManufacturerId,
+                    supplementaryManufacturerCode,
+                    supplementaryManufacturerDescription,
+                    notes,
+                    address,
+                    taxRegistrationNo,
+                    companyId,
+                    categoryId,
+                    creationDate,
+                    modifiedUserId
+                };
+
+                saveSupplementaryManufacturerData(supplementaryManufacturer);
+            });
+
+            function saveSupplementaryManufacturerData(supplementaryManufacturer) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplementaryManufacturers",
+                    method: "POST",
+                    data: JSON.stringify(supplementaryManufacturer),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Supplementary manufacturer saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDivisionList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/6/Company/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbCategory").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#hiddenCode").val("");
+                $("#hiddenCreationDate").val(null);
+                $("#cmbCategory").val("").change();
+                $("#txtAddress").val("");
+                $("#txtTaxRegistrationNo").val("");
+                $("#txtDescription").val("");
+                $("#txtManufacturerDescription").val("");
+                $("#formModalLabel").text("New Supplementary Manufacturer");
+            }
+
+            // #region Manage Supplementary Manufacturer Contacts
+            $("#frmContact").validate({
+                rules: {
+                    txtEmail: {
+                        required: false,
+                        customEmail: true
+                    },
+                    //txtContactNo: {
+                    //    required: false,
+                    //    phone: true
+                    //}
+                }
+            });
+
+            function bindContactGridContainer() {
+                $("#contactGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/SupplementaryManufacturerContacts/" + $("#hiddenSupplementaryManufacturerId").val(),
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "supplementaryManufacturerId"
+                        },
+                        {
+                            dataField: "contact.fullName",
+                            caption: "Contact Person Name"
+                        },
+                        {
+                            dataField: "contact.mobile",
+                            caption: "Contact No"
+                        },
+                        {
+                            dataField: "contact.email"
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenContactId").val(options.data.contactId);
+                                            $("#txtContactNo").val(options.data.contact.mobile);
+                                            $("#txtEmail").val(options.data.contact.email);
+                                            $("#txtContactPersonName").val(options.data.contact.fullName);
+                                        }
+                                    }).appendTo(container);
+                                }
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleContactActivation(options.data.supplementaryManufacturerId, options.data.contactId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                });
+            }
+
+            $("#btnContactSave").on("click", function () {
+                let supplementaryManufacturerId = parseInt($("#hiddenSupplementaryManufacturerId").val());
+                let contactId = parseInt($("#hiddenContactId").val());
+                let mobile = $("#txtContactNo").val();
+                let email = $("#txtEmail").val();
+                let fullName = $("#txtContactPersonName").val();
+
+                if (!fullName) {
+                    toastr.error("Please enter a contact person name.");
+                    return;
+                }
+
+                if (!mobile && !email) {
+                    toastr.error("Please enter at least one contact method.");
+                    return;
+                }
+                if (email && !$("#txtEmail").valid())
+                    return;
+                //if (mobile && !$("#txtContactNo").valid())
+                //    return;
+
+                let supplementaryManufacturerContact = {
+                    supplementaryManufacturerId,
+                    contactId,
+                    modifiedUserId,
+                    contact: {
+                        contactId,
+                        mobile,
+                        email,
+                        fullName,
+                        modifiedUserId,
+                        companyId
+                    }
+                };
+
+                saveSupplementaryManufacturerContactData(supplementaryManufacturerContact);
+            });
+
+            function saveSupplementaryManufacturerContactData(supplementaryManufacturerContact) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplementaryManufacturerContacts",
+                    method: "POST",
+                    data: JSON.stringify(supplementaryManufacturerContact),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Contact details saved successfully.");
+                        $("#contactGridContainer").dxDataGrid("instance").refresh();
+                        clearContactFormFields();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            $("#btnCancel").on("click", function () {
+                clearContactFormFields();
+            });
+
+            function toggleContactActivation(supplementaryManufacturerId, contactId) {
+                $.ajax({
+                    url: apiUrl + "Procurement/SupplementaryManufacturerContacts/" + supplementaryManufacturerId + "/Contact/" + contactId + "/User/" + modifiedUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        $("#contactGridContainer").dxDataGrid("instance").refresh();
+                    }
+                });
+            }
+
+            function clearContactFormFields() {
+                $("#hiddenContactId").val(0);
+                $("#txtContactNo").val("");
+                $("#txtEmail").val("");
+                $("#txtContactPersonName").val("");
+            }
+            // #endregion
+
+        });
+    </script>
+}
+

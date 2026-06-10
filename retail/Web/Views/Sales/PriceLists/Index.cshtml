@@ -1,0 +1,411 @@
+﻿@{
+    ViewBag.Title = "Price Lists";
+}﻿
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Sales
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <!--begin::Form-->
+                        <form class="kt-form" id="form">
+                            <div class="kt-portlet__body">
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label for="cmbPriceList" class="form-control-label">Price List </label>
+                                        <select class="form-control form-control-sm kt-select2" id="cmbPriceList">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-2">
+                                        <button type="button" id="btnDownload" class="btn btn-primary">Generate Price List File</button>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <div class="custom-file">
+                                            <input type="file" class="custom-file-input" id="priceListFile" name="priceListFile" accept=".xlsx">
+                                            <label class="custom-file-label" for="customFile">Choose File</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="custom-file">
+                                            <button type="button" id="btnUpload" class="btn btn-primary">Upload</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Products
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="gridContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                @*<button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>*@
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            let priceList = [];
+            bindPriceList();
+
+            $("#btnSave").click(function () {
+                saveData();
+            });
+
+            $("#btnDownload").click(function () {
+                window.location = "@Url.Action("DownloadPriceListXlsx", "PriceLists")";
+            });
+
+            $("#btnUpload").click(function () {
+                uploadFile();
+            });
+
+            $("#cmbPriceList").change(function () {
+                initModel(true);
+            });
+
+            function initModel(loadFromServer = false) {
+                let priceListId = $("#cmbPriceList").val() || 0;
+
+                if (loadFromServer && priceListId) {
+                    $.ajax({
+                        url: `${apiUrl}Sales/PriceLists/Company/${defaultCompanyId}/PriceList/${priceListId}`,
+                        method: "GET",
+                        success: function (result) {
+                            priceList = result;
+                            bindGrid();
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        }
+                    });
+                } else {
+                    priceList = [];
+                    bindGrid();
+                }
+            }
+
+            function bindPriceList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/39/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbPriceList").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindGrid() {
+                $("#gridContainer").dxDataGrid({
+                    dataSource: priceList,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    wordWrapEnabled: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productCode"
+                        },
+                        {
+                            dataField: "productName",
+                            caption: "Product"
+                        },
+                        {
+                            dataField: "price",
+                            caption: "MRP",
+                            width: 200,
+                            alignment: "center",
+                            format: "#,##0.0000",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    format: "#,##0.0000",
+                                    step: 0,
+                                    onFocusOut: function (e) { saveLine(options, e.component.option("value")); },
+                                    onKeyPress: function (e) {
+                                        let event = e.event,
+                                            str = event.key || String.fromCharCode(event.which);
+                                        if (/^[\.\,e]$/.test(str))
+                                            event.preventDefault();
+                                    },
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "provision",
+                            format: "#,##0.00",
+                            width: 200,
+                            alignment: "center",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    format: "#,##0.00",
+                                    step: 0,
+                                    onFocusOut: function (e) { saveLine(options, e.component.option("value")); },
+                                    onKeyPress: function (e) {
+                                        let event = e.event,
+                                            str = event.key || String.fromCharCode(event.which);
+                                        if (/^[\.\,e]$/.test(str))
+                                            event.preventDefault();
+                                    },
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function saveLine(lineData, fieldValue) {
+                let dataGrid = $("#gridContainer").dxDataGrid("instance");
+
+                if (lineData.column.dataField == "price") {
+                    if (fieldValue < 0) {
+                        toastr.error("Invalid MRP.");
+                        dataGrid.refresh();
+                        return;
+                    }
+
+                    lineData.data.price = fieldValue;
+                }
+
+                if (lineData.column.dataField == "provision") {
+                    if (fieldValue < 0) {
+                        toastr.error("Invalid provision value.");
+                        dataGrid.refresh();
+                        return;
+                    }
+
+                    lineData.data.provision = fieldValue;
+                }
+            }
+
+            function saveData() {
+                let priceListId = parseInt($("#cmbPriceList").val());
+
+                if (!priceListId) {
+                    toastr.error("Please select a price list");
+                    return;
+                }
+
+                var dataItems = $("#gridContainer").dxDataGrid("instance").getDataSource().items();
+
+                let dataLines = dataItems.filter(pl => pl.price >= 0 || pl.provision || pl.id > 0);
+
+                if (!dataLines.length) {
+                    toastr.error("Please enter prices for products.");
+                    return;
+                }
+
+                $.each(dataLines, function (index, item) {
+                    item.modifiedUserId = loggedInUserId;
+                    item.priceListId = priceListId;
+                    item.companyId = defaultCompanyId;
+
+                });
+
+                $.ajax({
+                    url: `${apiUrl}Sales/PriceLists`,
+                    method: "POST",
+                    data: JSON.stringify(dataLines),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                initModel(true);
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function uploadFile() {
+                let priceListFile = $("#priceListFile").prop("files")[0] || null;
+                let priceListId = parseInt($("#cmbPriceList").val());
+
+                if (!priceListFile) {
+                    toastr.error("Please select a file.")
+                    return;
+                }
+
+                if (!priceListId) {
+                    toastr.error("Please select a price list");
+                    return;
+                }
+
+                let name = priceListFile.name;
+                let lastDot = name.lastIndexOf('.');
+                let extension = name.substring(lastDot + 1);
+
+                if (extension != "xlsx") {
+                    toastr.error("Invalid file type.");
+                    return;
+                }
+
+                let formData = new FormData();
+
+                formData.append("CompanyId", defaultCompanyId);
+                formData.append("UploadedFile", priceListFile);
+                formData.append("ModifiedUserId", loggedInUserId);
+                formData.append("PriceListId", priceListId);
+
+
+                $.ajax({
+                    url: `${apiUrl}Sales/PriceLists/Upload`,
+                    method: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "File uploaded!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                initModel(true);
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+}

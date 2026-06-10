@@ -1,0 +1,1126 @@
+﻿@model Web.Models.TransactionDocumentViewModel
+@{
+    ViewBag.Title = "Organization Structure";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-grid kt-grid--desktop kt-grid--ver kt-grid--ver-desktop kt-app">
+            <!--Begin:: App Aside-->
+            <div class="kt-grid__item kt-app__toggle kt-app__aside" id="kt_user_profile_aside">
+
+                <div class="kt-portlet kt-portlet--height-fluid-">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">Organization Structure</h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div id="tree-list"></div>
+                    </div>
+                </div>
+            </div>
+            <!--End:: App Aside-->
+            <div class="kt-grid__item kt-grid__item--fluid kt-app__content">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="kt-portlet">
+                            <div class="kt-portlet__head">
+                                <div class="kt-portlet__head-label">
+                                    <h3 class="kt-portlet__head-title"><label id="lblCompanyName">New Operational Unit</label> <small>update informaiton</small></h3>
+                                </div>
+                                <div class="kt-portlet__head-toolbar">
+                                    <div class="kt-portlet__head-wrapper">
+                                        <div class="kt-portlet__head-actions">
+                                            <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                                <i class="la la-plus"></i>
+                                                Add Logo
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <form class="kt-form kt-form--label-right" id="formOperationUnit">
+                                <div class="kt-portlet__body">
+                                    <div class="kt-section kt-section--first">
+                                        <div class="kt-section__body">
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label>Type </label> <span class="require">*</span>
+                                                    <select class="form-control form-control-sm kt-select2" id="cmbType" name="cmbType">
+                                                        @*<option value="">Select an option</option>
+                                                            <option value="1">Holdings</option>
+                                                            <option value="2">Sub Group</option>
+                                                            <option value="3">Company</option>
+                                                            <option value="4">Department</option>
+                                                            <option value="5">Division</option>*@
+                                                    </select>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Parent</label>
+                                                    <select class="form-control form-control-sm kt-select2" id="cmbParent">
+                                                        <option value="">Select an option</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label>Code </label> <span class="require">*</span>
+                                                    <input type="text" id="txtCode" name="txtCode" class="form-control form-control-sm">
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label class="">Name </label> <span class="require">*</span>
+                                                    <input type="text" id="txtName" name="txtName" class="form-control form-control-sm">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label>Street Address</label>
+                                                    <textarea id="txtStreetAddress" name="txtStreetAddress" class="form-control form-control-sm"></textarea>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Shipping Address</label>
+                                                    <textarea id="txtShippingAddress" name="txtShippingAddress" class="form-control form-control-sm"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label>Billing Address</label>
+                                                    <textarea id="txtBillingAddress" name="txtBillingAddress" class="form-control form-control-sm"></textarea>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Tax Registration Number</label>
+                                                    <input type="text" id="txtTaxRegNumber" name="txtTaxRegNumber" class="form-control form-control-sm">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-6">
+                                                    <label>Telephone</label>
+                                                    <input type="text" id="txtTelephone" name="txtTelephone" class="form-control form-control-sm">
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Email</label>
+                                                    <input type="text" id="txtEmail" class="form-control form-control-sm">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-lg-12">
+                                                    <label>Website</label>
+                                                    <input type="text" id="txtWebsite" class="form-control form-control-sm">
+                                                </div>
+
+                                            </div>
+                                            <div id="dvCompanySpecificAnddvDepartmentSpecific">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Warehouse </label>
+                                                        <select class="form-control form-control-sm kt-select2" id="cmbWarehouse" name="cmbWarehouse">
+                                                            <option value="">Select an option</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="dvCompanySpecific">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Fiscal Year </label> <span class="require">*</span>
+                                                        <input type="text" id="deFiscalYear" name="deFiscalYear" class="form-control form-control-sm js-datepicker" readonly>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <label>Financial Period </label> <span class="require">*</span>
+                                                        <input type="text" id="deFiscalPeriod" name="deFiscalPeriod" class="form-control form-control-sm js-datepicker" readonly>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Default Currency </label> <span class="require">*</span>
+                                                        <select class="form-control form-control-sm kt-select2" id="cmbCurrency" name="cmbCurrency">
+                                                            <option value="">Select an option</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <label>Date Format </label> <span class="require">*</span>
+                                                        <select class="form-control form-control-sm kt-select2" id="cmbDateFormat" name="cmbDateFormat">
+                                                            <option value="">Select an option</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="dvDepartmentSpecific">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label>Nature Of Operation </label> <span class="require">*</span>
+                                                        <select class="form-control form-control-sm kt-select2" id="cmbOperationType" name="cmbOperationType">
+                                                            <option value="">Select an option</option>
+                                                            <option value="1">Cost Center</option>
+                                                            <option value="2">Business Unit</option>
+                                                            <option value="3">Both</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="dvBlockPDCheques">
+                                                <div class="form-group row">
+                                                    <div class="col-lg-6">
+                                                        <label class="kt-checkbox kt-checkbox--solid kt-checkbox--brand">
+                                                            <input type="checkbox" id="chkBlockPDCheques"> Block PD Cheques
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input id="hiddenId" value="0" type="hidden" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kt-portlet__foot">
+                                    <div class="kt-form__actions">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                                <button type="button" id="btnReset" class="btn btn-secondary">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- end:: Content -->
+</div>
+
+<!--begin::UploadModal-->
+<div class="modal fade" id="uploadModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadModalLabel">Document Upload </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            @using (Html.BeginForm("UploadDocumentSave", "Organization", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="modal-body">
+
+                    <div class="row" id="dvUploadMessage">
+                        @{
+                            if (ViewBag.Error == "1")
+                            {
+                                <div class="alert alert-danger" role="alert">
+                                    Error! @ViewBag.Message
+                                </div>
+                            }
+                            else if (ViewBag.Error == "0")
+                            {
+                                <div class="alert alert-success" role="alert">
+                                    Uploaded successfully.
+                                </div>
+                            }
+                        }
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            @Html.TextBoxFor(model => model.Files, "", new { type = "file", multiple = "multiple", @class = "form-control" })
+                            @Html.HiddenFor(model => model.TransactionId)
+                            @Html.HiddenFor(model => model.CompanyId)
+                            @Html.HiddenFor(model => model.CreatedUserId)
+
+                            <p class="help-block">user can upload single/ multiple files </p>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="docGridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-primary" value="Upload" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const companyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+            $("#dvCompanySpecificAnddvDepartmentSpecific").hide();
+            $("#btnNewLine").hide();
+
+            $("#CompanyId").val(companyId);
+            $("#CreatedUserId").val(loggedInUserId);
+
+            if (@ViewBag.Error.ToString() == "0" || @ViewBag.Error.ToString() == "1") {
+                $("#dvUploadMessage").show();
+                bindDocGrid();
+                $('#uploadModal').modal('show');
+            }
+
+            function showUploadModal() {
+                $("#TransactionId").val(companyId);
+                $("#dvUploadMessage").hide();
+
+                bindDocGrid();
+
+                $('#uploadModal').modal('show');
+            }
+
+            let parentId = "";
+
+            let typeArrSpecifiedForSuperAdmin = [
+                {
+                    id: 1,
+                    value: "Holdings"
+                }, {
+                    id: 2,
+                    value: "Sub Group"
+                }, {
+                    id: 3,
+                    value: "Company"
+                }];
+
+            let typeArrSpecifiedForOtherUsers = [
+                {
+                    id: 4,
+                    value: "Department"
+                }, {
+                    id: 5,
+                    value: "Division"
+                }];
+
+            let isEditMode = false;
+            $("#btnNewLine").hide();
+
+            bindTypeList();
+
+            $("#tree-list").dxTreeList({
+                onContentReady: function () {
+                    $(".dx-treelist-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                dataSource: apiUrl + "Administration/Organization",
+                keyExpr: "id",
+                parentIdExpr: "parentId",
+                autoExpandAll: true,
+                searchPanel: {
+                    visible: true
+                },
+                selection: {
+                    mode: "single"
+                },
+                showRowLines: true,
+                showBorders: true,
+                columnAutoWidth: true,
+                wordWrapEnabled: true,
+                columns: [
+                    {
+                        dataField: "name",
+                        caption: "Name",
+                        minWidth: 120
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Action",
+                        width: 50,
+                        cellTemplate: function (container, options) {
+                            let arrKey = options.data.id.split("-");
+                            // if level department or division show toggle button
+                            if (arrKey[0] == 4 || arrKey[0] == 5) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        //console.log(options.row.node);
+                                        let node = options.row.node;
+                                        let hasActiveChildren = false;
+
+                                        if (options.data.expiryDate == null) {
+                                            $.each(node.children, function (index, item) {
+                                                if (item.data.expiryDate == null) {
+                                                    hasActiveChildren = true;
+
+                                                    // break the loop
+                                                    return false;
+                                                }
+                                            });
+                                        }
+
+                                        if (hasActiveChildren) {
+                                            toastr.error("Please deactivate all active children nodes.");
+                                            return;
+                                        }
+
+                                        toggleActivation(options.data);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }
+                ],
+                onSelectionChanged: function (e) {
+                    if (e.selectedRowKeys[0]) {
+                        isEditMode = true;
+
+                        bindTypeList();
+                        bindOperationalUnitData(e.selectedRowKeys[0]);
+                    }
+                }
+            });
+
+            $("#cmbType").change(function () {
+
+                var type = $(this).val();
+                $("#dvCompanySpecificAnddvDepartmentSpecific").hide();
+
+                if (type < 4) {
+                    $("#dvCompanySpecific").show();
+                    $("#dvDepartmentSpecific").hide();
+                    $("#dvCompanySpecificAnddvDepartmentSpecific").show();
+                }
+                else {
+                    $("#dvCompanySpecific").hide();
+                    $("#dvDepartmentSpecific").show();
+                    $("#dvCompanySpecificAnddvDepartmentSpecific").show();
+                }
+
+                if (type == 3) {
+                    $("#dvBlockPDCheques").show();
+                    if (isEditMode) {
+                        $("#btnNewLine").show();
+                    } else {
+                        $("#btnNewLine").hide();
+                    }
+                }
+                else {
+                    $("#dvBlockPDCheques").hide();
+                    $("#btnNewLine").hide();
+                }
+
+                bindParentList(type, parentId);
+            });
+
+            $("#btnSave").click(function () {
+                SaveOperationalUnitData();
+            });
+
+            $("#btnReset").click(function () {
+                clearFields();
+            });
+
+            bindCurrencyList();
+            bindDateFormatList();
+            bindWarehouseList();
+
+            function bindParentList(type, parentId) {
+                $("#cmbParent").empty();
+                $("#cmbParent").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (!type) return;
+
+                var parentType = 0;
+
+                switch (type) {
+                    case ("2"): parentType = 1; break;
+                    case ("3"): parentType = 2; break;
+                    case ("4"): parentType = 3; break;
+                    case ("5"): parentType = 4; break;
+                }
+
+                $.ajax({
+                    url: apiUrl + "Administration/Organization/ShortList/Type/" + parentType,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbParent").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbParent").val(parentId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindTypeList() {
+                let types = [];
+
+                types = designationTypeEnum == 255 || isEditMode ? typeArrSpecifiedForSuperAdmin.concat(typeArrSpecifiedForOtherUsers) : typeArrSpecifiedForOtherUsers;
+
+                $("#cmbType").empty();
+                $("#cmbType").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+                $.each(types, function (index, item) {
+                    $("#cmbType").append(
+                        $("<option></option>").val(item.id).html(item.value)
+                    );
+                });
+            }
+
+            function bindCurrencyList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbCurrency").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbCurrency").trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindWarehouseList() {
+                $.ajax({
+                    url: apiUrl + "Inventory/Warehouses/ShortList/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbWarehouse").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbCurrency").trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDateFormatList() {
+                $.ajax({
+                    url: apiUrl + "Administration/DateFormats/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDateFormat").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbDateFormat").trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function SaveOperationalUnitData() {
+                let id = parseInt($("#hiddenId").val());
+                let type = parseInt($("#cmbType").val());
+
+                let parentId = 0;
+                if (type != 1)
+                    parentId = parseInt($("#cmbParent").val());
+
+                let isPdchequeBlocked = false;
+                if (type == 3)
+                    isPdchequeBlocked = $("#chkBlockPDCheques").is(':checked');
+
+                let code = $("#txtCode").val();
+                let name = $("#txtName").val();
+                let streetAddress = $("#txtStreetAddress").val();
+                let shippingAddress = $("#txtShippingAddress").val();
+                let billingAddress = $("#txtBillingAddress").val();
+                let taxRegistrationNo = $("#txtTaxRegNumber").val();
+                let telephone = $("#txtTelephone").val();
+                let email = $("#txtEmail").val();
+                let website = $("#txtWebsite").val();
+                let currencyId = parseInt($("#cmbCurrency").val());
+                let dateFormatId = parseInt($("#cmbDateFormat").val());
+                let fiscalYear = $("#deFiscalYear").val();
+                let financialPeriod = $("#deFiscalPeriod").val();
+                let operationTypeEnum = parseInt($("#cmbOperationType").val());
+                let modifiedUserId = loggedInUserId;
+                let warehouseId = parseInt($("#cmbWarehouse").val());
+
+                if (isNaN(type)) {
+                    toastr.error("Please select a type.");
+                    return;
+                }
+                if (type != 1 && isNaN(parentId)) {
+                    toastr.error("Please select a parent.");
+                    return;
+                }
+                if (code == "") {
+                    toastr.error("Please enter a code.");
+                    return;
+                }
+                if (name == "") {
+                    toastr.error("Please enter a name.");
+                    return;
+                }
+                if (type < 4 && isNaN(currencyId)) {
+                    toastr.error("Please select a currency.");
+                    return;
+                }
+                if (type < 4 && fiscalYear == "") {
+                    toastr.error("Please enter a fiscal year.");
+                    return;
+                }
+                if (type < 4 && financialPeriod == "") {
+                    toastr.error("Please enter a fiscal period.");
+                    return;
+                }
+                if (type < 4 && isNaN(dateFormatId)) {
+                    toastr.error("Please select a date format.");
+                    return;
+                }
+                if (type > 3 && isNaN(operationTypeEnum)) {
+                    toastr.error("Please select a nature of operation.");
+                    return;
+                }
+                if (!fiscalYear)
+                    fiscalYear = null;
+                if (!financialPeriod)
+                    financialPeriod = null;
+
+                let model = {
+                    id,
+                    type,
+                    parentId,
+                    code,
+                    name,
+                    isPdchequeBlocked,
+                    streetAddress,
+                    shippingAddress,
+                    billingAddress,
+                    taxRegistrationNo,
+                    telephone,
+                    email,
+                    website,
+                    currencyId,
+                    dateFormatId,
+                    fiscalYear,
+                    financialPeriod,
+                    operationTypeEnum,
+                    modifiedUserId,
+                    warehouseId
+                };
+
+                $.ajax({
+                    url: apiUrl + "Administration/Organization",
+                    method: "POST",
+                    data: JSON.stringify(model),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                var treeList = $("#tree-list").dxTreeList("instance");
+                                treeList.refresh();
+                                clearFields();
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+
+                            }
+                        });
+                    }
+                });
+            }
+
+            function toggleActivation(hierarchyTemplate) {
+
+                hierarchyTemplate.modifiedUserId = loggedInUserId;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Organization",
+                    method: "DELETE",
+                    data: JSON.stringify(hierarchyTemplate),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Status updated.");
+                        $("#tree-list").dxTreeList("instance").refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                isEditMode = false;
+                $("#btnNewLine").hide();
+
+                $("#hiddenId").val("0");
+                $("#cmbType").val("");
+                $("#cmbParent").val("");
+                $("#txtCode").val("");
+                $("#txtName").val("");
+                $("#txtStreetAddress").val("");
+                $("#txtShippingAddress").val("");
+                $("#txtBillingAddress").val("");
+                $("#txtTaxRegNumber").val("");
+                $("#txtTelephone").val("");
+                $("#txtEmail").val("");
+                $("#txtWebsite").val("");
+                $("#cmbCurrency").val("");
+                $("#deFiscalYear").val("");
+                $("#deFiscalPeriod").val("");
+                $("#cmbDateFormat").val("").trigger("change");
+                $("#cmbOperationType").val("").trigger("change");
+                $("#chkBlockPDCheques").prop('checked', false);
+
+                $("#cmbType").attr("disabled", false).trigger("change");
+                $("#cmbParent").attr("disabled", false).trigger("change");
+                $("#cmbCurrency").attr("disabled", false).trigger("change");
+                $("#deFiscalYear").attr("disabled", false);
+                $("#deFiscalPeriod").attr("disabled", false);
+                $("#cmbWarehouse").val("").trigger("change");
+
+                $("#lblCompanyName").text("New Operational Unit");
+
+                bindTypeList();
+                $("#tree-list").dxTreeList("instance").deselectAll();
+            }
+
+            function bindOperationalUnitData(key) {
+                $.ajax({
+                    url: apiUrl + "Administration/Organization/OperationalUnit/" + key,
+                    method: "GET",
+                    success: function (result) {
+                        let data = result.data;
+
+                        $("#lblCompanyName").text("Edit " + data.name);
+
+                        $("#hiddenId").val(data.id);
+                        $("#cmbType").val(data.type).trigger("change");
+                        $("#cmbParent").val(data.parentId); parentId = data.parentId;
+                        $("#txtCode").val(data.code);
+                        $("#txtName").val(data.name);
+                        $("#txtStreetAddress").val(data.streetAddress);
+                        $("#txtShippingAddress").val(data.shippingAddress);
+                        $("#txtBillingAddress").val(data.billingAddress);
+                        $("#txtTaxRegNumber").val(data.taxRegistrationNo);
+                        $("#txtTelephone").val(data.telephone);
+                        $("#txtEmail").val(data.email);
+                        $("#txtWebsite").val(data.website);
+                        $("#cmbCurrency").val(data.currencyId);
+                        $("#cmbDateFormat").val(data.dateFormatId).trigger("change");
+                        $("#deFiscalYear").datepicker('update', getFormattedDate(data.fiscalYear));
+                        $("#deFiscalPeriod").datepicker('update', getFormattedDate(data.financialPeriod));
+                        $("#cmbOperationType").val(data.operationTypeEnum).trigger("change");
+                        $("#cmbWarehouse").val(data.warehouseId).trigger("change");
+                        $("#chkBlockPDCheques").prop('checked', data.isPdchequeBlocked);
+
+                        $("#cmbType").attr("disabled", true).trigger("change");
+                        $("#cmbParent").attr("disabled", true).trigger("change");
+                        $("#cmbCurrency").attr("disabled", true).trigger("change");
+                        $("#deFiscalYear").attr("disabled", true);
+                        $("#deFiscalPeriod").attr("disabled", true);
+
+
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+
+
+            $("#btnNewLine").on("click", function () {
+                showUploadModal();
+             });
+
+            /*dropzone library start *************************************************************  */
+
+			var previewNode = document.querySelector("#template");
+			previewNode.id = "";
+			var previewTemplate = previewNode.parentNode.innerHTML;
+			previewNode.parentNode.removeChild(previewNode);
+
+			$("#btncancel").prop("disabled", true);
+			$("#btndelete").prop("disabled", true);
+
+			var myDropzone = new Dropzone(document.body, {
+				url: apiUrl + 'Common/DocumentUpload/UploadFiles',
+				thumbnailWidth: 200,
+				thumbnailHeight: 200,
+				parallelUploads: 20,
+				previewTemplate: previewTemplate,
+				autoProcessQueue: false,
+				autoQueue: false,
+				previewsContainer: "#previews",
+				clickable: ".fileinput-button",
+				headers: { "Authorization": "@ViewBag.AccessToken" },
+				acceptedFiles: ".txt,.csv,.jpg,.png,.docx,.doc,.xlsx,.xls,.pdf,.jpeg",
+			});
+
+			myDropzone.on("thumbnail", function (file, dataUrl) {
+				$("#btncancel").prop("disabled", false);
+				$("#btndelete").prop("disabled", false);
+
+				$('.dz-image').last().find('img').attr({ width: '200px', height: '200px' });
+			});
+
+			myDropzone.on("success", function (file) {
+				if (file.dataURL) {
+					var a = document.createElement('a');
+					a.setAttribute('href', file.dataURL);
+					a.setAttribute('target', "_blank");
+					a.innerHTML = "Download";
+					file.previewTemplate.querySelector(".linkClass").appendChild(a);
+				}
+			});
+
+			myDropzone.on("addedfile", function (file) {
+
+				var ext = file.name.split('.').pop();
+				if (ext == 'pdf') {
+					url = 'MarangoniERP/assets/media/icons/pdf.png';
+					myDropzone.emit('thumbnail', file, url);
+				}
+				else if (ext == 'doc' || ext == 'docx') {
+					url = 'MarangoniERP/assets/media/icons/word.png';
+					myDropzone.emit('thumbnail', file, url);
+				}
+				else if (ext == 'xlsx' || ext == 'xls') {
+					url = 'MarangoniERP/assets/media/icons/excel.png';
+					myDropzone.emit('thumbnail', file, url);
+				}
+				else if (ext == 'txt') {
+					url = 'MarangoniERP/assets/media/icons/txt.png';
+					myDropzone.emit('thumbnail', file, url);
+				} else {
+					myDropzone.emit('thumbnail', file);
+				}
+				if (file.dataURL) {
+					var a = document.createElement('a');
+					a.setAttribute('href', file.dataURL);
+					a.setAttribute('target', "_blank");
+					a.innerHTML = "Download";
+				  file.previewTemplate.querySelector(".linkClass").appendChild(a);
+				}
+			});
+
+			myDropzone.on("totaluploadprogress", function (progress) { });
+
+			myDropzone.on("sending", function (file, xhr, formData) {
+				$("#btnsave").prop("disabled", true);
+				$("#hiddenUploadstatus").val('0');
+
+				formData.append("Files", file);
+
+			});
+
+			myDropzone.on("queuecomplete", function (e) {
+				 e.preventDefault();
+				 e.stopPropagation();
+				$('#uploadModal').modal('hide');
+			});
+
+			myDropzone.on("complete", function (file) { });
+
+			document.querySelector("#actions .start").onclick = function () {
+				$("#upload-loading").show();
+				var files = myDropzone.files;
+                var formData = new FormData();
+
+                if (files.length > 3) {
+                    toastr.success('Can only upload maximum 3 Logos!');
+                } else {
+                    for (var i = 0; i != files.length; i++) {
+                        formData.append("Files", files[i]);
+                    }
+                    formData.append("CompanyId", parseInt($("#hiddenId").val()));
+
+				    $.ajax(
+					    {
+						    url: apiUrl + 'Common/DocumentUpload/CompanyLogoUploadFiles',
+						    data: formData,
+						    processData: false,
+						    contentType: false,
+						    type: "POST",
+						    success: function (data) {
+							    toastr.success('Files Uploaded Successful!');
+							    $("#upload-loading").hide();
+							    //$('#uploadModal').modal('hide');
+						    },
+						    error: function (jqXHR, textStatus, errorThrown) {
+							    // toastr.error(jqXHR.responseText);
+						    }
+					    }
+				    );
+                }
+
+
+			};
+			$('#uploadModal').on('hidden.bs.modal', function () {
+				$('.file-row').remove();
+
+			});
+
+			myDropzone.on("removedfile", function (file) {
+				$("#hiddenUploadstatus").val('0');
+				   $("#upload-loading").show();
+				if ($("#hiddenUploadstatus").val() == '0') {
+
+					$.ajax({
+						url: apiUrl + "Common/DocumentUpload/DeleteFile/" +  file.name + "/company/"+parseInt($("#hiddenId").val()),
+						method: "DELETE",
+						contentType: "application/json; charset=utf-8",
+						success: function (data) {
+							toastr.success('Files Delete Successful!');
+						},
+						error: function (jqXHR, textStatus, errorThrown) {
+							// toastr.error(jqXHR.responseText);
+						},
+						complete: function () {
+							$("#hiddenUploadstatus").val('1');
+                            $("#upload-loading").hide();
+                            showUploadModal();
+						}
+					});
+				}
+			});
+			/*    dropzone library start *************************************************************  */
+
+
+
+
+            /*  Dropzone Data loading into modal */
+			//function showUploadModal() {
+			//	//$("#upload-loading").show();
+			//	//$("#upload-loading").show();
+			//	$("#uploadModalLabel").text("Upload - Company Logo Documents");
+			//	   $("#upload-loading").show();
+			//	 $.ajax({
+			//		url: apiUrl + "Common/DocumentUpload/CompanyLogoImages/"+ parseInt($("#hiddenId").val()),
+			//		method: "GET",
+			//		contentType: "application/json; charset=utf-8",
+			//		 success: function (data) {
+
+			//			 if (data.fileNames != null) {
+
+			//				 for (var i = 0; i < data.fileNames.length; i++) {
+			//					 let ext = data.fileNames[i].split('.').pop();
+
+			//					 let mockFile= {
+			//						 name: data.fileNames[i],
+			//						 size: 2224,
+			//						 isMock :true,
+			//						 status: Dropzone.ADDED,
+			//						 accepted: true,
+			//						 kind: 'image',
+			//						 ext : ext,
+			//						upload: {
+			//							filename: data.fileNames[i],
+			//						},
+			//						dataURL: data.filePath[i],
+			//					 };
+
+			//					myDropzone.files.push(mockFile);
+
+			//					 myDropzone.emit("addedfile", mockFile);
+
+			//					myDropzone.createThumbnailFromUrl(
+			//						mockFile,
+			//						myDropzone.options.thumbnailWidth,
+			//						myDropzone.options.thumbnailHeight,
+			//						myDropzone.options.thumbnailMethod,
+			//						true,
+			//							function (thumbnail) {
+			//							 let url;
+			//							if (mockFile.ext == 'pdf') {
+			//								url = 'MarangoniERP/assets/media/icons/pdf.png';
+			//								myDropzone.emit('thumbnail', mockFile, url);
+			//							}
+			//							else if (mockFile.ext == 'doc' || mockFile.ext == 'docx') {
+			//								url = 'MarangoniERP/assets/media/icons/word.png';
+			//								myDropzone.emit('thumbnail', mockFile, url);
+			//							}
+			//							else if (mockFile.ext == 'xlsx' || mockFile.ext == 'xls' ) {
+			//								url = 'MarangoniERP/assets/media/icons/excel.png';
+			//								myDropzone.emit('thumbnail', mockFile, url);
+			//							}
+			//							else if (mockFile.ext == 'txt') {
+			//								url = 'MarangoniERP/assets/media/icons/txt.png';
+			//								myDropzone.emit('thumbnail', mockFile, url);
+			//							}
+			//							else {
+			//								url = data.filePath[i]
+			//								myDropzone.emit('thumbnail', mockFile, thumbnail);
+			//							}
+
+			//							myDropzone.emit("complete", mockFile);
+			//						}
+			//					);
+
+			//				 }
+			//			 }
+			//		 },
+
+
+			//		error: function (jqXHR, textStatus, errorThrown) {
+			//			toastr.error(jqXHR.responseText);
+			//		},
+			//		complete: function () {
+			//			//bindDataGrid();
+			//			 $("#upload-loading").hide();
+			//		}
+			//	 });
+
+			//	$('#uploadModal').modal('show');
+			//}
+			 /* ************************************************* Dropzone Data loading into modal */
+
+
+            function bindDocGrid() {
+                docGrid = $("#docGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Common/DocumentUpload/CompanyLogoImages/" + companyId,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "fileName"
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Download",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $('<a>Download</a>')
+                                    .attr('href', "/assets/companyLogo/" + options.data.fileName)
+                                    .attr('target', '_blank')
+                                    .appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "transactionDocumentId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Delete",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        deleteDoc(options.data.fileName);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: false
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function deleteDoc(fileName) {
+                $.ajax({
+                    url: apiUrl + "Common/DocumentUpload/DeleteFile/" + fileName + "/company/" + companyId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Image Deleted.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        docGrid.refresh();
+                    }
+                });
+            }
+        });
+    </script>
+}

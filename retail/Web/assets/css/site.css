@@ -1,0 +1,67 @@
+﻿.require {
+    color: #ff0000;
+}
+
+.dx-treelist-rowsview .dx-treelist-empty-space {
+    margin-right: 10px;
+}
+
+.dx-treelist-rowsview .dx-line {
+    width: 14px;
+    height: 14px;
+}
+
+.dx-treelist-rowsview .dx-line span {
+    font-size: 14px;
+    line-height: 14px;
+}
+
+    .dx-treelist-rowsview .dx-line span:before {
+        width: 14px;
+        margin-top: -4px;
+        margin-left: -6px;
+    }
+
+.dx-treelist-rowsview .dx-line:before {
+    visibility: visible;
+    content: "";
+    position: absolute;
+    left: 0px;
+    right: -4px;
+    top: -7px;
+    bottom: -11px;
+    background-image: url("assets/media/images/lastLine.png");
+    background-repeat: no-repeat;
+    background-position: 0px -30px;
+}
+
+.dx-treelist-rowsview .dx-line-middle:before {
+    background-position-y: -9px;
+}
+
+.dx-treelist-rowsview .dx-line-last:before {
+    bottom: 4px;
+}
+
+/*.dx-datagrid .dx-scrollable-scrollbar.dx-scrollbar-vertical,
+        .dx-datagrid .dx-scrollable-scrollbar.dx-scrollbar-vertical .dx-scrollable-scroll {
+            width: 15px;
+        }*/
+
+/*.dx-datagrid .dx-scrollable-scrollbar {
+            background-color: rgba(191, 191, 191, 0.2);
+        }*/
+
+.dx-datagrid .dx-scrollable-scrollbar.dx-scrollbar-horizontal,
+.dx-datagrid .dx-scrollable-scrollbar.dx-scrollbar-horizontal .dx-scrollable-scroll {
+    height: 15px;
+}
+
+/**added to averide top padding table cells - Not in all cells , manually need to put the class*/
+.cell-top-padding {
+    padding-top: 10px !important;
+}
+
+.kt-aside-menu .kt-menu__nav > .kt-menu__section .kt-menu__section-text {
+    color: #fff;
+}

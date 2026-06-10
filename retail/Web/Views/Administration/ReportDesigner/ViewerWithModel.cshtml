@@ -1,0 +1,19 @@
+﻿@model XtraReport
+
+@{
+    ViewBag.Title = "ViewerWithModel";
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        @Html.DevExpress().WebDocumentViewer(settings =>
+        {
+        settings.Name = "WebDocumentViewer";
+        }).Bind(Model).GetHtml()
+
+    </div>
+</div>
+
+
+

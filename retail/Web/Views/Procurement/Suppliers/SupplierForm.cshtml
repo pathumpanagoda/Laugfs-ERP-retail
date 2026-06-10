@@ -1,0 +1,522 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Suppliers")' class="kt-subheader__breadcrumbs-link">
+                        Suppliers
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Supplier Information
+                            </h3>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="userForm">
+                        <div class="kt-portlet__body">
+                            <div class="kt-portlet__body">
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Supplier Code</label> <span class="require">*</span>
+                                        <input type="text" id="sCode" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Name</label> <span class="require">*</span>
+                                        <input type="text" id="sName" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Contact Person</label> <span class="require">*</span>
+                                        <input type="text" id="sContactPerson" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Address</label> 
+                                        <input type="text" id="sAdress" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Telephone</label> <span class="require">*</span>
+                                        <input type="text" id="sTelephone" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Email</label> <span class="require">*</span>
+                                        <input type="text" id="sEmail" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>GP Margin</label> 
+                                        <input type="text" id="sMargin" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Credit Period (Days)</label> 
+                                        <input type="text" id="sCredit" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Consignment</label> 
+                                        <select class="form-control form-control-sm kt-select2" id="cmbCategory">
+                                            <option value="1">Consignment</option>
+                                            <option value="2">Non-Consignment</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Entered Date </label>
+                                        <input type="text" id="sEnterDate" class="form-control form-control-sm" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <label>Status</label> 
+                                        <select class="form-control form-control-sm kt-select2" id="sCancel">
+                                            <option value="">Active</option>
+                                            <option value="1">Cancel</option>
+                                            <option value="2">Submitted</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Cancel Date</label> 
+                                        <input type="text" id="sCancelDate" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-6 mt-3">
+                                        <label>Delivery Days</label> 
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Monday" id="dayMonday">
+                                            <label class="form-check-label" for="dayMonday">Monday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Tuesday" id="dayTuesday">
+                                            <label class="form-check-label" for="dayTuesday">Tuesday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Wednesday" id="dayWednesday">
+                                            <label class="form-check-label" for="dayWednesday">Wednesday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Thursday" id="dayThursday">
+                                            <label class="form-check-label" for="dayThursday">Thursday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Friday" id="dayFriday">
+                                            <label class="form-check-label" for="dayFriday">Friday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Saturday" id="daySaturday">
+                                            <label class="form-check-label" for="daySaturday">Saturday</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="Sunday" id="daySunday">
+                                            <label class="form-check-label" for="daySunday">Sunday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>VAT Number </label> 
+                                        <input type="text" id="sVat" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Price List </label>
+                                <select class="form-control  kt-select2 form-control-sm" id="cmbPriceList">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div>
+                                <input id="hiddenId" value="0" type="hidden" />
+                                <input id="hiddenLoginId" value="0" type="hidden" />
+                                <input id="hiddenCode" value="" type="hidden" />
+                                <input id="hiddenCreationDate" type="hidden" />
+                            </div>
+                            <div class="kt-portlet__foot">
+                                <div class="kt-form__actions">
+                                    <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                    <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let vm = {
+                supplierId: 0
+            };
+
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            $("#hiddenId").val(@ViewBag.Id);
+
+            if (@ViewBag.Id > 0)
+                initControls();
+            else {
+                vm.supplierCode = "Test";
+                bindCountryList();
+                bindCurrencyList();
+                bindCreditDaysList();
+                bindSupplierGroupList();
+                bindSupplierTypeList();
+                bindPriceList();
+            }
+
+            $("#btnCancel").click(function () {
+                window.location = "@Url.Action("Index", "Suppliers")";
+            });
+
+            let todayFormatted = new Date().toLocaleDateString('en-GB'); 
+            $("#sEnterDate").val(todayFormatted);
+
+
+            function initControls() {
+                let supplierId = parseInt($("#hiddenId").val());
+
+                $("#dvCode").show();
+
+                $.ajax({
+                    url: apiUrl + "Procurement/Supplier/" + supplierId,
+                    method: "GET",
+                    success: function (result) {
+                        vm.supplierCode = result.data.supplierCode;
+                        vm.billingAddress = result.data.billingAddress;
+                        vm.shippingAddress = result.data.shippingAddress;
+                        vm.localAgent = result.data.localAgent;
+                        vm.taxRegistrationNo = result.data.taxRegistrationNo;
+                        vm.creditPeriodId = result.data.creditPeriodId;
+                        vm.payeeName = result.data.payeeName;
+                        vm.categoryEnum = result.data.categoryEnum;
+                        vm.countryId = result.data.countryId;
+                        vm.billingCurrencyId = result.data.billingCurrencyId;
+                        vm.deliveryModeEnum = result.data.deliveryModeEnum;
+                        vm.deliveryTermEnum = result.data.deliveryTermEnum;
+                        vm.creditLimit = result.data.creditLimit;
+                        vm.supplierGroupId = result.data.supplierGroupId;
+                        vm.supplierTypeId = result.data.supplierTypeId;
+                        vm.companyId = result.data.companyId;
+                        vm.priceListId = result.data.priceListId;
+                        vm.creationDate = result.data.creationDate;
+                        vm.createdUserId = result.data.createdUserId;
+
+                        $("#txtCode").val(result.data.supplierCode);
+                        $("#txtName").val(result.data.supplierName);
+                        $("#txtBillingAddress").val(result.data.billingAddress);
+                        $("#txtShippingAddress").val(result.data.shippingAddress);
+                        $("#txtLocalAgent").val(result.data.localAgent);
+                        $("#txtTaxRegistrationNo").val(result.data.taxRegistrationNo);
+                        $("#txtPayeeName").val(result.data.payeeName);
+                        $("#txtCode").attr("disabled", true);
+                        $("#txtCreditLimit").val(result.data.creditLimit);
+                        $("#cmbCategory").val(result.data.categoryEnum).trigger("change");
+                        $("#cmbDeliveryMode").val(result.data.deliveryModeEnum).trigger("change");
+                        $("#cmbDeliveryTerm").val(result.data.deliveryTermEnum).trigger("change");
+
+                        bindCountryList();
+                        bindCurrencyList();
+                        bindCreditDaysList();
+                        bindSupplierGroupList();
+                        bindSupplierTypeList();
+                        bindPriceList();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function bindPriceList() {
+                $.ajax({
+                    url: apiUrl + "Sales/PriceListHead/ShortList/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        console.log("pricelistHead details", result);
+                        $.each(result, function (index, item) {
+                            $("#cmbPriceList").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0) {
+                            $("#cmbPriceList").val(vm.priceListId).trigger("change");
+                        }
+                        else {
+                            $("#cmbPriceList").val("").change();
+                        }
+                    }
+                });
+            }
+
+            function bindCountryList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/9/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbCountry").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbCountry").val(vm.countryId).trigger("change");
+                    }
+                });
+            }
+
+            function bindCurrencyList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbCurrency").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbCurrency").val(vm.billingCurrencyId).trigger("change");
+                    }
+                });
+            }
+
+            function bindCreditDaysList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/7/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbCreditDays").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbCreditDays").val(vm.creditPeriodId).trigger("change");
+                    }
+                });
+            }
+
+            function bindSupplierGroupList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/2/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbSupplierGroup").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbSupplierGroup").val(vm.supplierGroupId).trigger("change");
+                    }
+                });
+            }
+
+            function bindSupplierTypeList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/3/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbSupplierType").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbSupplierType").val(vm.supplierTypeId).trigger("change");
+                    }
+                });
+            }
+
+            $("#btnSave").on("click", function () {
+                let supplierId = parseInt($("#hiddenId").val());
+                let supplierName = $("#sName").val();
+                let categoryEnum = parseInt($("#cmbCategory").val()) || 3;
+                let billingAddress = $("#sAdress").val();
+                let localAgent = $("#sContactPerson").val();
+                let taxRegistrationNo = $("#txtTaxRegistrationNo").val();
+                let deliveryModeEnum = parseInt($("#cmbDeliveryMode").val());
+                let deliveryTermEnum = parseInt($("#cmbDeliveryTerm").val());
+                let creditLimit = parseFloat($("#txtCreditLimit").val());
+                let payeeName = $("#txtPayeeName").val();
+                let priceListId = parseInt($("#cmbPriceList").val()) || null;
+                let shippingAddress = "saddress";
+                let billingCurrencyId = 1;
+                let countryId = 1;
+                let creditPeriodId = parseInt($("#sCredit").val());
+                let GpMargin = parseInt($("#sMargin").val());
+                let tempId = parseInt($("#sTelephone").val());
+                let supplierGroupId = 1;
+                let supplierTypeId = 1;
+                let vATNo = $("#sVat").val();
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+
+                if ((supplierName.length == 0)) {
+                    toastr.error("Please enter supplier description.");
+                    return;
+                }
+                if (isNaN(categoryEnum)) {
+                    toastr.error("Please select a category.");
+                    return;
+                }
+                if ((billingAddress.length == 0)) {
+                    toastr.error("Please enter billing address.");
+                    return;
+                }
+                if ((shippingAddress.length == 0)) {
+                    toastr.error("Please enter shipping address.");
+                    return;
+                }
+                if (isNaN(countryId)) {
+                    toastr.error("Please select a country of origin.");
+                    return;
+                }
+                if (isNaN(billingCurrencyId)) {
+                    toastr.error("Please select a billing currency.");
+                    return;
+                }
+                if (isNaN(creditPeriodId)) {
+                    toastr.error("Please select a credit Period.");
+                    return;
+                }
+                if (isNaN(supplierGroupId)) {
+                    toastr.error("Please select a supplier Group.");
+                    return;
+                }
+                if (isNaN(supplierTypeId)) {
+                    toastr.error("Please select a Supplier Type.");
+                    return;
+                }
+
+                vm.supplierId = supplierId;
+                vm.supplierName = supplierName;
+                vm.billingAddress = billingAddress;
+                vm.shippingAddress = shippingAddress;
+                vm.localAgent = localAgent;
+                vm.taxRegistrationNo = taxRegistrationNo;
+                vm.creditPeriodId = creditPeriodId;
+                vm.payeeName = payeeName;
+                vm.categoryEnum = categoryEnum;
+                vm.countryId = countryId;
+                vm.billingCurrencyId = billingCurrencyId;
+                vm.deliveryModeEnum = deliveryModeEnum;
+                vm.deliveryTermEnum = deliveryTermEnum;
+                vm.creditLimit = creditLimit;
+                vm.supplierGroupId = supplierGroupId;
+                vm.supplierTypeId = supplierTypeId;
+                vm.vATNo = vATNo;
+                vm.priceListId = priceListId;
+                vm.modifiedUserId = modifiedUserId;
+                vm.companyId = companyId;
+                vm.GpMargin = GpMargin;
+                vm.tempId = tempId;
+             
+
+                $.ajax({
+                    url: apiUrl + "Procurement/Supplier",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Supplier saved successfully.");
+                        $('#formModal').modal('hide');
+                        window.location = "@Url.Action("Index", "Suppliers")";
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.Location = "@Url.Action("Index", "Supplier")";
+
+                            }
+                        });
+                    }
+                });
+            });
+
+        });
+    </script>
+}

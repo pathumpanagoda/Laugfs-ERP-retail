@@ -1,0 +1,1024 @@
+﻿<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Quotations")' class="kt-subheader__breadcrumbs-link">
+                        Quotations
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!--begin::Accordion-->
+                <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+                    <div class="card">
+                        <div class="card-header" id="headingOne8">
+                            <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                                Quotation Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <polygon points="0 0 24 0 24 24 0 24" />
+                                        <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                        <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                            <div class="card-body">
+                                <form class="kt-form" id="form">
+                                    <div class="kt-portlet__body">
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <label>Document Number</label>
+                                                <input type="text" class="form-control form-control-sm" id="txtDocCode" disabled />
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label>Version Number</label>
+                                                <input type="text" class="form-control form-control-sm" id="txtVersionNo" disabled />
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label>Document Date </label> <span class="require">*</span>
+                                                <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <label for="cmbSupplier">Supplier </label> <span class="require">*</span>
+                                                <select id="cmbSupplier" class="form-control form-control-sm kt-select2">
+                                                    <option value="">Select an option</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="cmbCurrency">Currency </label> <span class="require">*</span>
+                                                <select id="cmbCurrency" class="form-control form-control-sm kt-select2">
+                                                    <option value="">Select an option</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="txtExchangeRate">Exchange Rate </label> <span class="require">*</span>
+                                                <input type="number" class="form-control form-control-sm" id="txtExchangeRate" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <label for="cmbPaymentTerm">Payment Term</label>
+                                                <select id="cmbPaymentTerm" class="form-control form-control-sm kt-select2">
+                                                    <option value="">Select an option</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="cmbBankDetails">Bank Details</label>
+                                                <select id="cmbBankDetails" class="form-control form-control-sm kt-select2">
+                                                    <option value="">Select an option</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="txtDescription">Description</label>
+                                                <textarea class="form-control form-control-sm" id="txtDescription"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <label for="txtSupplierAddress">Supplier Address</label>
+                                                <textarea class="form-control form-control-sm" id="txtSupplierAddress"></textarea>
+                                            </div>
+                                        </div>
+
+                                        <input id="hiddenCreationDate" type="hidden" />
+                                        <input id="hiddenCreatedUserId" value="0" type="hidden" />
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Accordion-->
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Quotations Line Details
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <div class="kt-portlet__body">
+                        <div id="linesContainer"></div>
+
+                        <div class="row">
+                            <div class="col-md-6"></div>
+                            <div class="col-md-6">
+                                <div class="form-group row mt-3">
+                                    <label class="col-md-4 col-form-label">Gross Value</label>
+                                    <div class="col-md-8">
+                                        <input type="text" id="txtGrossValue" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-4 col-form-label">Line Discount</label>
+                                    <div class="col-md-8">
+                                        <input type="text" id="txtLineDiscount" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-4 col-form-label">Doc Discount</label>
+                                    <div class="col-md-8">
+                                        <input type="number" id="txtDocDiscount" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-4 col-form-label">Net Value</label>
+                                    <div class="col-md-8">
+                                        <input type="text" id="txtNetValue" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-4 col-form-label">Tax Value</label>
+                                    <div class="col-md-8">
+                                        <input type="text" id="txtTaxValue" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-4 col-form-label">Final Value</label>
+                                    <div class="col-md-8">
+                                        <input type="text" id="txtFinalValue" class="form-control form-control-sm" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "Quotations")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--end:: Form-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+<!--begin::Modal-->
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                @*<h5 class="modal-title" id="detailModalLabel">Title</h5>*@
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row">
+                    <div class="col-md-6">
+                        <label>Supplier Code</label>
+                        <input type="text" class="form-control form-control-sm" id="txtSupplierCode" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Supplier Description</label>
+                        <input type="text" class="form-control form-control-sm" id="txtSupplierDescription" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-6">
+                        <label>Unit Price</label>
+                        <input type="text" class="form-control form-control-sm" id="txtUnitPrice" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Date</label>
+                        <input type="text" class="form-control form-control-sm" id="txtDate" readonly />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+        $(function () {
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const modifiedUserId = parseInt($("#hiddenUserId").val());
+            const quotationId = @ViewBag.SelectedQuotationId;
+            let readOnly = true;
+            let backDateEnabledUserIds = [ @ViewBag.BackDateEnabledUserIds];
+            let loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+
+            // #region Event Binding
+            $("#btnSave").on("click", function () {
+                saveQuotationHeaders();
+            });
+
+            $("#cmbCurrency").on("change", function() {
+                //If LKR
+                if ($(this).val() == 79) {
+                    $("#txtExchangeRate").val("1.00");
+                    $("#txtExchangeRate").attr("disabled", true);
+                } else {
+                    $("#txtExchangeRate").val("");
+                    $("#txtExchangeRate").attr("disabled", false);
+                }
+            });
+            // #endregion
+
+            let linesGrid = null;
+            let quotationLines;
+            let quotationHeader;
+            let isInitialLoad = true;
+            let isDocDiscDisable = false;
+            
+            getQuotationHeader();
+
+            $("#txtDocDiscount").blur(function () {
+                updateHeaderValues();
+            });
+
+            function initControls() {
+                readOnly = quotationHeader.statusEnum != 1;
+                $('#txtDocCode').val(quotationHeader.docNumber);
+                $('#hiddenCreationDate').val(quotationHeader.creationDate);
+                $('#hiddenCreatedUserId').val(quotationHeader.createdUserId);
+                $('#deDocDate').datepicker('update', getFormattedDate(quotationHeader.docDate));
+                $('#txtSupplierAddress').val(quotationHeader.supplierAddress);
+                $('#txtDescription').val(quotationHeader.remarks);
+                $('#txtVersionNo').val(quotationHeader.versionNo);
+                $('#txtDocDiscount').val(quotationHeader.docDiscValue ? quotationHeader.docDiscValue.toFixed(2) : '0.00');
+                $('#txtGrossValue').val(quotationHeader.grossValueTotal ? quotationHeader.grossValueTotal.toFixed(2) : '0.00');
+                $('#txtLineDiscount').val(quotationHeader.lineDiscTotal ? quotationHeader.lineDiscTotal.toFixed(2) : '0.00');
+                $('#txtNetValue').val(quotationHeader.netValue ? quotationHeader.netValue.toFixed(2) : '0.00');
+                $('#txtTaxValue').val(quotationHeader.taxValueTotal ? quotationHeader.taxValueTotal.toFixed(2) : '0.00');
+                $('#txtFinalValue').val(quotationHeader.finalValue ? quotationHeader.finalValue.toFixed(2) : quotationHeader.netValue > 0 ? (quotationHeader.netValue + quotationHeader.taxValueTotal).toFixed(2) : '0.00');
+
+
+                if (quotationHeader.paymentTermId)
+                    $('#cmbPaymentTerm').val(quotationHeader.paymentTermId).change();
+                if (quotationHeader.accountId)
+                    $('#cmbBankDetails').val(quotationHeader.accountId).change();
+
+                $('#txtPortOfShipment').val(quotationHeader.portOfShipment);
+
+                if (readOnly)
+                    $("#btnSave").hide();
+
+                if (quotationHeader.taxValueTotal > 0) {
+                    $("#txtDocDiscount").attr("disabled", true);
+                }
+            }
+
+            function bindDropDowns() {
+                bindSupplierList();
+                bindCurrencyList();
+                bindAccountList();
+                bindPaymentTermList();
+
+                if (!backDateEnabledUserIds.includes(modifiedUserId))
+                    $("#deDocDate").attr("disabled", true);
+                else
+                    $("#deDocDate").removeAttr("disabled", true);
+
+            }
+
+            function getQuotationHeader() {
+                $.ajax({
+                    url: apiUrl + `Procurement/Quotations/${quotationId}`,
+                    method: 'GET',
+                    success: function (data) {
+                        quotationHeader = data;
+
+                        if (isInitialLoad) {
+                            bindDropDowns();
+                            isInitialLoad = false;
+                        }
+
+                        initControls();
+                        bindData();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindData() {
+                $.ajax({
+                    url: apiUrl + `Procurement/QuotationLines/${quotationId}`,
+                    method: 'GET',
+                    success: function (data) {
+                        quotationLines = data;
+                        bindLinesGrid();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            };
+
+            function bindSupplierList() {
+                $.ajax({
+                    url: apiUrl + "Procurement/Supplier/ShortList/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbSupplier").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        $("#cmbSupplier").val(quotationHeader.supplierId).change();
+                    }
+                });
+            }
+
+            function bindCurrencyList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency/ShortList",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbCurrency").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        $("#cmbCurrency").val(quotationHeader.currencyId).change();
+
+                        if (quotationHeader.currencyId != 79)
+                            $('#txtExchangeRate').val(quotationHeader.exchangeRate);
+                    }
+                });
+            }
+
+            function bindAccountList() {
+                $.ajax({
+                    url: apiUrl + "Finance/Accounts/ShortList/" + defaultCompanyId + "/Type/1",
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbBankDetails").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbBankDetails").val(quotationHeader.accountId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindPaymentTermList() {
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/4/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbPaymentTerm").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        $("#cmbPaymentTerm").val(quotationHeader.paymentTermId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindLinesGrid() {
+
+                //console.log(quotationLines);
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: quotationLines,
+                    key: "quotationLineId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    wordWrapEnabled: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productCode",
+                            width: 60,
+                            fixed: true,
+                            fixedPosition: 'left'
+                        },
+                        {
+                            dataField: "productName",
+                            width: 200,
+                            fixed: true,
+                            fixedPosition: 'left'
+                        },
+                        {
+                            dataField: "referenceDocNumber",
+                            width: 100,
+                            fixed: true,
+                            fixedPosition: 'left'
+                        },
+                        {
+                            dataField: "targetRate",
+                            dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "price",
+                            format: "#,##0.00",
+                            width: 80,
+                            dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "grossValue",
+                            format: "#,##0.00",
+                            dataType: "string"
+                        },
+                        {
+                            dataField: "discountValue",
+                            format: "#,##0.00",
+                            dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxNumberBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) },
+                                    step: 0
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "netValue",
+                            format: "#,##0.00",
+                            dataType: "string"
+                        },
+                        {
+                            dataField: "taxGroupId",
+                            caption: "Tax Group",
+                            width: 120,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxSelectBox({
+                                    dataSource: new DevExpress.data.CustomStore({
+                                        loadMode: "raw",
+                                        key: "id",
+                                        load: function () {
+                                            return $.getJSON(apiUrl + "Finance/TaxGroups/ReceivableShortList/" + defaultCompanyId);
+                                        }
+                                    }),
+                                    valueExpr: "id",
+                                    displayExpr: "description",
+                                    readOnly: readOnly,
+                                    value: options.data.taxGroupId,
+                                    onValueChanged: function (e) {
+                                        saveQuotationData(options, e.component.option("value"));
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "taxValue",
+                            format: "#,##0.00",
+                            dataType: "string",
+                            cssClass : 'cell-top-padding'
+                        },
+                        {
+                            dataField: "expectedDeliveryDate",
+                            width: 130,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxDateBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onValueChanged: function (e) { saveQuotationData(options, e.component.option("value")) }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "deliveryDate",
+                            dataType: "string",
+                            width: 130,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxDateBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onValueChanged: function (e) { saveQuotationData(options, e.component.option("value")) }
+                                }).appendTo(container);
+                            }
+                        },
+                        //{
+                        //    dataField: "leadDays",
+                        //    caption: "Lead Time",
+                        //    dataType: "string",
+                        //    cellTemplate: function (container, options) {
+                        //        $("<div class='ml-2' />").dxNumberBox({
+                        //            value: options.value,
+                        //            onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) }
+                        //        }).appendTo(container);
+                        //    }
+                        //},
+                        {
+                            dataField: "warrantyPeriod",
+                            dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxTextBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "remarks",
+                            width: 200,
+                            dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2' />").dxTextBox({
+                                    value: options.value,
+                                    readOnly: readOnly,
+                                    onFocusOut: function (e) { saveQuotationData(options, e.component.option("value")) }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "quotationLineId",
+                            dataType: 'string',
+                            caption: "Action",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (!readOnly) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options);
+                                        }
+                                    }).appendTo(container);
+                                }
+
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-bars",
+                                    type: "normal",
+                                    hint: "Details",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    text: "",
+                                    onClick: function (e) {
+                                        bindLastPurchaseDetails(options.data.productId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    "export": {
+                        enabled: false,
+                        fileName: "QuotationLines",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+
+                function saveQuotationData(quotationData, fieldValue) {
+                    //console.log(quotationData, fieldValue);
+                    //return;
+                    let taxValue = 0;
+
+                    if (quotationData.column.dataField == 'targetRate') {
+                        if (fieldValue == quotationData.data.targetRate)
+                            return;
+
+                        quotationData.data.targetRate = fieldValue;
+                    }
+
+                    if (quotationData.column.dataField == 'expectedDeliveryDate') {
+                        if (fieldValue == quotationData.data.expectedDeliveryDate)
+                            return;
+
+                        quotationData.data.expectedDeliveryDate = getFormattedDate(fieldValue);
+                    }
+
+                    if (quotationData.column.dataField == 'warrantyPeriod') {
+                        if (fieldValue == quotationData.data.warrantyPeriod)
+                            return;
+
+                        quotationData.data.warrantyPeriod = fieldValue;
+                    }
+
+                    if (quotationData.column.dataField == 'remarks') {
+                        if (fieldValue == quotationData.data.remarks)
+                            return;
+
+                        quotationData.data.remarks = fieldValue;
+                    }
+
+                    if (quotationData.column.dataField == 'price') {
+                        if (fieldValue == quotationData.data.price)
+                            return;
+
+                        if (fieldValue < 0) {
+                            toastr.error('Not a valid price.');
+                            linesGrid.repaint();
+                            return;
+                        }
+
+                        quotationData.data.price = parseFloat(fieldValue);
+                    }
+
+                    if (quotationData.column.dataField == 'discountValue') {
+                        if (fieldValue == quotationData.data.discountValue)
+                            return;
+
+                        if (fieldValue < 0) {
+                            toastr.error('Not a valid discount value.');
+                            linesGrid.repaint();
+                            return;
+                        }
+
+                        quotationData.data.discountValue = parseFloat(fieldValue);
+                    }
+
+                    if (quotationData.column.dataField == 'deliveryDate') {
+                        if (fieldValue == quotationData.data.deliveryDate)
+                            return;
+
+                        quotationData.data.deliveryDate = getFormattedDate(fieldValue);
+                    }
+
+                    if (quotationData.column.dataField == 'taxGroupId') {
+                        if (fieldValue == quotationData.data.taxGroupId)
+                            return;
+
+                        quotationData.data.taxGroupId = parseInt(fieldValue);
+                        quotationData.data.taxValue = 0;
+                    }
+
+                    quotationData.data.modifiedUserId = modifiedUserId;
+
+                    let grossValue = quotationData.data.quantity * quotationData.data.price;
+                    let discountValue = quotationData.data.discountValue;
+
+                    let netValue = 0;
+                    if (discountValue) {
+                        netValue = grossValue - parseFloat(discountValue.toFixed(2));
+                        if (netValue < 0) {
+                            toastr.error('Not a valid discount.');
+                            quotationData.data.discountValue = 0;
+                            linesGrid.refresh();
+                            return;
+                        }
+                    }
+                    else {
+                        discountValue = 0;
+                        netValue = grossValue;
+                    }
+
+                    if (quotationData.data.taxGroupId > 0) {
+                        let model = {
+                            taxGroupId: quotationData.data.taxGroupId,
+                            SampleValue: netValue
+                        };
+
+                        $.ajax({
+                            url: apiUrl + "Finance/TaxGroups/Calculate",
+                            method: "POST",
+                            data: JSON.stringify(model),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                taxValue = parseFloat(result.toFixed(2));
+                                quotationData.data.taxValue = taxValue;
+                                quotationData.data.grossValue = grossValue;
+                                quotationData.data.discountValue = parseFloat(discountValue.toFixed(2));
+                                quotationData.data.netValue = netValue;
+                                linesGrid.refresh();
+                                updateHeaderValues();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                linesGrid.refresh();
+                            }
+                        });
+                    }
+                    else {
+                        quotationData.data.grossValue = grossValue;
+                        quotationData.data.discountValue = parseFloat(discountValue.toFixed(2));
+                        quotationData.data.netValue = netValue;
+                        quotationData.data.taxValue = 0;
+
+                        linesGrid.refresh();
+                        updateHeaderValues();
+                    }
+
+                    //$.ajax({
+                    //    url: apiUrl + 'Procurement/QuotationLines',
+                    //    method: 'POST',
+                    //    data: JSON.stringify(quotationData.data),
+                    //    contentType: "application/json; charset=utf-8",
+                    //    success: function () {
+                    //        toastr.success('Record saved successfully.');
+                    //        //bindData();
+                    //        getQuotationHeader();
+                    //    },
+                    //    error: function (jqXHR, textStatus, errorThrown) {
+                    //        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    //    }
+                    //});
+                }
+            }
+
+            function bindLastPurchaseDetails(productId) {
+                $.ajax({
+                    url: apiUrl + `Procurement/PurchaseOrderLines/LastPurchaseDetails/Product/${productId}`,
+                    method: "GET",
+                    success: function (result) {
+                        console.log(result);
+                        if (result) {
+                            $("#txtSupplierCode").val(result.supplierCode);
+                            $("#txtSupplierDescription").val(result.supplierName);
+                            $("#txtUnitPrice").val(result.price);
+                            $("#txtDate").val(getFormattedDate(result.submittedDate));
+                        }
+
+                        $("#detailModal").modal("show");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function removeLine(quotationLine) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The quotation line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        $.ajax({
+                            url: apiUrl + `Procurement/QuotationLines`,
+                            method: "DELETE",
+                            data: JSON.stringify(quotationLine.data),
+                            success: function () {
+                                toastr.success('Quotation line removed.');
+                                //bindData();
+                                getQuotationHeader();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            function updateHeaderValues() {
+                var grossValue = 0;
+                var lineDiscount = 0;
+                var docDiscount = parseFloat($("#txtDocDiscount").val());
+                var netValue = 0;
+                var taxValue = 0;
+                var finalValue = 0;
+
+                if (isNaN(docDiscount)) {
+                    docDiscount = 0;
+                    $("#txtDocDiscount").val("0.00");
+                }
+
+                quotationLines.forEach(function (s) {
+                    grossValue += s.grossValue;
+
+                    if(s.discountValue)
+                        lineDiscount += parseFloat(s.discountValue);
+
+                    if (s.taxGroupId > 0) {
+                        isDocDiscDisable = true;
+                        taxValue += s.taxValue;
+                    }
+                });
+
+                if (isDocDiscDisable) {
+                    $("#txtDocDiscount").attr("disabled", true);
+                }
+
+                if(quotationLines.length > 0)
+                    netValue = grossValue - lineDiscount - docDiscount;
+
+                if (netValue < 0) {
+                    toastr.error("Invalid discount value.");
+                    $("#txtDocDiscount").val("0.00");
+                    return;
+                }
+                finalValue = netValue + taxValue;
+
+                var formattedValue = grossValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtGrossValue").val(formattedValue);
+
+                var formattedValue = lineDiscount.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtLineDiscount").val(formattedValue);
+
+                var formattedValue = netValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtNetValue").val(formattedValue);
+
+                var formattedValue = taxValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtTaxValue").val(formattedValue);
+
+                var formattedValue = finalValue.toFixed(2).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+                $("#txtFinalValue").val(formattedValue);
+            }
+
+            // #region Save QuotationHeaders
+            function saveQuotationHeaders() {
+
+                if (!quotationLines.length) {
+                    toastr.error("There are no lines to save.");
+                    return;
+                }
+
+                let docDate = $("#deDocDate").val();
+                let exchangeRate = parseFloat($('#txtExchangeRate').val()) || 0;
+                let description = $('#txtDescription').val();
+                let supplierAddress = $('#txtSupplierAddress').val();
+                let paymentTermId = parseInt($('#cmbPaymentTerm').val());
+                let bankAccountId = parseInt($('#cmbBankDetails').val());
+                let supplierId = parseInt($('#cmbSupplier').val());
+                let currencyId = parseInt($('#cmbCurrency').val());
+                let docDiscValue = parseFloat($('#txtDocDiscount').val());
+
+                if (!docDate) {
+                    toastr.error('Please select a document date.');
+                    return;
+                }
+
+                if (isNaN(exchangeRate) || exchangeRate <= 0) {
+                    toastr.error('Invalid exchange rate.');
+                    return;
+                }
+
+                if (!supplierId) {
+                    toastr.error('Please select a supplier.');
+                    return;
+                }
+
+                if (!currencyId) {
+                    toastr.error('Please select a currency.');
+                    return;
+                }
+
+                if (isNaN(docDiscValue) || exchangeRate < 0) {
+                    toastr.error('Invalid document discount value.');
+                    return;
+                }
+                if (quotationLines.length == 0) {
+                    toastr.error('There are no lines to save.');
+                    return;
+                }
+
+                if (!paymentTermId)
+                    paymentTermId = null;
+                if (!bankAccountId)
+                    bankAccountId = null;
+
+                quotationHeader.docDate = docDate;
+                quotationHeader.modifiedUserId = modifiedUserId;
+                quotationHeader.exchangeRate = exchangeRate;
+                quotationHeader.supplierAddress = supplierAddress;
+                quotationHeader.remarks = description;
+                quotationHeader.paymentTermId = paymentTermId;
+                quotationHeader.accountId = bankAccountId;
+                quotationHeader.currencyId = currencyId;
+                quotationHeader.supplierId = supplierId;
+                quotationHeader.docDiscValue = docDiscValue;
+                quotationHeader.quotationLines = quotationLines;
+
+                quotationHeader.action = "update";
+
+                $.ajax({
+                    url: apiUrl + 'Procurement/Quotations',
+                    method: 'PUT',
+                    data: JSON.stringify(quotationHeader),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved.",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "Quotations")";
+                            }
+                        });
+
+                        //bindData();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+            // #endregion
+        });
+    </script>
+}

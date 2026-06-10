@@ -1,0 +1,478 @@
+﻿
+@{
+    ViewBag.Title = "Manual Production Plan";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Update Production Plan
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Select Sales Order Lines</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <div class="col-sm-12 col-md-7">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Production Plan</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <div id="scheduler"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let stOrderLineId = @ViewBag.SalesOrderLineId;
+            let orderLineIds = [];
+            let selectedLines = [];
+
+            //scheduler data
+            let machines = [];
+            let manipulatedSelectedLines = [];
+            let productionPlanLines = [];
+
+            orderLineIds = stOrderLineIds.split(",");
+
+            let scheduler = null;
+
+            //get machines
+            $.ajax({
+                url: apiUrl + "Manufacturing/Machines/" + defaultCompanyId + "?action=Active",
+                method: "GET",
+                success: function (result) {
+                    //console.log(result);
+
+                    machines = result;
+
+                    getProductionPlan();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Sales/SalesOrderLines/Selected/" + orderLineIds + "/company/" + defaultCompanyId,
+                key: "salesOrderLineId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "docNumber",
+                        caption: "Order Number",
+                        width: 80,
+                    },
+                    {
+                        dataField: "productCode",
+                        width: 80,
+                    },
+                    {
+                        dataField: "productName",
+                        width: 200,
+                    },
+                    {
+                        dataField: "quantity",
+                        format: "#,##0",
+                        width: 60,
+                    },
+                    {
+                        dataField: "allocatedQuantity",
+                        caption: "Alloc Qty",
+                        format: "#,##0",
+                        width: 60,
+                    },
+                    {
+                        dataField: "onHandQuantity",
+                        caption: "On Hand Qty",
+                        format: "#,##0",
+                        width: 70,
+                    }
+                ],
+                wordWrapEnabled: true,
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onSelectionChanged: function (info) {
+                    //console.log(info.selectedRowKeys);
+                    selectedLines = info.selectedRowKeys;
+                    manipulateSelectedLines();
+                }
+            }).dxDataGrid("instance");
+
+            function manipulateSelectedLines() {
+                manipulatedSelectedLines = [];
+
+                $.each(selectedLines, function (index, item) {
+
+                    manipulatedSelectedLines.push({
+                        id: item.salesOrderLineId,
+                        text: item.docNumber + "~" + item.productCode + "~" + item.productName,
+                        salesOrderLineId: item.salesOrderLineId,
+                        docNumber: item.docNumber,
+                        productCode: item.productCode,
+                        productName: item.productName,
+                        quantity: item.quantity
+                    });
+
+                    //for (let i = 1; i <= item.quantity; i++) {
+
+                    //}
+
+                });
+
+                //console.log(manipulatedSelectedLines);
+                bindScheduler();
+            }
+
+            function getProductionPlan() {
+                // predefined ranges
+                var start = moment().subtract(29, 'days');
+                var end = moment();
+
+                let startDateString = start.format("YYYY-MM-DD");
+                let endDateString = end.format("YYYY-MM-DD");
+
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines?companyId=" + defaultCompanyId + "&action=Active" + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                    method: "GET",
+                    success: function (result) {
+                        console.log(result);
+
+                        productionPlanLines = result;
+
+                        bindScheduler();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindScheduler() {
+                scheduler = $("#scheduler").dxScheduler({
+                    dataSource: productionPlanLines,
+                    views: ["timelineDay", "timelineWeek", "timelineMonth"],
+                    currentView: "timelineDay",
+                    currentDate: new Date(),
+                    firstDayOfWeek: 0,
+                    startDayHour: 0,
+                    endDayHour: 24,
+                    cellDuration: 60,
+                    height: 2500,
+                    editing: {
+                        allowAdding: true,
+                        allowDeleting: true,
+                        allowUpdating: true,
+                        allowResizing: false,
+                        allowDragging: true
+                    },
+                    groups: ["machineId"],
+                    resources: [
+                        //{
+                        //    fieldExpr: "salesOrderLineId",
+                        //    allowMultiple: true,
+                        //    dataSource: manipulatedSelectedLines,
+                        //    label: "Order Line",
+                        //    useColorAsDefault: true
+                        //},
+                        {
+                            fieldExpr: "machineId",
+                            allowMultiple: false,
+                            dataSource: machines,
+                            label: "Machine"
+                        }
+                    ],
+                    onAppointmentFormOpening: function (data) {
+                        console.log(data.appointmentData);
+                        var form = data.form,
+                            //movieInfo = getLineById(data.appointmentData.movieId) || {},
+                            startDate = data.appointmentData.startDate;
+
+                        form.option("items",
+                            [
+                                {
+                                    label: {
+                                        text: "Sales Order Line"
+                                    },
+                                    editorType: "dxDropDownBox",
+                                    dataField: "salesOrderLineId",
+                                    editorOptions: {
+                                        items: manipulatedSelectedLines,
+                                        displayExpr: "text",
+                                        valueExpr: "salesOrderLineId",
+                                        contentTemplate: function (e) {
+                                            //console.log(e.component.option("value"));
+                                            //var value = e.component.option("value"),
+
+                                            $dataGrid = $("<div>").dxDataGrid({
+                                                dataSource: e.component.option("items"),
+                                                columns: ["docNumber", "productName", "quantity"],
+                                                hoverStateEnabled: true,
+                                                paging: { enabled: true, pageSize: 10 },
+                                                filterRow: { visible: true },
+                                                scrolling: { mode: "infinite" },
+                                                selection: { mode: "single" },
+                                                //selectedRowKeys: [value],
+                                                height: "100%",
+                                                onSelectionChanged: function (selectedItems) {
+                                                    var keys = selectedItems.selectedRowKeys,
+                                                        hasSelection = keys.length;
+                                                    e.component.option("value", hasSelection ? keys[0].salesOrderLineId : null);
+
+                                                    form.getEditor("quantity").option("value", keys[0].quantity);
+                                                }
+                                            });
+
+                                            //dataGrid = $dataGrid.dxDataGrid("instance");
+
+                                            //e.component.on("valueChanged", function(args){
+                                            //    dataGrid.selectRows(args.value, false);
+                                            //});
+
+                                            return $dataGrid;
+                                        }
+                                    }
+                                },
+                                {
+                                    label: {
+                                        text: "Quantity"
+                                    },
+                                    name: "quantity",
+                                    dataField: "quantity",
+                                    editorType: "dxNumberBox"
+                                },
+                                {
+                                    dataField: "startDate",
+                                    editorType: "dxDateBox",
+                                    editorOptions: {
+                                        width: "100%",
+                                        type: "datetime",
+                                        //onValueChanged: function(args) {
+                                        //    startDate = args.value;
+                                        //    form.getEditor("endDate")
+                                        //        .option("value", new Date (startDate.getTime() +
+                                        //            60 * 1000 * movieInfo.duration));
+                                        //}
+                                    }
+                                }
+                            ]);
+                    },
+                    onAppointmentAdding: function (e) {
+                        //console.log(e);
+                        var startDate = moment(e.appointmentData.startDate);
+                        var model = {
+                            salesOrderLineId: e.appointmentData.salesOrderLineId,
+                            machineId: e.appointmentData.machineId,
+                            quantity: e.appointmentData.quantity,
+                            //this had to be done cause the time returned from scheduler was GMT time
+                            startDateString: startDate.format("YYYY-MM-DD HH:mm")
+                        };
+
+                        if (!model.salesOrderLineId) {
+                            toastr.error("Please select a sales order line.");
+                            e.cancel = true;
+                            return;
+                        }
+                        if (!model.quantity || model.quantity < 1) {
+                            toastr.error("Please enter a quantity.");
+                            e.cancel = true;
+                            return;
+                        }
+
+                        //console.log(model);
+                        saveProductionPlanLine(model);
+                    },
+                    onAppointmentAdded: function (e) {
+                        productionPlanLines.splice(productionPlanLines.length - 1);
+                        e.component.getDataSource().reload();
+                    },
+                    onAppointmentDblClick: function (e) {
+                        e.cancel = true;
+                    },
+                    onAppointmentDeleting: function (e) {
+                        deleteProductionPlanLine(e.appointmentData.productionPlanLineId);
+                    },
+                    onAppointmentUpdating: function (e) {
+                        console.log(e);
+
+                        var startDate = moment(e.newData.startDate);
+                        var model = {
+                            productionPlanLineId: e.newData.productionPlanLineId,
+                            machineId: e.newData.machineId,
+                            //this had to be done cause the time returned from scheduler was GMT time
+                            startDateString: startDate.format("YYYY-MM-DD HH:mm")
+                        };
+
+                        updateProductionPlanLine(model);
+                    },
+                    appointmentTemplate: function(model) { 
+                        var movieInfo = getMovieById(model.appointmentData.movieId) || {};
+
+                        return $("<div class='showtime-preview'>" + 
+                                    "<div>" + movieInfo.text + "</div>" +
+                                    "<div>Ticket Price: <strong>$" + model.appointmentData.price + "</strong>" +
+                                    "</div>" + 
+                                    "<div>" + Globalize.formatDate(model.appointmentData.startDate, { time: "short" }) +
+                                        " - " + Globalize.formatDate(model.appointmentData.endDate, { time: "short" }) +
+                                    "</div>" + 
+                                 "</div>"); 
+     
+                    },
+                }).dxScheduler("instance");
+            }
+
+            function saveProductionPlanLine(productionPlanLine) {
+                //console.log(productionPlanLine);
+
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines",
+                    method: "POST",
+                    data: JSON.stringify(productionPlanLine),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                        getProductionPlan();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function updateProductionPlanLine(productionPlanLine) {
+                //console.log(productionPlanLine);
+
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines",
+                    method: "PUT",
+                    data: JSON.stringify(productionPlanLine),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                        getProductionPlan();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function deleteProductionPlanLine(productionPlanLineId) {
+                $.ajax({
+                    url: apiUrl + "Sales/ProductionPlanLines/" + productionPlanLineId + "/User/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Production plan updated.");
+                        getProductionPlan();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function getLineById(id) {
+                return DevExpress.data.query(productionPlanLines)
+                    .filter("productionPlanLineId", id)
+                    .toArray()[0];
+            }
+        });
+    </script>
+}

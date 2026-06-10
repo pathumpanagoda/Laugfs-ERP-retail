@@ -1,0 +1,228 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>            
+        </div>
+
+        <div class="kt-portlet__body">
+            <div class="form-group row">
+                <div class="col-lg-4">
+                    <label for="cmbMould">Mould </label>
+                    <select class="form-control form-control-sm kt-select2" id="cmbMould">
+                        <option value="">Select an option</option>
+                    </select>
+                </div>              
+            </div>
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            var dataGrid = null;
+            let mouldId = 0;
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            bindMouldList();
+            bindDataGrid(0);
+
+            $("#cmbMould").on("change", function () {
+                mouldId = parseInt($("#cmbMould").val());
+
+                if (isNaN(mouldId))
+                    mouldId = 0;
+
+                bindDataGrid(mouldId);
+            });
+
+            function bindDataGrid(mouldId) {
+                dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Manufacturing/MouldProducts?companyId=" + companyId + "&mouldId=" + mouldId,
+                    key: "productId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productId",
+                        },
+                        {
+                            dataField: "productCode",
+                            sortOrder: "asc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "productName",
+                        },
+                        {
+                            dataField: "statusName",
+                            caption: "Status",
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (canDelete) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: options.data.statusName == "Assigned" ? "la la-remove" : "la la-check",
+                                        type: "normal",
+                                        hint: options.data.statusName == "Assigned" ? "Unassign" : "Assign",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            toggleActivation(options.data.productId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }],
+                    customizeColumns: function (columns) {
+                        columns[0].visible = false;
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Export",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function bindMouldList() {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Moulds/ShortList/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbMould").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function toggleActivation(id) {
+                mouldId = parseInt($("#cmbMould").val());
+
+                if (isNaN(mouldId))
+                    mouldId = 0;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/MouldProducts/mould/" + mouldId + "/product/" + id + "/loggedInUser/" + loggedInUserId,
+                    method: "POST",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+
+                    }
+                });
+            }
+        });
+    </script>
+}
+

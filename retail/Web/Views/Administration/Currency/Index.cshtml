@@ -1,0 +1,359 @@
+﻿
+@{
+    ViewBag.Title = "Currencies";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Administration
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Settings
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @*<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                            <i class="la la-plus"></i>
+                            New Record
+                        </button>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New currency</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenCreationDate" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtCode" class="form-control-label">Code</label>
+                        <input type="text" class="form-control form-control-sm" id="txtCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtName" class="form-control-label">Name</label>
+                        <input type="text" class="form-control form-control-sm" id="txtName">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtSymbol" class="form-control-label">Symbol</label>
+                        <input type="text" class="form-control form-control-sm" id="txtSymbol">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDescription" class="form-control-label">Description</label>
+                        <textarea class="form-control form-control-sm" id="txtDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtCurrencyRate" class="form-control-label">Currency Rate</label>
+                        <input type="number" class="form-control form-control-sm" id="txtCurrencyRate">
+                    </div>
+                    <div class="form-group">
+                        <label for="deCurrencyDate" class="form-control-label">Currency Date</label>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="deCurrencyDate">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+        
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Administration/Currency",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "currencyId",
+                    },
+                    {
+                        dataField: "currencyCode",
+                        caption: "Code"
+                    },
+                    {
+                        dataField: "currencyName",
+                        caption: "Name"
+                    },
+                    {
+                        dataField: "currencySymbol",
+                        width: 150,
+                        caption: "Symbol"
+                    },
+                    //{
+                    //    dataField: "currencyRate",
+                    //    dataType: "string",
+                    //    width: 150,
+                    //    customizeText: function (cellInfo) {
+
+                    //        return cellInfo.value ? cellInfo.value.toFixed(2) : null;
+                    //    }
+                    //},
+                    {
+                        dataField: "currencyDescription",
+                        visible: false
+                    },
+                    {
+                        dataField: "creationDate",
+                        visible: false
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 60,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            //if (options.value == null) {
+                            //    $("<div class='ml-2'/>").dxButton({
+                            //        icon: "la la-edit",
+                            //        type: "normal",
+                            //        hint: "Edit",
+                            //        elementAttr: {
+                            //            class: "btn btn-xs"
+                            //        },
+                            //        text: "",
+                            //        onClick: function (e) {
+                            //            $("#hiddenId").val(options.data.currencyId);
+                            //            $("#hiddenCreationDate").val(options.data.creationDate);
+                            //            $("#txtCode").val(options.data.currencyCode);
+                            //            $("#txtCode").attr("disabled", true);
+                            //            $("#txtName").val(options.data.currencyName);
+                            //            $("#txtSymbol").val(options.data.currencySymbol);
+                            //            $("#txtDescription").val(options.data.currencyDescription);
+                            //            $("#txtCurrencyRate").val(options.data.currencyRate);
+                            //            $('#deCurrencyDate').datepicker('update', options.data.currencyRateDate ?  getFormattedDate(options.data.currencyRateDate) : null);
+                            //            $("#formModalLabel").text("Edit currency");
+                            //            $('#formModal').modal('show');
+                            //        }
+                            //    }).appendTo(container);
+                            //}
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.currencyId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Currencies",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("currencyDescription", "visible", true); //show column needs to be exported
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("currencyDescription", "visible", false);
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency/" + id,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let currencyId = parseInt($("#hiddenId").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let currencyCode = $("#txtCode").val();
+                let currencyName = $("#txtName").val();
+                let currencySymbol = $("#txtSymbol").val();
+                let currencyDescription = $("#txtDescription").val();
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+                let currencyRate = parseFloat($("#txtCurrencyRate").val());
+                let currencyRateDate = $("#deCurrencyDate").val();
+
+                if (currencyCode == "") {
+                    toastr.error("Currency code cannot be empty.");
+                    return;
+                }
+                if (currencyName == "") {
+                    toastr.error("Currency name cannot be empty.");
+                    return;
+                }
+                if (currencySymbol == "") {
+                    toastr.error("Currency symbol cannot be empty.");
+                    return;
+                }
+                if (isNaN(currencyRate)) {
+                    toastr.error("Currency rate cannot be empty.");
+                    return;
+                }
+                if (currencyRate < 0) {
+                    toastr.error("Not a valid currency rate.");
+                    return;
+                }
+
+                let currency = {
+                    currencyId,
+                    currencyCode,
+                    currencyName,
+                    currencySymbol,
+                    currencyDescription,
+                    currencyRateDate,
+                    currencyRate,
+                    creationDate,
+                    modifiedUserId
+                };
+
+                saveCurrencyData(currency);
+            });
+
+            function saveCurrencyData(currency) {
+                $.ajax({
+                    url: apiUrl + "Administration/Currency",
+                    method: "POST",
+                    data: JSON.stringify(currency),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Currency saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#hiddenCreationDate").val(null);
+                $("#txtCode").val("");
+                $("#txtCode").attr("disabled", false);
+                $("#txtName").val("");
+                $("#txtSymbol").val("");
+                $("#txtDescription").val("");
+                $('#txtCurrencyRate').val("");
+                $('#deCurrencyDate').datepicker('update', null);
+                $("#formModalLabel").text("New Currency");
+            }
+        });
+    </script>
+}
+

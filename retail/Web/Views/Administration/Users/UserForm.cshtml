@@ -1,0 +1,1825 @@
+﻿﻿@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Users")' class="kt-subheader__breadcrumbs-link">
+                        Users
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                User Information
+                            </h3>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="userForm"
+                          @*enctype="multipart/form-data"
+                          onsubmit="AJAXSubmit(this);return false;"*@>
+                        <div class="kt-portlet__body">
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label>Title </label> <span class="require">*</span>
+                                    <select class="form-control  kt-select2 form-control-sm" id="cmbTitle" name="TitleId">
+                                        <option value="">Select an option</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>User Id </label> <span class="require">*</span>
+                                    <input type="text" id="txtCode" name="UserCode" class="form-control form-control-sm" maxlength="50">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label>Full Name </label> <span class="require">*</span>
+                                    <input type="text" id="txtFullName" name="Fullname" class="form-control form-control-sm" maxlength="100">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>Display Name </label> <span class="require">*</span>
+                                    <input type="text" id="txtDisplayName" name="DisplayName" class="form-control form-control-sm" maxlength="32">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label>Email Address </label>
+                                    <input type="email" id="txtEmailAddress" name="Email" class="form-control form-control-sm" maxlength="255">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>User Name </label> <span class="require">*</span>
+                                    <input type="text" id="txtUserName" name="Username" class="form-control form-control-sm" maxlength="50">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label>Password </label> <span class="require">*</span>
+                                    <input type="password" id="txtPassword" name="PasswordHash" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>ConfirmPassword </label> <span class="require">*</span>
+                                    <input type="password" id="txtConfirmPassword" class="form-control form-control-sm">
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    @*<label class="kt-checkbox kt-checkbox--solid kt-checkbox--brand">
+                                        <input type="checkbox" id="cbIsFilteredByDepartment"> Is Filer Forms By Department
+                                        <span></span>
+                                    </label>*@
+
+                                    @*<label>
+                                            Is Filer Forms By Department
+                                        </label>
+                                        <input type="checkbox" id="cbIsFilteredByDepartment" name="cbIsFilteredByDepartment" class="form-control form-control-sm" />*@
+                                </div>
+                            </div>
+                            @*<div class="form-group row">
+
+                                    <div class="col-lg-6">
+                                        <label>Signature </label>
+                                        <canvas id="signaturePad" width="600" height="250" style="border: 1px solid #ddd;display:block"></canvas>
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row">
+                                    <div class="col-lg-6">
+                                        <button id="btnClearSign" class="btn btn-outline-dark" type="button">Clear</button>
+                                    </div>
+                                </div>*@
+                            @*<div class="form-group row">
+                                <div class="col-lg-6">
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="signatureFile" name="signatureFile" accept=".gif,.jpg,.jpeg,.png">
+                                        <label class="custom-file-label" for="customFile">Choose Signature File</label>
+                                    </div>
+                                </div>
+                            </div>*@
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <img id="imgPreview" src="#" class="dz-image-preview" alt="preview" style="display:none" />
+                                </div>
+                            </div>
+                            <input id="hiddenId" name="UserId" value="0" type="hidden" />
+                            <input id="hiddenLoginId" name="LoginId" value="0" type="hidden" />
+                            <input id="hiddenCreationDate" name="CreationDate" type="hidden" />
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                @*<button type="submit" id="btnSubmit" class="btn btn-primary">Submit</button>*@
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="dvOpUnitMapping" style="display:none">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Company Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewCompanyMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="companyGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Department Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewDepartmentMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="departmentGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Division Mapping
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewDivisionMapping">
+                                        <i class="la la-plus"></i>
+                                        New Record
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <!--begin: Datatable -->
+                        <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="divisionGridContainer" class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end: Datatable -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::userCompanyModal-->
+<div class="modal fade" id="userCompanyModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel">Add Company Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenUserCompanyId" value="0" type="hidden" />
+                    @*<input id="hiddenCreationDate" type="hidden" />*@
+                    <div class="form-group">
+                        <label for="cmbCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDesignation" class="form-control-label">Role</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDesignation">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="v" class="form-control-label">Supervisors</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbSupervisors" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Default Company</label>
+                        <div class="kt-checkbox-list">
+                            <label class="kt-checkbox kt-checkbox--tick kt-checkbox--success">
+                                <input type="checkbox" id="cbIsDefault">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveCompanyMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::userDepartmentModal-->
+<div class="modal fade" id="userDepartmentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formDepartmentModalLabel">Add Department Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDeptCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDepartment" class="form-control-label">Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDepartment" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDefautlDepartment" class="form-control-label">Default Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDefautlDepartment">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveDepartmentMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::userDivisionModal-->
+<div class="modal fade" id="userDivisionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formDivisionModalLabel">Add Division Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="cmbDivCompany" class="form-control-label">Company</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivCompany">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDivDepartment" class="form-control-label">Department</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivDepartment">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDivision" class="form-control-label">Division</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDivision" multiple="multiple">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbDefautlDivision" class="form-control-label">Default Division</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDefautlDivision">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSaveDivisionMapping" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        async function AJAXSubmit (oFormElement) {
+                //var resultElement = oFormElement.elements.namedItem("result");
+                const formData = new FormData(oFormElement);
+
+                var url = apiUrl + "Administration/Users";
+                try {
+                    const response = await fetch(url, {
+                      method: 'POST',
+                      body: formData
+                    });
+
+                    if (response.ok) {
+                        toastr.success("sdsfs");
+                    }
+                    else {
+                        toastr.error(response.statusText);
+                    }
+                } catch (error) {
+                  console.error('Error:', error);
+            }
+        }
+
+        $(function () {
+            // Initialize Select2 for all kt-select2 elements
+            $('.kt-select2').select2({
+                width: '100%'
+            });
+
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            console.log("Default Company ID from hidden field:", $("#hiddenDefaultCompanyId").val());
+            console.log("Parsed Default Company ID:", defaultCompanyId);
+            
+            if (isNaN(defaultCompanyId)) {
+                console.error("Invalid defaultCompanyId value");
+                toastr.error("Company ID is not set correctly");
+                return;
+            }
+
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let canvas = document.getElementById("signaturePad");
+            //let signaturePad = new SignaturePad(canvas, {
+            //    // It's Necessary to use an opaque color when saving image as JPEG;
+            //    // this option can be omitted if only saving as PNG or SVG
+            //    backgroundColor: 'rgb(255, 255, 255)'
+            //});
+
+            let companyDataGrid = null;
+            let departmentDataGrid = null;
+            let divisionDataGrid = null;
+            let uploadedSignatureFile = null;
+            //let titleId = "";
+
+            $("#hiddenId").val(@ViewBag.SelectedUserId);
+
+            if (@ViewBag.SelectedUserId > 0)
+                initControls();
+            else {
+                bindTitleList("");
+                bindEmployeeList("");
+            }
+
+            $("#btnNewCompanyMapping").on("click", function () {
+                bindCompanyList();
+                $('#userCompanyModal').modal('show');
+            });
+
+            $("#btnNewDepartmentMapping").on("click", function () {
+                bindDeptCompanyList();
+                $('#userDepartmentModal').modal('show');
+            });
+
+            $("#btnNewDivisionMapping").on("click", function () {
+                bindDivCompanyList();
+                $('#userDivisionModal').modal('show');
+            });
+
+            $("#btnSave").click(function () {
+                //saveUserData();
+                saveFormData();
+            });
+
+            $("#btnCancel").click(function () {
+                window.location = "@Url.Action("Index", "Users")";
+            });
+
+            $("#cmbCompany").change(function () {
+                bindDesignationList();
+            });
+
+            $("#cmbDeptCompany").change(function () {
+                bindDepartmentList();
+            });
+
+            $("#cmbDivCompany").change(function () {
+                bindDivDepartmentList();
+            });
+
+            $("#cmbDivDepartment").change(function () {
+                bindDivisionList();
+            });
+
+            $("#cmbDesignation").change(function () {
+                bindSupervisorsList();
+            });
+
+            $("#signatureFile").change(function () {
+                readURL(this);
+            });
+
+            $("#btnClearSign").click(function () {
+                signaturePad.clear();
+            });
+
+            function readURL(input) {
+                if (input.files && input.files[0]) {
+                    let reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        $("#imgPreview").attr('src', e.target.result);
+                        $("#imgPreview").show();
+                    }
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+
+            function initControls() {
+                let id = parseInt($("#hiddenId").val());
+
+                $.ajax({
+                    url: apiUrl + "Administration/Users/Single/" + id,
+                    method: "GET",
+                    success: function (result) {
+                        let data = result.data;
+
+                        $("#txtCode").val(data.userCode);
+                        $("#txtFullName").val(data.fullname);
+                        $("#txtDisplayName").val(data.displayName);
+                        $("#txtEmailAddress").val(data.email);
+                        $("#txtUserName").val(data.login.username);
+                        $("#hiddenLoginId").val(data.login.loginId);
+                        $("#hiddenCreationDate").val(data.creationDate);
+
+                        $("#cbIsFilteredByDepartment").prop('checked', data.isFilteredByDepartment);
+
+                        $("#txtCode").attr("disabled", true)
+                        $("#txtUserName").attr("disabled", true)
+
+                        bindTitleList(data.titleId);
+                        bindEmployeeList(data.employeeId);
+
+                        //$("#dvOpUnitMapping").show();
+                        bindCompanyGrid();
+                        bindDepartmentGrid();
+                        bindDivisionsGrid();
+                        uploadedSignatureFile = data.signature;
+
+                        if (uploadedSignatureFile && uploadedSignatureFile.length) {
+                            $("#imgPreview").attr("src", `data:image/png;base64,${uploadedSignatureFile}`);
+                            $("#imgPreview").show();
+                            //signaturePad.fromDataURL(`data:image/png;base64,${uploadedSignatureFile}`);
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function bindTitleList(titleId) {
+                console.log("Calling API with defaultCompanyId:", defaultCompanyId);
+                console.log("API URL:", apiUrl + "Common/SupportData/ShortList/1/Company/" + defaultCompanyId);
+                
+                $.ajax({
+                    url: apiUrl + "Common/SupportData/ShortList/1/Company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        console.log("API Response:", result);
+                        
+                        // Clear existing options
+                        $("#cmbTitle").empty();
+                        
+                        // Add default option
+                        $("#cmbTitle").append(
+                            $("<option></option>").val("").html("Select an option")
+                        );
+                        
+                        // Check if result is valid
+                        if (!result || !Array.isArray(result)) {
+                            console.error("Invalid response format:", result);
+                            toastr.error("Invalid response format from server");
+                            return;
+                        }
+                        
+                        // Add options from response
+                        $.each(result, function (index, item) {
+                            if (item && item.id && item.description) {
+                                $("#cmbTitle").append(
+                                    $("<option></option>").val(item.id).html(item.description)
+                                );
+                            } else {
+                                console.warn("Invalid item in response:", item);
+                            }
+                        });
+
+                        // Set selected value if provided
+                        if (titleId) {
+                            $("#cmbTitle").val(titleId).trigger("change");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.error("Error loading titles:", {
+                            status: jqXHR.status,
+                            statusText: jqXHR.statusText,
+                            responseText: jqXHR.responseText,
+                            error: errorThrown
+                        });
+                        toastr.error("Failed to load titles: " + (jqXHR.responseText || errorThrown));
+                    }
+                });
+            }
+
+            function bindEmployeeList(employeeId) {
+                //let id = parseInt($("#hiddenId").val());
+
+                //$.ajax({
+                //    url: apiUrl + "HR/Employees/User/" + id,
+                //    method: "GET",
+                //    success: function (result) {
+                //        $.each(result, function (index, item) {
+                //            $("#cmbEmployee").append(
+                //                $("<option></option>").val(item.id).html(item.description)
+                //            );
+                //        });
+
+                //        $("#cmbEmployee").val(employeeId).trigger("change");
+                //    },
+                //    error: function (jqXHR, textStatus, errorThrown) {
+                //        toastr.error(jqXHR.responseText);
+                //    }
+                //});
+            }
+
+            function saveUserData() {
+                let userId = parseInt($("#hiddenId").val());
+                let loginId = parseInt($("#hiddenLoginId").val());
+                let titleId = parseInt($("#cmbTitle").val());
+                let userCode = $("#txtCode").val();
+                let fullName = $("#txtFullName").val();
+                let displayName = $("#txtDisplayName").val();
+                //let employeeId = parseInt($("#cmbEmployee").val());
+                let email = $("#txtEmailAddress").val();
+                let username = $("#txtUserName").val();
+                let passwordHash = $("#txtPassword").val();
+                let confirmPassword = $("#txtConfirmPassword").val();
+                let isFilteredByDepartment = $("#cbIsFilteredByDepartment").val();
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let modifiedUserId = loggedInUserId;
+
+                if (isNaN(titleId)) {
+                    toastr.error("Please select a title.");
+                    return;
+                }
+                if (userCode == "") {
+                    toastr.error("Please enter a code.");
+                    return;
+                }
+                if (fullName == "") {
+                    toastr.error("Please enter a full name.");
+                    return;
+                }
+                if (displayName == "") {
+                    toastr.error("Please enter a display name.");
+                    return;
+                }
+                //if (isNaN(employeeId)) {
+                //    toastr.error("Please select an employee.");
+                //    return;
+                //}
+
+                if (userId == 0) {
+                    if (username == "") {
+                        toastr.error("Please enter a username.");
+                        return;
+                    }
+                    if (passwordHash == "") {
+                        toastr.error("Please enter a password.");
+                        return;
+                    }
+                    if (confirmPassword == "") {
+                        toastr.error("Please confirm the password.");
+                        return;
+                    }
+                }
+                if (passwordHash != confirmPassword) {
+                    toastr.error("Please confirm the password.");
+                    return;
+                }
+
+                let model = {
+                    userId,
+                    titleId,
+                    //employeeId,
+                    userCode,
+                    fullName,
+                    displayName,
+                    email,
+                    isFilteredByDepartment,
+                    modifiedUserId,
+                    creationDate,
+
+                    login: {
+                        loginId,
+                        username,
+                        passwordHash
+                    }
+                };
+
+                $.ajax({
+                    url: apiUrl + "Administration/Users",
+                    method: "POST",
+                    data: JSON.stringify(model),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "User successfully added",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                let userId = parseInt($("#hiddenId").val());
+
+                                if (userId == 0)
+                                    window.location = "@Url.Action("OperationalUnitMapping", "Users")/" + result.userId;
+                                else
+                                    window.location = "@Url.Action("Index", "Users")";
+
+                                @*if (userId == 0) {
+                                    $("#hiddenId").val(result.userId);
+                                    $("#hiddenLoginId").val(result.login.loginId);
+
+                                    //$("#dvOpUnitMapping").show();
+                                    bindCompanyGrid();
+                                    bindDepartmentGrid();
+                                    bindDivisionsGrid();
+                                }
+                                else
+                                    window.location = "@Url.Action("Index", "Users")";*@
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function saveFormData() {
+                let userId = parseInt($("#hiddenId").val());
+                let loginId = parseInt($("#hiddenLoginId").val());
+                let titleId = parseInt($("#cmbTitle").val());
+                let userCode = $("#txtCode").val();
+                let fullName = $("#txtFullName").val();
+                let displayName = $("#txtDisplayName").val();
+                let email = $("#txtEmailAddress").val();
+                let username = $("#txtUserName").val();
+                let passwordHash = $("#txtPassword").val();
+                let confirmPassword = $("#txtConfirmPassword").val();
+                let creationDate = $("#hiddenCreationDate").val() || getCurrentDate();
+                let modifiedUserId = loggedInUserId;
+                let isFilteredByDepartment = $('#cbIsFilteredByDepartment').is(":checked");
+
+                if (isNaN(titleId)) {
+                    toastr.error("Please select a title.");
+                    return;
+                }
+                if (userCode == "") {
+                    toastr.error("Please enter a code.");
+                    return;
+                }
+                if (fullName == "") {
+                    toastr.error("Please enter a full name.");
+                    return;
+                }
+                if (displayName == "") {
+                    toastr.error("Please enter a display name.");
+                    return;
+                }
+
+                if (userId == 0) {
+                    if (username == "") {
+                        toastr.error("Please enter a username.");
+                        return;
+                    }
+                    if (passwordHash == "") {
+                        toastr.error("Please enter a password.");
+                        return;
+                    }
+                    if (confirmPassword == "") {
+                        toastr.error("Please confirm the password.");
+                        return;
+                    }
+                }
+                if (passwordHash != confirmPassword) {
+                    toastr.error("Please confirm the password.");
+                    return;
+                }
+
+                let formData = new FormData();
+
+                formData.append("UserId", userId);
+                formData.append("TitleId", titleId);
+                formData.append("UserCode", userCode);
+                formData.append("FullName", fullName);
+                formData.append("DisplayName", displayName);
+                formData.append("Email", email);
+                formData.append("DefaultCompanyId", defaultCompanyId);
+                formData.append("PasswordHash", passwordHash);
+                formData.append("ModifiedUserId", modifiedUserId);
+                formData.append("CreationDate", creationDate);
+                formData.append("Login.LoginId", loginId);
+                formData.append("Login.Username", username);
+                formData.append("Login.PasswordHash", passwordHash);
+                formData.append("IsFilteredByDepartment", isFilteredByDepartment);
+
+                $.ajax({
+                    url: apiUrl + "Administration/Users",
+                    method: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                let userId = parseInt($("#hiddenId").val());
+
+                                if (userId == 0)
+                                    window.location = "@Url.Action("OperationalUnitMapping", "Users")/" + result.userId;
+                                else
+                                    window.location = "@Url.Action("Index", "Users")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+                    }
+                });
+            }
+
+            function validateEmail(email) {
+                var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+                return emailReg.test(String(email).toLowerCase());
+}
+
+            function b64toBlob(b64Data, contentType, sliceSize) {
+                contentType = contentType || '';
+                sliceSize = sliceSize || 512;
+
+                var byteCharacters = atob(b64Data);
+                var byteArrays = [];
+
+                for (var offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+                    var slice = byteCharacters.slice(offset, offset + sliceSize);
+
+                    var byteNumbers = new Array(slice.length);
+                    for (var i = 0; i < slice.length; i++) {
+                        byteNumbers[i] = slice.charCodeAt(i);
+                    }
+
+                    var byteArray = new Uint8Array(byteNumbers);
+
+                    byteArrays.push(byteArray);
+                }
+
+                var blob = new Blob(byteArrays, { type: contentType });
+                return blob;
+            }
+
+            function dataURLToBlob(dataURL) {
+                var parts = dataURL.split(';base64,');
+                var contentType = parts[0].split(":")[1];
+                var raw = window.atob(parts[1]);
+                var rawLength = raw.length;
+                var uInt8Array = new Uint8Array(rawLength);
+
+                for (var i = 0; i < rawLength; ++i) {
+                    uInt8Array[i] = raw.charCodeAt(i);
+                }
+
+                return new Blob([uInt8Array], { type: contentType });
+            }
+
+            //company mapping modal methods
+            function bindCompanyList() {
+                let userId = parseInt($("#hiddenId").val());
+
+                $("#cmbCompany").empty();
+                $("#cmbCompany").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/Companies/ShortList/User/" + userId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbCompany").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDesignationList() {
+                let companyId = parseInt($("#cmbCompany").val());
+
+                $("#cmbDesignation").empty();
+                $("#cmbDesignation").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(companyId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Designations/ShortList/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDesignation").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindSupervisorsList() {
+                let designationId = parseInt($("#cmbDesignation").val());
+
+                $("#cmbSupervisors").empty();
+                $("#cmbSupervisors").append(
+                    $("<option></option>").val("").html("Select options")
+                );
+
+                if (isNaN(designationId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Users/ParentShortList/designation/" + designationId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbSupervisors").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindCompanyGrid() {
+                let userId = parseInt($("#hiddenId").val());
+
+                companyDataGrid = $("#companyGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Administration/UserCompanies/assigned/user/" + userId,
+                    key: "userCompanyId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "comapnyName",
+                            caption: "Company Name"
+                        },
+                        {
+                            dataField: "designationName",
+                            caption: "Designation Name"
+                        },
+                        {
+                            dataField: "isDefault",
+                            caption: "Default",
+                            cellTemplate: function (container, options) {
+                                $("<div>").dxCheckBox({
+                                    value: options.data.isDefault,
+                                    onValueChanged: function (e) {
+                                        toggleDefaultCompany(options.data.userCompanyId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                @*if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            //window.location = "@Url.Action("Edit", "Users")/" + options.data.userId;
+                                        }
+                                    }).appendTo(container);
+                                }*@
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleCompanyActivation(options.data.userCompanyId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    "export": {
+                        enabled: true,
+                        fileName: "User_companies",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            $("#btnSaveCompanyMapping").on("click", function () {
+                let userId = parseInt($("#hiddenId").val());
+                let userCompanyId = parseInt($("#hiddenUserCompanyId").val());
+                let companyId = parseInt($("#cmbCompany").val());
+                let designationId = parseInt($("#cmbDesignation").val());
+                let isDefault = $("#cbIsDefault").is(":checked");
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+                let creationDate = $("#hiddenCreationDate").val() || null;
+                let supervisorIds = $("#cmbSupervisors").val();
+
+                if (isNaN(companyId)) {
+                    toastr.error("Please select a company.");
+                    return;
+                }
+                if (isNaN(designationId)) {
+                    toastr.error("Please select a designation.");
+                    return;
+                }
+
+                let model = {
+                    userCompanyId,
+                    userId,
+                    companyId,
+                    designationId,
+                    isDefault,
+                    creationDate,
+                    modifiedUserId
+                };
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserCompanies",
+                    method: "POST",
+                    data: JSON.stringify(model),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        if (supervisorIds.length > 0)
+                            saveSupervisorMapping();
+                        else {
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Record saved!",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-secondary",
+                                "onClose": function (e) {
+                                    companyDataGrid.refresh();
+                                    clearCompanyFields();
+                                    $('#userCompanyModal').modal('hide');
+                                }
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+
+                            }
+                        });
+                    }
+                });
+            });
+
+            function saveSupervisorMapping() {
+                let userId = parseInt($("#hiddenId").val());
+                let companyId = parseInt($("#cmbCompany").val());
+                let supervisorIds = $("#cmbSupervisors").val();
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                let userSupervisors = [];
+                for (let i = 0; i < supervisorIds.length; i++) {
+                    let supervisorId = parseInt(supervisorIds[i]);
+
+                    let userSupervisor = {
+                        userId,
+                        companyId,
+                        supervisorId,
+                        modifiedUserId
+                    }
+
+                    userSupervisors.push(userSupervisor);
+                }
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserSupervisors",
+                    method: "POST",
+                    data: JSON.stringify(userSupervisors),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                companyDataGrid.refresh();
+                                clearCompanyFields();
+                                $('#userCompanyModal').modal('hide');
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+
+                            }
+                        });
+                    }
+                });
+            }
+
+            function toggleDefaultCompany(userCompanyId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserCompanies/" + userCompanyId,
+                    method: "PUT",
+                    success: function () {
+                        toastr.success("Default status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        companyDataGrid.refresh();
+                    }
+                });
+            }
+
+            function toggleCompanyActivation(userCompanyId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserCompanies/" + userCompanyId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        companyDataGrid.refresh();
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val("0");
+                $("#cmbTitle").val("").trigger("change");
+                $("#txtCode").val("");
+                $("#txtFullName").val("");
+                $("#txtDisplayName").val("");
+                $("#txtEmailAddress").val("");
+                $("#txtUserName").val("");
+                $("#txtPassword").val("");
+                $("#txtConfirmPassword").val("");
+            }
+
+            function clearCompanyFields() {
+                $("#hiddenUserCompanyId").val("0");
+                $("#cmbCompany").val("").trigger("change");
+                $("#cmbDesignation").val("").trigger("change");
+                $("#cmbSupervisors").val("").trigger("change");
+                $("#cbIsDefault").prop('checked', false);
+            }
+
+
+            //department mapping modal methods
+            function bindDeptCompanyList() {
+                let userId = parseInt($("#hiddenId").val());
+
+                $("#cmbDeptCompany").empty();
+                $("#cmbDeptCompany").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserCompanies/ShortList/User/" + userId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDeptCompany").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDepartmentList() {
+                let userId = parseInt($("#hiddenId").val());
+                let companyId = parseInt($("#cmbDeptCompany").val());
+
+                $("#cmbDepartment").empty();
+                $("#cmbDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $("#cmbDefautlDepartment").empty();
+                $("#cmbDefautlDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(companyId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Departments/ShortList/User/" + userId + "/company/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+
+                            $("#cmbDefautlDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDepartmentGrid() {
+                let userId = parseInt($("#hiddenId").val());
+
+                departmentDataGrid = $("#departmentGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Administration/UserDepartments/Assigned/user/" + userId,
+                    key: "userDepartmentId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "companyName",
+                            caption: "Company Name"
+                        },
+                        {
+                            dataField: "departmentName",
+                            caption: "Department Name"
+                        },
+                        {
+                            dataField: "isDefault",
+                            caption: "Default",
+                            cellTemplate: function (container, options) {
+                                $("<div>").dxCheckBox({
+                                    value: options.data.isDefault,
+                                    onValueChanged: function (e) {
+                                        toggleDefaultDepartment(options.data.userDepartmentId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                @*if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            //window.location = "@Url.Action("Edit", "Users")/" + options.data.userId;
+                                        }
+                                    }).appendTo(container);
+                                }*@
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleDepartmentActivation(options.data.userDepartmentId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    "export": {
+                        enabled: true,
+                        fileName: "User_departments",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            $("#btnSaveDepartmentMapping").on("click", function () {
+                let userId = parseInt($("#hiddenId").val());
+                let companyId = parseInt($("#cmbDeptCompany").val());
+                let departmentIds = $("#cmbDepartment").val();
+                let defaultDepartmentId = parseInt($("#cmbDepartment").val());
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                if (isNaN(companyId)) {
+                    toastr.error("Please select a company.");
+                    return;
+                }
+                if (departmentIds.length == 0) {
+                    toastr.error("Please select departments.");
+                    return;
+                }
+                if (isNaN(defaultDepartmentId)) {
+                    defaultDepartmentId = 0;
+                }
+                let userDepartments = [];
+                for (let i = 0; i < departmentIds.length; i++) {
+                    let departmentId = parseInt(departmentIds[i]);
+
+                    let isDefault = (departmentId == defaultDepartmentId);
+
+                    let userDepartment = {
+                        userId,
+                        companyId,
+                        departmentId,
+                        isDefault,
+                        modifiedUserId
+                    }
+
+                    userDepartments.push(userDepartment);
+                }
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserDepartments",
+                    method: "POST",
+                    data: JSON.stringify(userDepartments),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                departmentDataGrid.refresh();
+                                $('#userDepartmentModal').modal('hide');
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+
+                            }
+                        });
+                    }
+                });
+            });
+
+            function toggleDefaultDepartment(userDepartmentId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserDepartments/" + userDepartmentId,
+                    method: "PUT",
+                    success: function () {
+                        toastr.success("Default status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        departmentDataGrid.refresh();
+                    }
+                });
+            }
+
+            function toggleDepartmentActivation(userDepartmentId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserDepartments/" + userDepartmentId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        departmentDataGrid.refresh();
+                    }
+                });
+            }
+
+            //division mapping methods
+            function bindDivCompanyList() {
+                let userId = parseInt($("#hiddenId").val());
+
+                $("#cmbDivCompany").empty();
+                $("#cmbDivCompany").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserCompanies/ShortList/User/" + userId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDivCompany").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDivDepartmentList() {
+                let userId = parseInt($("#hiddenId").val());
+                let companyId = parseInt($("#cmbDivCompany").val());
+
+                $("#cmbDivDepartment").empty();
+                $("#cmbDivDepartment").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(companyId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserDepartments/ShortList/User/" + userId + "/company/" + companyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDivDepartment").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDivisionList() {
+                let userId = parseInt($("#hiddenId").val());
+                let departmentId = parseInt($("#cmbDivDepartment").val());
+
+                $("#cmbDivision").empty();
+                $("#cmbDivision").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $("#cmbDefautlDivision").empty();
+                $("#cmbDefautlDivision").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(departmentId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/Divisions/ShortList/User/" + userId + "/department/" + departmentId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDivision").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+
+                            $("#cmbDefautlDivision").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindDivisionsGrid() {
+                let userId = parseInt($("#hiddenId").val());
+
+                divisionDataGrid = $("#divisionGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Administration/UserDivisions/Assigned/user/" + userId,
+                    key: "userDivisionId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "companyName",
+                            caption: "Company Name"
+                        },
+                        {
+                            dataField: "departmentName",
+                            caption: "Department Name"
+                        },
+                        {
+                            dataField: "divisionName",
+                            caption: "Division Name"
+                        },
+                        {
+                            dataField: "isDefault",
+                            caption: "Default",
+                            cellTemplate: function (container, options) {
+                                $("<div>").dxCheckBox({
+                                    value: options.data.isDefault,
+                                    onValueChanged: function (e) {
+                                        toggleDefaultDivision(options.data.userDivisionId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                @*if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            //window.location = "@Url.Action("Edit", "Users")/" + options.data.userId;
+                                        }
+                                    }).appendTo(container);
+                                }*@
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleDivisionActivation(options.data.userDivisionId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    "export": {
+                        enabled: true,
+                        fileName: "User_divisions",
+                        allowExportSelectedData: false
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            $("#btnSaveDivisionMapping").on("click", function () {
+                let userId = parseInt($("#hiddenId").val());
+                let departmentId = parseInt($("#cmbDivDepartment").val());
+                let divisionIds = $("#cmbDivision").val();
+                let defaultDivisionId = parseInt($("#cmbDefautlDivision").val());
+                let modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                if (isNaN(departmentId)) {
+                    toastr.error("Please select a department.");
+                    return;
+                }
+                if (divisionIds.length == 0) {
+                    toastr.error("Please select divisions.");
+                    return;
+                }
+                if (isNaN(defaultDivisionId)) {
+                    defaultDivisionId = 0;
+                }
+                let userDivisions = [];
+                for (let i = 0; i < divisionIds.length; i++) {
+                    let divisionId = parseInt(divisionIds[i]);
+
+                    let isDefault = (divisionId == defaultDivisionId);
+
+                    let userDivision = {
+                        userId,
+                        departmentId,
+                        divisionId,
+                        isDefault,
+                        modifiedUserId
+                    }
+
+                    userDivisions.push(userDivision);
+                }
+
+                $.ajax({
+                    url: apiUrl + "Administration/UserDivisions",
+                    method: "POST",
+                    data: JSON.stringify(userDivisions),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                divisionDataGrid.refresh();
+                                $('#userDivisionModal').modal('hide');
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+
+                            }
+                        });
+                    }
+                });
+            });
+
+            function toggleDefaultDivision(userDivisionId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserDivisions/" + userDivisionId,
+                    method: "PUT",
+                    success: function () {
+                        toastr.success("Default status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        divisionDataGrid.refresh();
+                    }
+                });
+            }
+
+            function toggleDivisionActivation(userDivisionId) {
+                $.ajax({
+                    url: apiUrl + "Administration/UserDivisions/" + userDivisionId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        divisionDataGrid.refresh();
+                    }
+                });
+            }
+
+        });
+    </script>
+}

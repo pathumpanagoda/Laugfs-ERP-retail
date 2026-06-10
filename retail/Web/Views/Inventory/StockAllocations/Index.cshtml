@@ -1,0 +1,301 @@
+﻿
+@{
+    ViewBag.Title = "Stock Allocation Manager";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                    <i class="kt-font-brand flaticon2-line-chart"></i>
+                </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Allocate Warehouse Stock For Transactions
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Select Txn Lines</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__foot">
+                <div class="kt-form__actions">
+                    <button type="button" id="btnDeallocate" class="btn btn-warning">Deallocate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+
+            let selectedLines = [];
+            let selectedSalesOrderLineIds = "";
+
+            $("#btnDeallocate").click(function () {
+                deallocateStock();
+            });
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/StockAllocations/TxnLines/" + defaultCompanyId,
+                key: "txnLineId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "docNumber",
+                        caption: "Txn Number",
+                        width: 100,
+                        sortOrder: "asc",
+                        sortIndex: 2
+                    },
+                    {
+                        dataField: "docTypeName",
+                        caption: "Transaction Type",
+                        width: 100,
+                    },
+                    {
+                        dataField: "docDate",
+                        caption: "Document Date",
+                        width: 100,
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                        sortOrder: "desc",
+                        sortIndex: 1
+                    },
+                    {
+                        dataField: "productCode",
+                        width: 100,
+                    },
+                    {
+                        dataField: "productName",
+                        width: 200,
+                    },
+                    {
+                        dataField: "warehouseName",
+                        width: 200,
+                    },
+                    {
+                        dataField: "quantity",
+                        format: "#,##0",
+                        width: 60,
+                    },
+                    {
+                        dataField: "allocatedQuantity",
+                        caption: "Txn Alloc Qty",
+                        format: "#,##0",
+                        width: 60,
+                    },
+                    {
+                        dataField: "onHandQuantity",
+                        caption: "On Hand Qty",
+                        format: "#,##0",
+                        width: 70,
+                    },
+                    {
+                        dataField: "totalAllocatedQuantity",
+                        format: "#,##0",
+                        width: 120,
+                    },
+                    {
+                        dataField: "txnLineId",
+                        caption: "Allocate",
+                        width: 70,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (canUpdate) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-check",
+                                    stylingMode: "contained",
+                                    type: "success",
+                                    hint: "Allocate Stock",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        allocateStock(options.data);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }
+                ],
+                wordWrapEnabled: true,
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "TxnLineStockAllocations",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onSelectionChanged: function (info) {
+                    console.log(info.selectedRowKeys);
+                    //console.log(selectedLines);
+                    selectedLines = info.selectedRowKeys;
+                }
+            }).dxDataGrid("instance");
+
+            function allocateStock(txnLine) {
+                let stockAllocation = {
+                    companyId: defaultCompanyId,
+                    txnLineId: txnLine.txnLineId,
+                    docTypeEnum: txnLine.docTypeEnum,
+                    warehouseId: txnLine.warehouseId,
+                    productId: txnLine.productId,
+                    allocatedQuantity: txnLine.quantity,
+                    modifiedUserId: loggedInUserId
+                };
+
+                $.ajax({
+                    url: apiUrl + "Inventory/StockAllocations",
+                    method: "POST",
+                    data: JSON.stringify(stockAllocation),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Stock allocated!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                dataGrid.refresh();
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnPackingList").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function deallocateStock() {
+                if (selectedLines.length == 0) {
+                    toastr.error("Please select txn lines.")
+                    return;
+                }
+
+                let stockAllocations = [];
+                $.each(selectedLines, function (index, line) {
+                    let stockAllocation = {
+                        txnLineId: line.txnLineId,
+                        docTypeEnum: line.docTypeEnum,
+                        modifiedUserId: loggedInUserId
+                    };
+
+                    stockAllocations.push(stockAllocation);
+                });
+
+                $.ajax({
+                    url: apiUrl + "Inventory/StockAllocations",
+                    method: "DELETE",
+                    data: JSON.stringify(stockAllocations),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Stock deallocated!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                dataGrid.refresh();
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnPackingList").removeAttr("disabled");
+                    }
+                });
+            }
+        });
+    </script>
+}

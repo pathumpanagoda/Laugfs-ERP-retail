@@ -1,0 +1,739 @@
+﻿
+@{
+    ViewBag.Title = "Shipment Quality Control";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        @*<div class="kt-portlet__head-actions">
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                        <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                            <input type='text' class="form-control" readonly placeholder="Select date range" />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                            </div>
+                        </div>
+                    </div><!-- /input-group -->
+                    <div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>
+
+                <!--begin: Datatable -->
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+    $(function () {
+        let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+        let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+        let client = '@System.Configuration.ConfigurationManager.AppSettings["Client"]';
+        let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+        let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+        @*$("#btnNew").click(function () {
+            window.location = "@Url.Action("New", "PurchaseReqNotes")"
+        });*@
+
+        // predefined ranges
+        var start = moment().subtract(29, 'days');
+        var end = moment();
+
+        let startDateString = start.format("YYYY-MM-DD");
+        let endDateString = end.format("YYYY-MM-DD");
+
+        $('.reportrange').daterangepicker({
+            buttonClasses: ' btn',
+            applyClass: 'btn-primary',
+            cancelClass: 'btn-secondary',
+
+            startDate: start,
+            endDate: end,
+            ranges: {
+               'Today': [moment(), moment()],
+               'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+               'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+               'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+               'This Month': [moment().startOf('month'), moment().endOf('month')],
+               'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+            }
+        }, function(start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+        });
+        $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+        bindDataGrid();
+
+        $("#btnView").on("click", function () {
+            bindDataGrid();
+        });
+
+        function bindDataGrid() {
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/ShipmentQualityControls?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+                key: "shipmentQualityControlId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "docNumber",
+                        width: 100,
+                    },
+                    {
+                        dataField: "refDocNumber",
+                        width: 100,
+                    },
+                    {
+                        dataField: "docDate",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                        width: 100
+                    },
+                    {
+                        dataField: "supplierName",
+                        caption: "Originator"
+                    },
+                    {
+                        dataField: "submittedDate",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                        width: 100,
+                        cellTemplate: function (container, options) {
+                            let submittedDate = options.value || options.data.expiryDate;
+
+                            if (submittedDate) {
+                                container.text(getFormattedDate(submittedDate));
+                            }
+                        }
+                    },
+                    {
+                        dataField: "statusName",
+                        caption: "Status",
+                        width: 150,
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            var html = "";
+
+                            if (options.data.statusEnum != null) {
+                                var status = {
+                                    1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                    2: { 'title': 'Submitted', 'class': ' kt-badge--success' },
+                                    3: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                    4: { 'title': 'Reversed', 'class': ' kt-badge--dark' },
+                                    5: { 'title': 'Converted', 'class': ' kt-badge--primary' },
+                                    6: { 'title': 'Submitted For Costing', 'class': ' kt-badge--success' },
+                                };
+
+                                var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                            }
+                            else {
+                                html = "";
+                            }
+
+                            container.html(html);
+                        }
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 170,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.data.statusEnum == 1) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "ShipmentQualityControl")/" + options.data.shipmentQualityControlId;
+                                        }
+                                    }).appendTo(container);
+
+                                    if (options.data.canSubmitForCosting && options.data.refDocTypeEnum != 13 && options.data.refDocTypeEnum != 19 && options.data.gdnRefDocTypeEnum != 12 && options.data.gdnRefDocTypeEnum != 23) {
+                                        if (options.data.refDocTypeEnum == 36
+                                            && options.data.returnTypeEnum == 2
+                                            && client == clientsEnum.Nemsui) {
+                                            //submit for costing not possible for stock claim sales return for nemsui due to GL balance issue
+                                        }
+                                        else {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-arrow-right",
+                                                type: "normal",
+                                                hint: "Submit For Costing",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    submitForCosting(options.data.shipmentQualityControlId);
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                        
+                                    }
+
+                                    if (options.data.canSubmitForStock) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "success",
+                                            hint: "Submit To Stock",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitShipmentQC(options.data.shipmentQualityControlId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                //if (canDelete) {
+                                //    $("<div class='ml-2'/>").dxButton({
+                                //        icon: "la la-remove",
+                                //        type: "normal",
+                                //        hint: "Cancel",
+                                //        elementAttr: {
+                                //            class: "btn btn-xs"
+                                //        },
+                                //        onClick: function (e) {
+                                //            cancelShipmentQC(options.data.shipmentQualityControlId);
+                                //        }
+                                //    }).appendTo(container);
+                                //}
+                            }
+                            if (options.data.statusEnum == 2) {
+                                if (canUpdate) {
+                                    if (options.data.canConvertToGDN) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-rotate-right",
+                                            type: "normal",
+                                            hint: "Convert to GDN",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                convertToGDN(options.data);
+                                            }
+                                         }).appendTo(container);
+                                    }
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-backward",
+                                        type: "normal",
+                                        hint: "Reverse",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            reverseShipmentQC(options.data.shipmentQualityControlId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (options.data.canSubmitForCosting && (options.data.statusEnum == 1 || options.data.statusEnum == 6)) {
+                                $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-backward",
+                                        type: "normal",
+                                        hint: "Reverse",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            reverseShipmentQCForCosting(options.data.shipmentQualityControlId);
+                                        }
+                                    }).appendTo(container);
+                            }
+                            if (options.data.statusEnum > 1) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-bars",
+                                        type: "normal",
+                                        hint: "Details",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "ShipmentQualityControl")/" + options.data.shipmentQualityControlId
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    }
+                ],
+                masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + "Inventory/ShipmentQualityControlLines/" + options.key.shipmentQualityControlId + "/company/" + defaultCompanyId,
+                                key: "shipmentQualityControlLineId",
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                columnAutoWidth: true,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+                                columns: [
+                                    {
+                                        dataField: "productName",
+                                        width: 200
+                                    },
+                                    {
+                                        dataField: "quantity",
+                                        format: "#,##0.###",
+                                        width: 60
+                                    },
+                                    {
+                                        dataField: "rejectedQuantity",
+                                        format: "#,##0.###",
+                                        width: 60
+                                    },
+                                    {
+                                        dataField: "rejectReasonName",
+                                        caption: "Reject Reason",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "baseUnitOfMeasureName",
+                                        caption: "Default UOM",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "docUnitOfMeasureName",
+                                        caption: "Requesting UOM",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "serialNumber",
+                                        width: 200
+                                    },
+                                    {
+                                        dataField: "batchNumber",
+                                        width: 200
+                                    },
+                                    {
+                                        dataField: "productExpiryDate",
+                                        dataType: "date",
+                                        format: "yyyy-MM-dd",
+                                        width: 100
+                                    },
+
+                                ],
+                                wordWrapEnabled: true,
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "ShipmentQC",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+        }
+
+        function submitShipmentQC(shipmentQCId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The shipment QC will be submitted!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    let vm = {
+                        shipmentQualityControlId: shipmentQCId,
+                        modifiedUserId: loggedInUserId,
+                        action: "submit"
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/ShipmentQualityControls/",
+                        method: "PUT",
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record submitted.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function submitForCosting(shipmentQCId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The shipment QC will be submitted for costing!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    let vm = {
+                        shipmentQualityControlId: shipmentQCId,
+                        modifiedUserId: loggedInUserId,
+                        action: "submitForCosting"
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/ShipmentQualityControls/",
+                        method: "PUT",
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (result) {
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Shipment QC submitted for costing.",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-secondary",
+                                "onClose": function (e) {
+                                    window.location = "@Url.Action("Edit", "ShipmentCosts")/" + result;
+                                }
+                            });
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function reverseShipmentQC(shipmentQCId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The shipment QC will be reversed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    let vm = {
+                        shipmentQualityControlId: shipmentQCId,
+                        modifiedUserId: loggedInUserId,
+                        action: "reverse"
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/ShipmentQualityControls/",
+                        method: "PUT",
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record reversed.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function reverseShipmentQCForCosting(shipmentQCId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The shipment QC will be reversed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    let vm = {
+                        shipmentQualityControlId: shipmentQCId,
+                        modifiedUserId: loggedInUserId,
+                        action: "reverseCosting"
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/ShipmentQualityControls/",
+                        method: "PUT",
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record reversed.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function cancelShipmentQC(shipmentQCId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The Shipment QC will be cancelled!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: apiUrl + "Inventory/ShipmentQualityControls/" + shipmentQCId + "/User/" + loggedInUserId,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Record cancelled.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function convertToGDN(shipmentQC) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The shipment quality control will be converted to GDN!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        shipmentQC.action = "convert";
+                        shipmentQC.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/ShipmentQualityControls",
+                            method: "PUT",
+                            data: JSON.stringify(shipmentQC),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (goodsDispatchNoteId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Shipment QC has been converted to a goods dispatch note.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    "onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "GoodsDispatchNotes")/" + goodsDispatchNoteId;
+                                    }
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+    });
+    </script>
+}

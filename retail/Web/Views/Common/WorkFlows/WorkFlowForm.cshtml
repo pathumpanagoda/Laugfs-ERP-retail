@@ -1,0 +1,585 @@
+﻿@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "WorkFlows")' class="kt-subheader__breadcrumbs-link">
+                        Work Flows
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="col-lg-6">
+            <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+                <div class="card">
+                    <div class="card-header" id="headingOne8">
+                        <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                            Work Flow Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <polygon points="0 0 24 0 24 24 0 24" />
+                                    <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                    <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                        <div class="card-body">
+                            <!--begin::Form-->
+                            <form class="kt-form" id="form">
+                                <div class="kt-portlet__body">
+                                    <div class="form-group" id="dvCode" style="display:none">
+                                        <label>Work Flow Number </label> <span class="require">*</span>
+                                        <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Applicable Txn Type </label> <span class="require">*</span>
+                                        <select id="cmbDocType" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                            <option value="1">Purchase Order</option>
+                                            <option value="8">Service Order</option>
+                                            <option value="6">Normal Quotation</option>
+                                            <option value="49">Service Quotation</option>
+                                            <option value="32">Stock Adjustment</option>
+                                            <option value="15">Stock Take</option>
+                                            <option value="14">Exchange Order</option>
+                                            <option value="24">Goods Dispatch Notes</option>
+                                            <option value="64">Sales Service Order</option>
+                                            <option value="33">Internal Dispatch</option>
+                                            <option value="2">Goods Receive Notes</option>
+                                            <option value="9">Sales Order</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Applicable Txn Status </label> <span class="require">*</span>
+                                        <select id="cmbDocStatus" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                            <option value="1">New</option>
+                                            <option value="2">Submitted</option>
+                                            <option value="3">Reversed</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Applicable Designation </label>
+                                        <select id="cmbDesignation" class="form-control form-control-sm kt-select2">
+                                            <option value="">Select an option</option>
+                                        </select>
+                                    </div>
+                                    <input id="hiddenId" value="0" type="hidden" />
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Work Flow Line Details
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                        <i class="la la-plus"></i>
+                                        Add Work Flow Line
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "WorkFlows")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lineModalLabel">Add Work Flow Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Sequence Number</label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm bootstrap-touchspin-vertical-btn" id="txtSeqNumber" />
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbLineDesignation" class="form-control-label">Designation </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbLineDesignation">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbUser" class="form-control-label">User</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbUser">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cmbCombination" class="form-control-label">Combination</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbCombination">
+                            <option value="0">N/A</option>
+                            <option value="1">AND</option>
+                            <option value="2">OR</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="hiddenGeneratedId" value="" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        let vm = {
+            statusEnum: 1,
+            workFlowLines: []
+        };
+
+        const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+        const loggedInUserId = parseInt($("#hiddenUserId").val());
+        const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+        const workFlowId = @ViewBag.Id;
+
+        let linesGrid = null;
+        let selectedUserId = null;
+
+        $(function () {
+            if (workFlowId > 0)
+                initModel();
+            else {
+                bindDesignationList();
+                bindLinesGrid();
+            }
+
+            $("#cmbLineDesignation").change(function () {
+                bindUsersList();
+            });
+
+            $("#btnAddLine").click(function () {
+                addLine();
+            });
+
+            $("#btnSave").click(function () {
+                saveData();
+            });
+
+            function initModel() {
+                $("#dvCode").show();
+
+                $.ajax({
+                    url: apiUrl + "Common/WorkFlows/Single/" + workFlowId,
+                    method: "GET",
+                    success: function (result) {
+                        vm = result;
+
+                        $.ajax({
+                            url: apiUrl + "Common/WorkFlowLines/" + workFlowId,
+                            method: "GET",
+                            success: function (result) {
+                                vm.workFlowLines = result;
+
+                                bindControls();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindControls() {
+                $("#txtCode").val(vm.workFlowNumber);
+                $("#cmbDocType").val(vm.docTypeEnum).change();
+                $("#cmbDocStatus").val(vm.docStatusEnum).change();
+                $("#cmbDesignation").val(vm.designationId).change();
+
+                if (vm.statusEnum > 1) {
+                    $("#btnNewLine").hide();
+                    $("#btnSave").hide();
+                }
+
+                bindDesignationList();
+                bindLinesGrid();
+            }
+
+            function addLine() {
+                let sequenceNumber = parseInt($("#txtSeqNumber").val());
+                let designationId = parseInt($("#cmbLineDesignation").val());
+                let userId = parseInt($("#cmbUser").val());
+                let combinationEnum = parseInt($("#cmbCombination").val());
+                let hiddenGeneratedId = $("#hiddenGeneratedId").val();
+                let designationName = $("#cmbLineDesignation option:selected").text();
+                let userName = $("#cmbUser option:selected").text();
+                let combinationName = $("#cmbCombination option:selected").text();
+
+                if (isNaN(sequenceNumber)) {
+                    toastr.error("Please enter a sequence number.");
+                    return;
+                }
+                if (isNaN(designationId)) {
+                    toastr.error("Please select a designation.");
+                    return;
+                }
+                if (isNaN(userId)) {
+                    userId = null;
+                    userName = null;
+                }
+
+                if (hiddenGeneratedId) {
+                    let indexToRemove = vm.workFlowLines.findIndex(i => i.generatedId == hiddenGeneratedId);
+                    vm.workFlowLines.splice(indexToRemove, 1);
+                }
+
+                let line = {
+                    sequenceNumber,
+                    designationId,
+                    designationName,
+                    userId,
+                    userName,
+                    combinationEnum,
+                    combinationName
+                };
+
+                line.generatedId = generateUUID();
+
+                vm.workFlowLines.push(line);
+                linesGrid.refresh();
+
+                $('#lineModal').modal('hide');
+            }
+
+            function bindLinesGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.workFlowLines,
+                    key: "generatedId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "sequenceNumber"
+                        },
+                        {
+                            dataField: "designationName",
+                            caption: "Designation"
+                        },
+                        {
+                            dataField: "userName",
+                            caption: "User"
+                        },
+                        {
+                            dataField: "combinationName"
+                        },
+                        {
+                            dataField: "generatedId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (vm.statusEnum == 1) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            $("#hiddenGeneratedId").val(options.value);
+                                            $("#txtSeqNumber").val(options.data.sequenceNumber);
+                                            $("#cmbLineDesignation").val(options.data.designationId).change();
+                                            selectedUserId = options.data.userId;
+                                            $("#cmbCombination").val(options.data.combinationEnum).change();
+
+                                            $("#lineModalLabel").text("Edit work flow line");
+                                            $('#lineModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-remove",
+                                        type: "normal",
+                                        hint: "Remove",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            removeLine(options.data.generatedId);
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function saveData() {
+                let docTypeEnum = parseInt($("#cmbDocType").val());
+                let docStatusEnum = parseInt($("#cmbDocStatus").val());
+                let designationId = parseInt($("#cmbDesignation").val());
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+
+                if (isNaN(docTypeEnum)) {
+                    toastr.error("Please select an applicable txn type.");
+                    return;
+                }
+                if (isNaN(docStatusEnum)) {
+                    toastr.error("Please select an applicable txn status.");
+                    return;
+                }
+
+                if (vm.workFlowLines.length == 0) {
+                    toastr.error("Please enter lines.");
+                    return;
+                }
+
+                $("#btnSave").attr("disabled", "disabled");
+
+                vm.workFlowId = workFlowId;
+                vm.docTypeEnum = docTypeEnum;
+                vm.docStatusEnum = docStatusEnum;
+                vm.designationId = designationId;
+                vm.modifiedUserId = modifiedUserId;
+                vm.companyId = companyId;
+
+                //console.log(JSON.stringify(vm));
+
+                $.ajax({
+                    url: apiUrl + "Common/WorkFlows",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "WorkFlows")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function bindDesignationList() {
+                $.ajax({
+                    url: apiUrl + "Administration/Designations/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDesignation").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+
+                            $("#cmbLineDesignation").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (vm.workFlowId > 0)
+                            $("#cmbDesignation").val(vm.designationId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindUsersList() {
+                let designationId = parseInt($("#cmbLineDesignation").val());
+
+                $("#cmbUser").empty();
+                $("#cmbUser").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (!designationId)
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Administration/users/" + loggedInUserId + "/designation/" + designationId + "/company/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbUser").append(
+                                $("<option></option>").val(item.userId).html(item.fullname)
+                            );
+                        });
+
+                        if(selectedUserId)
+                            $("#cmbUser").val(selectedUserId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenGeneratedId").val("");
+                $("#txtSeqNumber").val("");
+                $("#cmbLineDesignation").val("").change();
+                //$("#cmbUser").val("").change();
+            }
+
+            function removeLine(generatedId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        var indexToRemove = -1;
+                        $.each(vm.workFlowLines, function (index, item) {
+                            if (item.generatedId == generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            vm.workFlowLines.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+
+                            linesGrid.refresh();
+                        }
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            $("#btnNewLine").on("click", function () {
+                clearFields();
+                $('#lineModal').modal('show');
+            });
+
+            $('#txtSeqNumber').TouchSpin({
+                buttondown_class: 'btn btn-secondary',
+                buttonup_class: 'btn btn-secondary',
+                verticalbuttons: true,
+                verticalup: '<i class="la la-angle-up"></i>',
+                verticaldown: '<i class="la la-angle-down"></i>',
+                min: 0,
+                max: 9999999999999999999
+            });
+        });
+    </script>
+}

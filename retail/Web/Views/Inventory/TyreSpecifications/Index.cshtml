@@ -1,0 +1,457 @@
+﻿
+@{
+    ViewBag.Title = "Product Specifications";
+}
+<!-- begin:: Subheader -->
+<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+    <div class="kt-container  kt-container--fluid ">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+            </h3>
+            <span class="kt-subheader__separator kt-hidden"></span>
+            <div class="kt-subheader__breadcrumbs">
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                    Home
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    @ViewBag.Module
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <a class="kt-subheader__breadcrumbs-link">
+                    Inventory
+                </a>
+                <span class="kt-subheader__breadcrumbs-separator"></span>
+                <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- end:: Subheader -->
+<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+
+    <div class="kt-portlet kt-portlet--mobile mt-3">
+        <div class="kt-portlet__head kt-portlet__head--lg">
+            <div class="kt-portlet__head-label">
+                @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                <h3 class="kt-portlet__head-title">
+                    Manage your @ViewBag.Title
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        @{
+                            if (ViewBag.CanCreate)
+                            {
+                                <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                    <i class="la la-plus"></i>
+                                    New Record
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet__body">
+            <!--begin: Datatable -->
+            <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="gridContainer" class=""></div>
+                    </div>
+                </div>
+            </div>
+            <!--end: Datatable -->
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">Add Product Specification</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Product</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbProduct">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtGrossWeight" class="form-control-label">Gross Weight</label>
+                        <input type="number" value="0" class="form-control form-control-sm" id="txtGrossWeight">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNetWeight" class="form-control-label">Net Weight</label>
+                        <input type="number" value="0" class="form-control form-control-sm" id="txtNetWeight">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDesign" class="form-control-label">Design</label>
+                        <input type="text" class="form-control form-control-sm" id="txtDesign">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtMeasure" class="form-control-label">Measure</label>
+                        <input type="text" class="form-control form-control-sm" id="txtMeasure">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtRimSize" class="form-control-label">Rim Size</label>
+                        <input type="text" class="form-control form-control-sm" id="txtRimSize">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtStructure" class="form-control-label">Structure</label>
+                        <input type="text" class="form-control form-control-sm" id="txtStructure">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNoOfTyresPerPallet" class="form-control-label">No Of Tyres Per Pallet</label>
+                        <input class="form-control form-control-sm" id="txtNoOfTyresPerPallet" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtNoOfTyresPerBox" class="form-control-label">No Of Tyres Per Box</label>
+                        <input class="form-control form-control-sm" id="txtNoOfTyresPerBox" value="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            let companyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let productArray = [];
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            bindProductList();
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Inventory/TyreSpecification/Company/" + companyId,
+                key: "tyreSpecificationId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "tyreSpecificationId",
+                    },
+                    {
+                        dataField: "productCode",
+                        caption: "Product Code",
+                    },
+                    {
+                        dataField: "productDescription",
+                        caption: "Product Description",
+                    },
+                    {
+                        dataField: "grossWeight"
+                    },
+                    {
+                        dataField: "netWeight",
+                        caption: "Net Weight",
+                    },
+                    {
+                        dataField: "design",
+                        caption: "Design"
+                    },
+                    {
+                        dataField: "measure",
+                        caption: "Measure"
+                    },
+                    {
+                        dataField: "rimSize",
+                        caption: "Rim Size"
+                    },
+                    {
+                        dataField: "structure",
+                        caption: "Structure"
+                    },
+                    {
+                        dataField: "noOfTyresPerPallet",
+                        caption: "No Of Tyres Per Pallet",
+                        width: 150,
+                    },
+                    {
+                        dataField: "noOfTyresPerBox",
+                        caption: "No Of Tyres Per Box",
+                        width: 150,
+                    },
+                    {
+                        dataField: "expiryDate",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canUpdate) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            clearFields();
+                                            $("#hiddenId").val(options.data.tyreSpecificationId);
+                                            $("#txtNetWeight").val(options.data.netWeight);
+                                            $("#txtGrossWeight").val(options.data.grossWeight);
+                                            $("#txtDesign").val(options.data.design);
+                                            $("#txtMeasure").val(options.data.measure);
+                                            $("#txtRimSize").val(options.data.rimSize);
+                                            $("#txtStructure").val(options.data.structure);
+                                            $("#txtNoOfTyresPerPallet").val(options.data.noOfTyresPerPallet);
+                                            $("#txtNoOfTyresPerBox").val(options.data.noOfTyresPerBox);
+                                            $("#cmbProduct").val(options.data.productId).change();
+                                            $("#cmbProduct").attr("disabled", true);
+                                            $("#formModalLabel").text("Edit Product Specification");
+                                            $('#formModal').modal('show');
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+                            if (canDelete) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.tyreSpecificationId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }],
+                customizeColumns: function (columns) {
+                    columns[0].visible = false;
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Export",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");;
+
+            function toggleActivation(tyreSpecificationId) {
+                $.ajax({
+                    url: apiUrl + "Inventory/TyreSpecification/" + tyreSpecificationId + "/loggedInUser/" + loggedInUserId,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            function bindProductList() {
+                let vm = {
+                    parameterOne: companyId,
+                    integerList: [1, 42, 47, 43, 45, 48, 49, 44, 50, 46, 137]
+                };
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/Filtered",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        $("#cmbProduct").empty();
+                        productArray = result;
+                        console.log(result);
+                        $("#cmbProduct").append(
+                            $("<option></option>").val("").html("Select an option"));
+
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.productId).html(item.productDescription)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            $("#btnNew").on("click", function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            $("#btnSave").on("click", function () {
+                let tyreSpecificationId = parseInt($("#hiddenId").val());
+                let netWeight = $("#txtNetWeight").val();
+                netWeight = parseFloat(netWeight);
+                let grossWeight = parseFloat($("#txtGrossWeight").val());
+                let design = $("#txtDesign").val();
+                let measure = $("#txtMeasure").val();
+                let rimSize = $("#txtRimSize").val();
+                let structure = $("#txtStructure").val();
+                let noOfTyresPerPallet = parseInt($("#txtNoOfTyresPerPallet").val());
+                let noOfTyresPerBox = parseInt($("#txtNoOfTyresPerBox").val());
+
+                let productId = parseInt($("#cmbProduct").val());
+                if (isNaN(netWeight) || netWeight < 0) {
+                    toastr.error("Invalid Net Weight.");
+                    return;
+                }
+                if (isNaN(grossWeight) || grossWeight < 0) {
+                    toastr.error("Invalid Gross Weight.");
+                    return;
+                }
+
+                //if (isNaN(noOfTyresPerPallet) || noOfTyresPerPallet < 0) {
+                //    toastr.error("Invalid No Of Tyres PerPallet.");
+                //    return;
+                //}
+                if (isNaN(productId) || productId < 0) {
+                    toastr.error("Please select a Product.");
+                    return;
+                }
+
+
+                let TyreSpecificationData = {
+                    tyreSpecificationId,
+                    companyId,
+                    netWeight,
+                    grossWeight,
+                    design,
+                    measure,
+                    modifiedUserId: loggedInUserId,
+                    rimSize,
+                    structure,
+                    productId,
+                    noOfTyresPerPallet,
+                    noOfTyresPerBox
+                };
+
+                saveData(TyreSpecificationData);
+            });
+
+            function saveData(specification) {
+                $.ajax({
+                    url: apiUrl + "Inventory/TyreSpecification",
+                    method: "POST",
+                    data: JSON.stringify(specification),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataGrid.refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#txtNetWeight").val("");
+                $("#txtGrossWeight").val("");
+                $("#txtDesign").val("");
+                $("#txtMeasure").val("");
+                $("#txtRimSize").val("");
+                $("#txtStructure").val("");
+                $("#txtNoOfTyresPerPallet").val("");
+                $("#txtNoOfTyresPerBox").val("");
+                $("#cmbProduct").attr("disabled", false);
+                $("#formModalLabel").text("Add Product Specification");
+            }
+
+            // #region numaric
+            setInputFilter(document.getElementById("txtNoOfTyresPerPallet"), function (value) {
+                return /^\d*$/.test(value);
+            });
+            setInputFilter(document.getElementById("txtNoOfTyresPerBox"), function (value) {
+                return /^\d*$/.test(value);
+            });
+            // Restricts input for the given textbox to the given inputFilter.
+            function setInputFilter(textbox, inputFilter) {
+                ["input", "keydown", "keyup", "mousedown", "mouseup", "select", "contextmenu", "drop"].forEach(function (event) {
+                    textbox.addEventListener(event, function () {
+                        if (inputFilter(this.value)) {
+                            this.oldValue = this.value;
+                            this.oldSelectionStart = this.selectionStart;
+                            this.oldSelectionEnd = this.selectionEnd;
+                        } else if (this.hasOwnProperty("oldValue")) {
+                            this.value = this.oldValue;
+                            this.setSelectionRange(this.oldSelectionStart, this.oldSelectionEnd);
+                        }
+                    });
+                });
+            }
+            // #endregion
+        });
+    </script>
+}
+

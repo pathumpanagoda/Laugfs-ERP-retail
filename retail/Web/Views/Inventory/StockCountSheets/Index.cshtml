@@ -1,0 +1,635 @@
+﻿
+@{
+	ViewBag.Title = "Stock Count Sheets";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+	<!-- begin:: Subheader -->
+	<div class="kt-subheader   kt-grid__item" id="kt_subheader">
+		<div class="kt-container  kt-container--fluid ">
+			<div class="kt-subheader__main">
+				<h3 class="kt-subheader__title">
+				</h3>
+				<span class="kt-subheader__separator kt-hidden"></span>
+				<div class="kt-subheader__breadcrumbs">
+					<a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+						Home
+					</a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<a class="kt-subheader__breadcrumbs-link">
+						Inventory
+					</a>
+					<span class="kt-subheader__breadcrumbs-separator"></span>
+					<span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end:: Subheader -->
+	<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+		<div class="kt-portlet kt-portlet--mobile mt-3">
+			<div class="kt-portlet__head kt-portlet__head--lg">
+				<div class="kt-portlet__head-label">
+					@*<span class="kt-portlet__head-icon">
+							<i class="kt-font-brand flaticon2-line-chart"></i>
+						</span>*@
+					<h3 class="kt-portlet__head-title">
+						Manage your @ViewBag.Title
+					</h3>
+				</div>
+				<div class="kt-portlet__head-toolbar">
+					<div class="kt-portlet__head-wrapper">
+						<div class="kt-portlet__head-actions">
+							@{
+								if (ViewBag.CanCreate)
+								{
+									<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+										<i class="la la-plus"></i>
+										New Record
+									</button>
+								}
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="kt-portlet__body">
+				<div class="form-group row">
+					<div class="col-lg-5 col-md-9 col-sm-9 input-group">
+						<div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+							<input type='text' class="form-control" readonly placeholder="Select date range" />
+							<div class="input-group-append">
+								<span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+							</div>
+						</div>
+					</div><!-- /input-group -->
+					<div class="col-md-3">
+						<button type="button" id="btnView" class="btn btn-primary">View</button>
+					</div>
+				</div>
+
+				<!--begin: Datatable -->
+				<div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+					<div class="row">
+						<div class="col-sm-12">
+							<div id="gridContainer" class=""></div>
+						</div>
+					</div>
+				</div>
+				<!--end: Datatable -->
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section scripts{
+    <script>
+		$(function () {
+			let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+			let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+			$("#btnNew").click(function () {
+				window.location = "@Url.Action("New", "StockCountSheets")"
+			});
+
+			// predefined ranges
+			var start = moment().subtract(29, 'days');
+			var end = moment();
+
+			let startDateString = start.format("YYYY-MM-DD");
+			let endDateString = end.format("YYYY-MM-DD");
+
+			bindDataGrid();
+
+			$('.reportrange').daterangepicker({
+				buttonClasses: ' btn',
+				applyClass: 'btn-primary',
+				cancelClass: 'btn-secondary',
+
+				startDate: start,
+				endDate: end,
+				ranges: {
+				   'Today': [moment(), moment()],
+				   'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+				   'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+				   'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+				   'This Month': [moment().startOf('month'), moment().endOf('month')],
+				   'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+				}
+			}, function(start, end, label) {
+					$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+					startDateString = start.format("YYYY-MM-DD");
+					endDateString = end.format("YYYY-MM-DD");
+			});
+			$('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+			$("#btnView").on("click", function () {
+				bindDataGrid();
+			});
+
+			function bindDataGrid() {
+				var dataGrid = $("#gridContainer").dxDataGrid({
+					dataSource: apiUrl + "Inventory/StockCountSheets?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString,
+					key: "stockCountSheetId",
+					allowColumnReordering: true,
+					allowColumnResizing: true,
+					columnAutoWidth: true,
+					onContentReady: function () {
+						$(".dx-datagrid-table").addClass("table");
+						$(".dx-header-row").addClass("table-active");
+					},
+					columns: [
+						{
+							dataField: "stockCountSheetCode",
+							width: 150,
+							sortOrder: "desc",
+							sortIndex: 1
+						},
+						{
+							dataField: "docDate",
+							dataType: "date",
+							format: "yyyy-MM-dd",
+							width: 100
+						},
+						{
+							dataField: "customerName",
+							width: 200,
+						},
+						{
+							dataField: "statusName",
+							caption: "Status",
+							width: 200,
+							alignment: "center",
+							cellTemplate: function (container, options) {
+								var html = "";
+
+								if (options.data.statusEnum != null) {
+									var status = {
+										1: {'title': 'New', 'class': 'kt-badge--warning'},
+                                        2: {'title': 'Submitted', 'class': 'kt-badge--success' },
+                                        3: { 'title': 'Converted to Sales Invoice', 'class': 'kt-badge--brand' },
+										4: {'title': 'Reversed', 'class': ' kt-badge--dark' }
+									};
+
+									var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+								}
+								else {
+									html = "";
+								}
+
+								container.html(html);
+							}
+						},
+						{
+							dataField: "expiryDate",
+							caption: "Actions",
+							width: 150,
+							allowSorting: false,
+							allowFiltering: false,
+							cellTemplate: function (container, options) {
+								if (options.data.statusEnum == 1) {
+									$("<div class='ml-2'/>").dxButton({
+										icon: "la la-edit",
+										type: "normal",
+										hint: "Edit",
+										elementAttr: {
+											class: "btn btn-xs"
+										},
+										text: "",
+										onClick: function (e) {
+											window.location = "@Url.Action("Edit", "StockCountSheets")/" + options.data.stockCountSheetId;
+										}
+									}).appendTo(container);
+
+									$("<div class='ml-2'/>").dxButton({
+										icon: "la la-arrow-right",
+										type: "normal",
+										hint: "Submit",
+										elementAttr: {
+											class: "btn btn-xs"
+										},
+										onClick: function (e) {
+											submitStockCountSheet(options.data.stockCountSheetId);
+										}
+									}).appendTo(container);
+                                }
+                                else {
+                                     $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-bars",
+                                        type: "normal",
+                                        hint: "Details",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "StockCountSheets")/" + options.data.stockCountSheetId
+                                        }
+                                    }).appendTo(container);
+                                }
+								if (options.data.statusEnum == 2) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-rotate-right",
+                                        stylingMode: "contained",
+                                        type: "success",
+                                        hint: "Convert to Sales Invoice",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            convertToSalesInvoice(options.data);
+                                        }
+                                    }).appendTo(container);
+                                }
+								if (options.data.statusEnum == 2 || options.data.statusEnum == 3) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-backward",
+                                            type: "normal",
+                                            hint: "Reverse",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                reverseStockCountSheet(options.data);
+                                            }
+                                        }).appendTo(container);
+                                }
+								if (options.data.statusEnum > 1 && options.data.statusEnum != 4) {
+                                    $("<div class='ml-2'/>").dxButton({
+										icon: "la la-print",
+										stylingMode: "contained",
+										type: "default",
+										hint: "Print Receipt",
+										elementAttr: {
+											class: "btn btn-xs"
+										},
+                                        onClick: function (e) {
+                                            printReceipt(options.data.stockCountSheetId);
+										}
+									}).appendTo(container);
+                                }
+                            }
+                        },
+                        {
+                            dataField: "refDocCode",
+							width: 100,
+                        },
+						{
+							dataField: "priceListName",
+							width: 200,
+						},
+						{
+							dataField: "warehouseName",
+							width: 200,
+						},
+                        {
+                            dataField: "totalAmount",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+						{
+                            dataField: "totalDiscountAmount",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+						{
+                            dataField: "totalNetAmount",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+						{
+                            dataField: "creditCardPayment",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+						{
+                            dataField: "dueAmount",
+                            format: "#,##0.00",
+                            width: 100
+						},
+                        {
+                            dataField: "departmentName",
+                            width: 200,
+                        },
+						{
+							dataField: "submittedDate",
+							dataType: "date",
+							format: "yyyy-MM-dd",
+							width: 100,
+						}
+                    ],
+                    wordWrapEnabled: true,
+                    masterDetail: {
+                        enabled: true,
+                        template: function (container, options) {
+                            $("<div>")
+                                .dxDataGrid({
+                                    dataSource: apiUrl + "Inventory/StockCountSheetLines/All/" + options.key.warehouseId + "/company/" + options.key.companyId + "/priceList/" + options.key.priceListId + "/stockCountSheet/" + options.key.stockCountSheetId,
+                                    allowColumnReordering: true,
+                                    allowColumnResizing: true,
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showBorders: true,
+                                    onContentReady: function () {
+                                        $(".dx-datagrid-table").addClass("table");
+                                        $(".dx-header-row").addClass("table-active");
+                                    },
+                                    columns: [
+                                        {
+											dataField: "productCode",
+											width: 100
+										},
+										{
+											dataField: "productName",
+											width: 250
+										},
+										{
+											dataField: "productBrand",
+											width: 100
+										},
+										{
+											dataField: "baseUOM",
+											caption: "Base UOM",
+											width: 100
+                                        },
+										{
+											dataField: "docUOM",
+											caption: "Requesting UOM",
+											width: 100
+										},
+										{
+											dataField: "openingStockQuantity",
+											format: "#,##0",
+											width: 100
+										},
+										{
+											dataField: "transferredQuantity",
+											format: "#,##0",
+											width: 100
+										},
+										{
+											dataField: "totalStockQuantity",
+											format: "#,##0",
+											width: 100
+										},
+										{
+											dataField: "remainingQuantity",
+											format: "#,##0",
+											width: 100,
+										},
+										{
+											dataField: "varianceQuantity",
+											format: "#,##0",
+											width: 100
+										},
+										{
+											dataField: "freeIssuesQuantity",
+											format: "#,##0",
+											width: 100,
+										},
+										{
+											dataField: "soldQuantity",
+											format: "#,##0",
+											width: 100
+										},
+										{
+                                            dataField: "price",
+											caption: "Unit Price",
+											format: "#,##0.00",
+											width: 100
+                                        },
+										{
+											dataField: "grossValue",
+											format: "#,##0.00",
+											width: 100
+										},
+										{
+											dataField: "discountPercentage",
+											format: "#,##0.00",
+											width: 100,
+										},
+										{
+											dataField: "discountAmount",
+											format: "#,##0.00",
+											width: 100
+										},
+										{
+											dataField: "netValue",
+											format: "#,##0.00",
+											width: 100
+										}
+                                    ],
+                                    wordWrapEnabled: true,
+                                    paging: {
+                                        pageSize: 10
+                                    },
+                                    pager: {
+                                        showPageSizeSelector: true,
+                                        allowedPageSizes: [10, 20],
+                                        showInfo: true
+                                    },
+                                    groupPanel: {
+                                        visible: true
+                                    },
+                                    searchPanel: {
+                                        visible: false
+                                    },
+                                    filterRow: {
+                                        visible: true
+                                    },
+                                }).appendTo(container);
+                        }
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "StockCountSheets",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+					},
+					onExported: function (e) {
+						e.component.columnOption("expiryDate", "visible", true);
+						e.component.endUpdate();
+					}
+				}).dxDataGrid("instance");
+			}
+
+
+			function submitStockCountSheet(stockCountSheetId) {
+				const swalWithBootstrapButtons = Swal.mixin({
+					customClass: {
+						confirmButton: 'btn btn-success',
+						cancelButton: 'btn btn-danger'
+					},
+					buttonsStyling: false
+				});
+
+				swalWithBootstrapButtons.fire({
+					title: 'Are you sure?',
+					text: "The stock count sheet will be submitted!",
+					type: 'warning',
+					showCancelButton: true,
+					confirmButtonText: 'Yes',
+					cancelButtonText: 'No',
+					reverseButtons: true
+				}).then((result) => {
+					if (result.value) {
+						let vm = {
+							stockCountSheetId: stockCountSheetId,
+							modifiedUserId: loggedInUserId,
+							action: "submit"
+						};
+
+						$.ajax({
+							url: apiUrl + "Inventory/StockCountSheets",
+							method: "PUT",
+							data: JSON.stringify(vm),
+							contentType: "application/json; charset=utf-8",
+							success: function () {
+								toastr.success("Record submitted.");
+							},
+							error: function (jqXHR, textStatus, errorThrown) {
+								toastr.error(jqXHR.responseText);
+							},
+							complete: function () {
+								bindDataGrid();
+							}
+						});
+					} else if (result.dismiss === Swal.DismissReason.cancel) {
+					}
+				});
+            }
+
+			function convertToSalesInvoice(stockCountSheet) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The stock count sheet will be converted consignment sales invoice!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+
+                        stockCountSheet.action = "convert to sales invoice";
+                        stockCountSheet.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+                            url: apiUrl + "Inventory/StockCountSheets",
+                            method: "PUT",
+                            data: JSON.stringify(stockCountSheet),
+                            contentType: "application/json; charset=utf-8",
+                            success: function (salesInvoiceId) {
+                                swal.fire({
+                                    "title": "Success",
+                                    "text": "Stock count sheet has been converted to a sales invoice.",
+                                    "type": "success",
+                                    "confirmButtonClass": "btn btn-secondary",
+                                    @*"onClose": function (e) {
+                                        window.location = "@Url.Action("Edit", "ConsignmentSalesInvoices")/" + salesInvoiceId;
+                                    }*@
+                                });
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function reverseStockCountSheet(stockCountSheet) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The stock count sheet will be reversed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        stockCountSheet.action = "reverse";
+                        stockCountSheet.modifiedUserId = loggedInUserId;
+
+                        $.ajax({
+							url: apiUrl + "Inventory/StockCountSheets",
+                            method: "PUT",
+                            data: JSON.stringify(stockCountSheet),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                toastr.success("Record reversed.");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            },
+                            complete: function () {
+                                bindDataGrid();
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+			function printReceipt(id) {
+				window.open("@Url.Action("PrintPreview", "StockCountSheets")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+			}
+
+		});
+    </script>
+}

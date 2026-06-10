@@ -1,0 +1,728 @@
+﻿
+@{
+    ViewBag.Title = "Users";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-grid kt-grid--desktop kt-grid--ver kt-grid--ver-desktop kt-app">
+            <!--Begin:: App Aside-->
+            <div class="kt-grid__item kt-app__toggle kt-app__aside" id="kt_user_profile_aside">
+
+                <div class="kt-portlet kt-portlet--height-fluid-">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">Designation Hierarchy</h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div id="tree-list"></div>
+                    </div>
+                </div>
+            </div>
+            <!--End:: App Aside-->
+            <div class="kt-grid__item kt-grid__item--fluid kt-app__content">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="kt-portlet">
+                            <div class="kt-portlet__head kt-portlet__head--lg">
+                                <div class="kt-portlet__head-label">
+                                    <h3 class="kt-portlet__head-title">
+                                        Manage your @ViewBag.Title
+                                    </h3>
+                                </div>
+                                <div class="kt-portlet__head-toolbar">
+                                    <div class="kt-portlet__head-wrapper">
+                                        <div class="kt-portlet__head-actions">
+                                            @{
+                                                if (ViewBag.CanCreate)
+                                                {
+                                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                                        <i class="la la-plus"></i>
+                                                        New Record
+                                                    </button>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kt-portlet__body">
+                                <!--begin: Datatable -->
+                                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="gridContainer" class=""></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--end: Datatable -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New designation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtCode" class="form-control-label">Code </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtName" class="form-control-label">Name </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtName">
+                    </div>
+                    <div class="form-group" id="dvDesignation" style="display:none">
+                        <label for="cmbDesignation" class="form-control-label">Parent Designation</label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbDesignation">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            let designationId = 0;
+            let action = "Add";
+            let rowData = {};
+            let dataGrid = null;
+            
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+            let canCreate = @Json.Encode(ViewBag.CanCreate);
+
+            bindDesignationList();
+
+
+            $("#btnNew").click(function () {
+                window.location = "@Url.Action("New", "Users")"
+            });
+
+            $("#btnSave").click(function () {
+
+                let designationCode = $("#txtCode").val();
+                let designationName = $("#txtName").val();
+
+                if (!designationCode) {
+                    toastr.error("Code field is required.");
+                    return;
+                }
+
+                if (!designationName) {
+                    toastr.error("Name field is required.");
+                    return;
+                }
+
+                let designation = Object.assign({}, rowData);
+
+                designation.designationCode = designationCode;
+                designation.designationName = designationName;
+                designation.modifiedUserId = loggedInUserId;
+                designation.companyId = defaultCompanyId;
+
+                switch (action) {
+                    case "Add":
+                        addDesignation(designation);
+                        break;
+                    case "Edit":
+                        editDesignation(designation);
+                        break;
+                    case "TopLevelAdd":
+                        {
+                            designation.parentDesignationId = null;
+                            designation.designationId = 0;
+
+                            saveDesignation(designation);
+                        }
+                        break;
+                }
+            });
+
+            // #region dxTreeList with CRUD Operations
+            //$("#tree-list").dxTreeList({
+            //    onContentReady: function () {
+            //        $(".dx-treelist-table").addClass("table");
+            //        $(".dx-header-row").addClass("table-active");
+            //    },
+            //    dataSource: new DevExpress.data.CustomStore({
+            //        key: "designationId",
+            //        load: function (loadOptions) {
+            //            return $.getJSON(apiUrl + "Administration/Designations/Hierarchy/" + defaultCompanyId);
+            //        },
+            //        insert: function (values) {
+            //            values.CompanyId = defaultCompanyId;
+
+            //            return saveDesignation(values);
+            //        },
+            //        update: function (key, values) {
+            //            return saveDesignation(values);
+            //        },
+            //        remove: function (key) {
+            //            $.ajax({
+            //                url: apiUrl + "Administration/Designations/" + key,
+            //                method: "DELETE",
+            //                success: function () {
+            //                    toastr.success("Status updated.");
+            //                    $("#tree-list").dxTreeList("instance").refresh();
+            //                },
+            //                error: function (jqXHR, textStatus, errorThrown) {
+            //                    toastr.error(jqXHR.responseJSON.exceptionMessage);
+            //                }
+            //            });
+            //        }
+            //    }),
+            //    keyExpr: "designationId",
+            //    parentIdExpr: "parentDesignationId",
+            //    //hasItemsExpr: "Has_Items",
+            //    //expandedRowKeys: [1],
+            //    autoExpandAll: true,
+            //    searchPanel: {
+            //        visible: true
+            //    },
+            //    selection: {
+            //        mode: "single"
+            //    },
+            //    editing: {
+            //        allowAdding: true,
+            //        allowUpdating: true,
+            //        allowDeleting: true,
+            //        selectTextOnEditStart: true,
+            //        useIcons: true,
+            //        texts: {
+            //            confirmDeleteTitle: '',
+            //            confirmDeleteMessage: ''
+            //        }
+            //    },
+            //    //headerFilter: {
+            //    //    visible: true
+            //    //},
+            //    //editing: {
+            //    //    mode: "row",
+            //    //    allowAdding: true,
+            //    //    allowUpdating: true,
+            //    //    allowDeleting: true
+            //    //},
+            //    showRowLines: true,
+            //    showBorders: true,
+            //    columnAutoWidth: true,
+            //    wordWrapEnabled: true,
+            //    columns: [
+            //        {
+            //            dataField: "designationName",
+            //            caption: "Name",
+            //            validationRules: [{ type: "required" }],
+            //            minWidth: 120
+            //        },
+            //        {
+            //            dataField: "designationCode",
+            //            caption: "Code",
+            //            validationRules: [{ type: "required" }],
+            //            maxWidth: 20
+            //        }
+            //        //,
+            //        //{
+            //        //    dataField: "parentId",
+            //        //    caption: "Status",
+            //        //    minWidth: 120
+            //        //}
+            //    ],
+            //    onSelectionChanged: function (e) {
+            //        designationId = e.selectedRowKeys[0];
+            //        console.log(designationId);
+            //        bindGrid();
+            //        //dataGrid.refresh();
+            //        //bindOperationalUnitData(e.selectedRowKeys[0]);
+            //    },
+            //    onRowUpdating: function (options) {
+            //        $.extend(options.newData, $.extend({}, options.oldData, options.newData));
+            //    },
+            //    onEditorPreparing: function (e) {
+            //        if (e.parentType === 'dataRow') {
+            //            if (e.row.data.designationId && e.dataField == 'designationCode') {
+            //                e.editorOptions.disabled = true;
+            //            }
+            //        }
+            //    },
+            //    onCellPrepared: function (e) {
+            //        if (e.rowType === "data" && e.column.command === "edit") {
+            //            var $links = e.cellElement.find(".dx-link");
+
+            //            if (e.row.data.expiryDate) {
+            //                $links.filter(".dx-link-delete").removeClass("dx-icon-trash").addClass("dx-icon-check");
+            //                $links.filter(".dx-link-delete").attr('title', 'Activate');
+            //                $links.filter(".dx-link-edit").remove();
+            //                $links.filter(".dx-link-add").remove();
+            //            } else {
+            //                $links.filter(".dx-link-delete").removeClass("dx-icon-trash").addClass("dx-icon-close");
+            //                $links.filter(".dx-link-delete").attr('title', 'Deactivate');
+            //            }
+            //        }
+
+            //        if (e.rowType === "data" && e.columnIndex === 0 && e.row.node.parent) {
+            //            var currentNode = e.row.node,
+            //                $emptySpaceElements = e.cellElement.find(".dx-treelist-empty-space"),
+            //                children = currentNode.parent.children,
+            //                isLasChildren = children[children.length - 1].key === currentNode.key;
+
+            //            for (var i = 0; i < $emptySpaceElements.length; i++) {
+            //                var node = getNodeByLevel(currentNode, i - 1);
+
+            //                if (node && node.children.length > 1 && currentNode.parent.key !== node.children[node.children.length - 1].key) {
+            //                    $emptySpaceElements.eq(i).addClass("dx-line");
+            //                }
+
+            //                if (i === ($emptySpaceElements.length - 1)) {
+            //                    $emptySpaceElements
+            //                        .eq(i)
+            //                        .addClass("dx-line")
+            //                        .addClass("dx-line-middle")
+            //                        .toggleClass("dx-line-last", isLasChildren);
+            //                }
+            //            }
+            //        }
+            //    }
+            //});
+            // #endregion
+
+
+            $("#tree-list").dxTreeList({
+                onContentReady: function () {
+                    $(".dx-treelist-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                //dataSource: apiUrl + "Administration/Designations/Hierarchy/" + defaultCompanyId,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: "designationId",
+                    loadUrl: apiUrl + "Administration/Designations/Hierarchy/" + defaultCompanyId,
+                }),
+                keyExpr: "designationId",
+                parentIdExpr: "parentDesignationId",
+                autoExpandAll: true,
+                searchPanel: {
+                    visible: true
+                },
+                //selection: {
+                //    mode: "single"
+                //},
+                focusedRowEnabled: true,
+                showRowLines: true,
+                showBorders: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                wordWrapEnabled: true,
+                columns: [
+                    {
+                        dataField: "designationName",
+                        caption: "Name"
+                    },
+                    //{
+                    //    dataField: "designationId",
+                    //    caption: "Code"
+                    //},
+                    {
+                        dataField: "expiryDate",
+                        caption: "Action",
+                        width: 100,
+                        cellTemplate: function (container, options) {
+                            if (options.value == null) {
+                                if (canCreate) {
+                                    $("<div class='ml-1'/>").dxButton({
+                                        icon: "la la-plus",
+                                        type: "normal",
+                                        hint: "Add",
+                                        text: "",
+                                        onClick: function (e) {
+                                            resetControls();
+                                            $("#dvDesignation").hide();
+                                            $('#formModal').modal('show');
+                                            action = "Add";
+                                            rowData = options.data;
+                                        }
+                                    }).appendTo(container);
+                                }
+                                if (canUpdate) {
+                                    $("<div class='ml-1'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            resetControls();
+                                            $("#formModalLabel").text("Edit designation");
+                                            $('#formModal').modal('show');
+                                            $("#txtCode").val(options.data.designationCode);
+                                            $("#txtName").val(options.data.designationName);
+                                            $("#txtCode").prop("disabled", true);
+
+                                            if (options.data.parentDesignationId)
+                                                $("#cmbDesignation").val(options.data.parentDesignationId).change();
+
+                                            action = "Edit";
+                                            rowData = options.data;
+                                        }
+                                    }).appendTo(container);
+                                }
+                            }
+
+                            if (canDelete) {
+                                $("<div class='ml-1'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivationDesignation(options.data.designationId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }
+                ],
+                onToolbarPreparing: function (e) {
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "plus",
+                            onClick: function () {
+                                resetControls();
+                                $("#dvDesignation").hide();
+                                $('#formModal').modal('show');
+                                action = "TopLevelAdd";
+                                rowData = {};
+                            }
+                        }
+                    });
+                },
+                onFocusedRowChanged: function (e) {
+                    console.log(e.row.data);
+                    designationId = e.row.data.designationId;
+                    bindGrid();
+                },
+                //onSelectionChanged: function (e) {
+                //    console.log(e);
+                //    designationId = e.selectedRowKeys[0];
+                //    bindGrid();
+                //},
+                onCellPrepared: function (e) {
+                    //if (e.rowType === "data" && e.column.command === "edit") {
+                    //    var $links = e.cellElement.find(".dx-link");
+
+                    //    if (e.row.data.expiryDate) {
+                    //        $links.filter(".dx-link-delete").removeClass("dx-icon-trash").addClass("dx-icon-check");
+                    //        $links.filter(".dx-link-delete").attr('title', 'Activate');
+                    //        $links.filter(".dx-link-edit").remove();
+                    //        $links.filter(".dx-link-add").remove();
+                    //    } else {
+                    //        $links.filter(".dx-link-delete").removeClass("dx-icon-trash").addClass("dx-icon-close");
+                    //        $links.filter(".dx-link-delete").attr('title', 'Deactivate');
+                    //    }
+                    //}
+
+                    //if (e.rowType === "data" && e.columnIndex === 0 && e.row.node.parent) {
+                    //    var currentNode = e.row.node,
+                    //        $emptySpaceElements = e.cellElement.find(".dx-treelist-empty-space"),
+                    //        children = currentNode.parent.children,
+                    //        isLasChildren = children[children.length - 1].key === currentNode.key;
+
+                    //    for (var i = 0; i < $emptySpaceElements.length; i++) {
+                    //        var node = getNodeByLevel(currentNode, i - 1);
+
+                    //        if (node && node.children.length > 1 && currentNode.parent.key !== node.children[node.children.length - 1].key) {
+                    //            $emptySpaceElements.eq(i).addClass("dx-line");
+                    //        }
+
+                    //        if (i === ($emptySpaceElements.length - 1)) {
+                    //            $emptySpaceElements
+                    //                .eq(i)
+                    //                .addClass("dx-line")
+                    //                .addClass("dx-line-middle")
+                    //                .toggleClass("dx-line-last", isLasChildren);
+                    //        }
+                    //    }
+                    //}
+                }
+            });
+
+            function bindDesignationList() {
+                $("#cmbDesignation").empty();
+                $("#cmbDesignation").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Administration/Designations/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result.data, function (index, item) {
+                            $("#cmbDesignation").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function addDesignation(designation) {
+                designation.designationId = 0;
+                designation.parentDesignationId = rowData.designationId;
+                designation.typeEnum = null;
+
+                saveDesignation(designation);
+            }
+
+            function editDesignation(designation) {
+                let parentDesignationId = parseInt($("#cmbDesignation").val());
+
+                if (!parentDesignationId)
+                    parentDesignationId = null;
+
+                if (designation.designationId == parentDesignationId) {
+                    toastr.error("Please select different designation as parent.");
+                    return;
+                }
+
+                designation.parentDesignationId = parentDesignationId;
+
+                saveDesignation(designation);
+            }
+
+            function resetControls() {
+                $("#txtCode").val("");
+                $("#txtName").val("");
+                $("#cmbDesignation").val("").change();
+
+                $("#formModalLabel").text("New designation");
+                $("#txtCode").prop("disabled", false);
+                $("#dvDesignation").show();
+            }
+
+            function saveDesignation(values) {
+                return $.ajax({
+                    url: apiUrl + "Administration/Designations",
+                    method: "POST",
+                    data: JSON.stringify(values),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Designation saved successfully.");
+                        $("#tree-list").dxTreeList("instance").refresh();
+                        bindDesignationList();
+                        $('#formModal').modal('hide');
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindGrid() {
+                dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Administration/users/" + loggedInUserId + "/designation/" + designationId + "/company/" + defaultCompanyId,
+                    key: "userId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "userCode",
+                        },
+                        {
+                            dataField: "fullname",
+                            caption: "Full Name"
+                        },
+                        {
+                            dataField: "displayName",
+                            caption: "Display Name"
+                        },
+                        {
+                            dataField: "email",
+                            caption: "Email Address"
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 120,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (options.value == null) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-edit",
+                                        type: "normal",
+                                        hint: "Edit",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("Edit", "Users")/" + options.data.userId;
+                                        }
+                                    }).appendTo(container);
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "fas fa-code-branch",
+                                        type: "normal",
+                                        hint: "Operational Unit Mapping",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        text: "",
+                                        onClick: function (e) {
+                                            window.location = "@Url.Action("OperationalUnitMapping", "Users")/" + options.data.userId;
+                                        }
+                                    }).appendTo(container);
+                                }
+
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: options.value == null ? "la la-remove" : "la la-check",
+                                    type: "normal",
+                                    hint: options.value == null ? "Deactivate" : "Activate",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        toggleActivation(options.data.userId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }],
+                    onSelectionChanged: function (info) {
+                        console.log(info.selectedRowKeys);
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Users",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    onExporting: function (e) {
+                        e.component.beginUpdate();
+                        e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                    },
+                    onExported: function (e) {
+                        e.component.columnOption("expiryDate", "visible", true);
+                        e.component.endUpdate();
+                    }
+                }).dxDataGrid("instance");
+            }
+
+            function toggleActivation(id) {
+                $.ajax({
+                    url: apiUrl + "Administration/Users/" + id,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    },
+                    complete: function () {
+                        dataGrid.refresh();
+                    }
+                });
+            }
+
+            function toggleActivationDesignation(id) {
+                $.ajax({
+                    url: apiUrl + "Administration/Designations/" + id,
+                    method: "DELETE",
+                    success: function () {
+                        toastr.success("Status updated.");
+                        $("#tree-list").dxTreeList("instance").refresh();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON.exceptionMessage);
+                    }
+                });
+            }
+        });
+    </script>
+}

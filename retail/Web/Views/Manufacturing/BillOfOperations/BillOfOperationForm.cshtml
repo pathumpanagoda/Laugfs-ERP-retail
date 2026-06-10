@@ -1,0 +1,1364 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageHeading;
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Manufacturing
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "BillOfOperations")' class="kt-subheader__breadcrumbs-link">
+                        Bill Of Operations
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <div class="form-group row" id="dvCode" style="display:none">
+                            <div class="col-lg-6">
+                                <label>BOO Code</label>
+                                <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>BOO Description </label><span class="require"> *</span>
+                                <input type="text" class="form-control form-control-sm" id="txtDescription" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Category </label> <span class="require"> *</span>
+                                <select id="cmbCategory" class="form-control form-control-sm kt-select2">
+                                    <option value="">Select an option</option>
+                                    <option value="1">Finished Goods Production</option>
+                                    <option value="2">Semi-Finished Goods Production</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label for="cmbBOOProduct">Product </label> <span class="require"> *</span>
+                                <select class="form-control form-control-sm kt-select2" id="cmbBOOProduct">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="cmbBOM">Bill Of Material </label> <span class="require"> *</span>
+                                <select class="form-control form-control-sm kt-select2" id="cmbBOM">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input id="hiddenId" value="0" type="hidden" />
+                        <input id="hiddenCreationDate" type="hidden" />
+                        <input id="hiddenCreatedUserId" value="0" type="hidden" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Lines
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                        <i class="la la-plus"></i>
+                                        Add Line
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "BillOfOperations")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel">Add Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <div class="form-group row">
+                            <label>Machine Sequence </label>
+                            <input type="number" id="txtSequence" min="1" value="1" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group row">
+                            <label for="cmbMachine" class="form-control-label">Process Or Machine </label> <span class="require">*</span>
+                            <select class="form-control form-control-sm kt-select2" id="cmbMachine">
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <label>Standard Duration for Operation (Mins) </label><span class="require">*</span>
+                            <input type="number" id="txtStandardDuration" min="0" value="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group row">
+                            <label>Handling Time (Mins) </label>
+                            <input type="number" id="txtHandlingTime" min="0" value="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group row">
+                            <label>Hourly Machine Running Standard Rate </label>
+                            <input type="number" id="txtStandardRate" min="0" value="0" class="form-control form-control-sm" disabled>
+                        </div>
+                        <div class="form-group row">
+                            <label>Standard Hourly Labour Rate </label>
+                            <input type="number" id="txtLabourRate" min="0" value="0" class="form-control form-control-sm" disabled>
+                        </div>
+                        <div class="form-group row">
+                            <label>Cum Weight (Kg) </label>
+                            <input type="number" id="txtCumWeight" min="0" value="0" class="form-control form-control-sm">
+                        </div>
+                        <input type="hidden" id="hiddenType" value="1"> @*Main machine = 1 / secondary machine = 2 *@
+                        <input type="hidden" id="lineId" value="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Add Line</button>
+                <button type="button" id="btnDeleteSecondaryMachine" class="btn btn-danger">Delete Secondary Machine</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::LineDetailModal-->
+<div class="modal fade" id="lineDetailModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel2">Add Line Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenBOOLineId" value="0" type="hidden" />
+                    <div class="form-group row">
+                        <label for="cmbProduct" class="form-control-label">Product </label> <span class="require">*</span>
+                        <select class="form-control form-control-sm kt-select2" id="cmbProduct">
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group row">
+                        <label for="cmbUOM" class="form-control-label">Default UOM </label>
+                        <select class="form-control form-control-sm kt-select2" id="cmbUOM" disabled>
+                            <option value="">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="form-group row">
+                        <label>Max Allocatable Quantity </label>
+                        <input type="number" id="txtMaxQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                    </div>
+                    <div class="form-group row">
+                        <div class="kt-radio-inline">
+                            <label class="kt-radio">
+                                <input type="radio" name="radioAllocationType" id="radioAllocationTypeValue" checked> Value
+                                <span></span>
+                            </label>
+                            <label class="kt-radio">
+                                <input type="radio" name="radioAllocationType" id="radioAllocationTypePct"> Percentage
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="dvQuantity">
+                        <label>Quantity </label><span class="require">*</span>
+                        <input type="text" id="txtQuantity" min="0" value="0" class="form-control form-control-sm bootstrap-touchspin-vertical-btn">
+                    </div>
+                    <div class="form-group row" id="dvPercentage">
+                        <label>Percentage </label><span class="require">*</span>
+                        <input type="number" id="txtPercentage" min="0" value="0" class="form-control form-control-sm">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddDetailLine" class="btn btn-primary">Add Line</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div id="lineDetailsContainer" style="width:100%"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section scripts{
+    <script>
+        $(function () {
+            let vm = {
+                billOfOperationId: 0,
+                billOfOperationLines: []
+            };
+
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            const loggedInUserId = parseInt($("#hiddenUserId").val());
+            const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+            const billOfOperationId = @ViewBag.Id;
+
+            let linesGrid = null;
+            let lineDetailsGrid = null;
+
+            bindMachineList();
+
+            if (billOfOperationId > 0) {
+                initModel();
+                $("#dvCode").show();
+            }
+            else {
+                bindLinesGrid();
+                $("#dvCode").hide();
+            }
+
+            radioCheckChange();
+
+            $("#cmbCategory").change(function () {
+                let categoryEnum = parseInt($("#cmbCategory").val());
+
+                bindBOOProductList(categoryEnum);
+            });
+
+            $("#cmbBOOProduct").change(function () {
+                bindBOMList();
+            });
+
+            $("#radioAllocationTypeValue").on("change", function () {
+                radioCheckChange();
+            });
+
+            $("#radioAllocationTypePct").on("change", function () {
+                radioCheckChange();
+            });
+
+            function radioCheckChange() {
+                let radioCheckEnum = $('#radioAllocationTypeValue').is(':checked') ? 1 : $('#radioAllocationTypePct').is(':checked') ? 2 : null;
+
+                if (radioCheckEnum == 1) {
+                    $('#dvQuantity').show();
+                    $('#dvPercentage').hide();
+                }
+                else if (radioCheckEnum == 2) {
+                    $('#dvQuantity').hide();
+                    $('#dvPercentage').show();
+                }
+            }
+
+            $("#btnNewLine").on("click", function () {
+                $("#formCompanyModalLabel").text("Add Line");
+                $("#hiddenType").val(1);
+                $("#txtSequence").prop("disabled", false);
+                $("#btnDeleteSecondaryMachine").hide();
+
+                $('#lineModal').modal('show');
+            });
+
+            $("#btnAddLine").click(function () {
+                addLine();
+            });
+
+            $("#btnDeleteSecondaryMachine").click(function () {
+            removeSecondaryMachine();
+            });
+
+            function showLineDetailsModal(lineData) {
+                $("#hiddenBOOLineId").val(lineData.generatedId);
+
+                $("#cmbProduct").val("").trigger("change");
+                $("#cmbUOM").val("").trigger("change");
+                $("#txtQuantity").val("0");
+                $("#txtPercentage").val("0");
+                $("#txtMaxQty").val("0");
+
+                $('#lineDetailModal').modal('show');
+                bindProductList();
+
+                //if adding components to exising invoice line, we have to remove the exising components and add again one by one.
+                //otherwise newly added components will get lost
+                if (lineData.billOfOperationLineId > 0) {
+                    var indexesToRemove = [];
+                    $.each(lineData.billOfOperationLineDetails, function (index, item) {
+                        if (item.billOfOperationLineDetailId > 0) {
+                            indexesToRemove.push(index);
+                        }
+                    });
+
+                    if (indexesToRemove.length > 0) {
+                        for (i = indexesToRemove.length - 1; i > -1; i--) {
+                            lineData.billOfOperationLineDetails.splice(indexesToRemove[i], 1);
+                        }
+                    }
+
+                    $.ajax({
+                        url: apiUrl + "Manufacturing/BillOfOperationLineDetails/" + lineData.billOfOperationLineId,
+                        method: "GET",
+                        success: function (result) {
+                            result.forEach(function (s) {
+                                lineData.billOfOperationLineDetails.push(s);
+                            });
+
+                            bindLineDetailsGrid(lineData.billOfOperationLineDetails);
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        }
+                    });
+                }
+                else {
+                    bindLineDetailsGrid(lineData.billOfOperationLineDetails);
+                }
+            }
+
+            $("#btnAddDetailLine").click(function () {
+                addLineDetails();
+            });
+
+            $("#btnSave").click(function () {
+                saveFormData();
+            });
+
+            function initModel() {
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfOperations/Single/" + billOfOperationId,
+                    method: "GET",
+                    success: function (result) {
+                        vm = result;
+
+                        $.ajax({
+                            url: apiUrl + "Manufacturing/BillOfOperationLines/" + billOfOperationId,
+                            method: "GET",
+                            success: function (result) {
+                                vm.billOfOperationLines = result;
+
+                                bindControls();
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                            }
+                        });
+
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindControls() {
+                $("#txtCode").val(vm.boocode);
+                $("#txtDescription").val(vm.boodescription);
+                $("#cmbCategory").val(vm.categoryEnum).trigger("change");
+                $("#cmbBOOProduct").val(vm.productId).trigger("change");
+                $("#cmbBOM").val(vm.billOfMaterialId).trigger("change");
+
+                bindLinesGrid();
+            }
+
+            //for secondary machines
+            function showLineModal(lineData) {
+                $("#formCompanyModalLabel").text("Add Secondary Machine");
+
+                $("#hiddenType").val(2);
+                $("#lineId").val(lineData.generatedId);
+                $("#txtSequence").val(lineData.sequenceNo);
+                $("#cmbMachine").val(lineData.secondaryMachineId).change();
+                $("#txtStandardDuration").val(lineData.secondaryStandardDuration);
+                $("#txtHandlingTime").val(lineData.secondaryHandlingTime);
+                $("#txtStandardRate").val(lineData.secondaryStandardRate);
+                $("#txtLabourRate").val(lineData.secondaryLabourRate);
+
+                if (lineData.secondaryMachineId)
+                    $("#btnDeleteSecondaryMachine").show();
+                else 
+                    $("#btnDeleteSecondaryMachine").hide();
+
+                $("#txtSequence").prop("disabled", true);
+                $('#lineModal').modal('show');
+            }
+
+            function addLine() {
+                let type = parseInt($("#hiddenType").val());
+                let billOfOperationLineId = parseInt($("#lineId").val());
+                let sequenceNo = parseInt($("#txtSequence").val());
+                let machineId = parseInt($("#cmbMachine").val());
+                let standardDuration = parseFloat($("#txtStandardDuration").val());
+                let handlingTime = parseFloat($("#txtHandlingTime").val());
+                let standardRate = parseFloat($("#txtStandardRate").val());
+                let labourRate = parseFloat($("#txtLabourRate").val());
+                let cumWeight = parseFloat($("#txtCumWeight").val());
+                let modifiedUserId = loggedInUserId;
+
+                if (isNaN(sequenceNo)) {
+                    toastr.error("Please enter a valid sequence No.");
+                    return;
+                }
+                if (isNaN(machineId)) {
+                    toastr.error("Please select a machine Or process.");
+                    return;
+                }
+                if (isNaN(standardDuration) || standardDuration == 0) {
+                    toastr.error("Please enter the standard duration for operation.");
+                    return;
+                }
+                if (isNaN(handlingTime)) {
+                    handlingTime == 0
+                }
+                if (isNaN(labourRate)) {
+                    labourRate == 0
+                }
+                if (isNaN(standardRate)) {
+                    standardRate == 0
+                }
+
+                if (type == 1) {
+                    //check for duplicate item
+                    var duplicateItem = false;
+                    var duplicateSequenceNo = false;
+                    vm.billOfOperationLines.forEach(function (s) {
+                        if (s.machineId == machineId)
+                            duplicateItem = true;
+
+                        if (s.sequenceNo == sequenceNo)
+                            duplicateSequenceNo = true;
+                    });
+
+                    if (duplicateItem) {
+                        toastr.error("machine/process already added.");
+                        return;
+                    }
+
+                    if (duplicateSequenceNo) {
+                        toastr.error("Machine sequence already added.");
+                        return;
+                    }
+
+                    $("#btnAddLine").attr("disabled", "disabled");
+
+                    let line = {
+                        sequenceNo,
+                        machineId,
+                        standardDuration,
+                        handlingTime,
+                        cumWeight,
+                        standardRate,
+                        labourRate,
+                        modifiedUserId
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Manufacturing/BillOfOperationLines",
+                        method: "POST",
+                        data: JSON.stringify(line),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (result) {
+                            result.generatedId = generateUUID();
+                            result.billOfOperationLineDetails = [];
+
+                            vm.billOfOperationLines.push(result);
+
+                            linesGrid.refresh();
+                            clearFields();
+
+                            $("#btnAddLine").removeAttr("disabled");
+                            $('#lineModal').modal('hide');
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                            $("#btnAddLine").removeAttr("disabled");
+                        }
+                    });
+                }
+                else if (type == 2) {
+                    let line = vm.billOfOperationLines.find(p => p.sequenceNo == sequenceNo);
+
+                    //check for duplicate item
+                    var duplicateItem = false;
+                    vm.billOfOperationLines.forEach(function (s) {
+                        if (s.secondaryMachineId == machineId && s.sequenceNo != sequenceNo)
+                            duplicateItem = true;
+                    });
+
+                    if (duplicateItem) {
+                        toastr.error("machine/process already added.");
+                        return;
+                    }
+
+                    $("#btnAddLine").attr("disabled", "disabled");
+
+                    $.ajax({
+                        url: apiUrl + "Manufacturing/Machines/Single/" + machineId,
+                        method: "GET",
+                        success: function (result) {
+                            line.secondaryMachineId = machineId;
+                            line.secondaryMachineName = result.machineName;
+                            line.secondaryStandardRate = result.standardRate;
+                            line.secondaryLabourRate = result.labourRate;
+                            line.secondaryStandardDuration = standardDuration;
+                            line.secondaryHandlingTime = handlingTime;
+
+                            linesGrid.refresh();
+                            clearFields();
+
+                            $("#btnAddLine").removeAttr("disabled");
+                            $('#lineModal').modal('hide');
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                            $("#btnAddLine").removeAttr("disabled");
+                        }
+                    });
+                }
+            }
+
+            function addLineDetails() {
+                let billOfOperationLineGeneratedId = $("#hiddenBOOLineId").val();
+                let productId = parseInt($("#cmbProduct").val());
+                let typeEnum = $('#radioAllocationTypeValue').is(':checked') ? 1 : $('#radioAllocationTypePct').is(':checked') ? 2 : null;
+                let maxQty = parseFloat($("#txtMaxQty").val());
+                let quantity = 0;
+                let allocatedPct = 0;
+                let modifiedUserId = loggedInUserId;
+
+                if (isNaN(productId)) {
+                    toastr.error("Please select a product.");
+                    return;
+                }
+                if (isNaN(typeEnum)) {
+                    toastr.error("Please select an allocation method");
+                    return;
+                }
+
+                if (typeEnum == 1) {
+                    quantity = parseInt($("#txtQuantity").val());
+
+                    if (quantity > maxQty) {
+                        toastr.error("quantity cannot exceed max allocatable quantity. Please enter a valid quantity.");
+                        return;
+                    }
+                    if (quantity == 0) {
+                        toastr.error("quantity cannot be 0. Please enter a valid quantity..");
+                        return;
+                    }
+                }
+                if (typeEnum == 2) {
+                    allocatedPct = parseFloat($("#txtPercentage").val());
+
+                    if (allocatedPct > 100) {
+                        toastr.error("Percentage cannot exceed 100. Please enter a valid percentage for quantity field.");
+                        return;
+                    }
+                    if (allocatedPct == 0) {
+                        toastr.error("Percentage cannot be 0. Please enter a valid percentage for quantity/percentage field.");
+                        return;
+                    }
+                }
+
+                let billOfOperationLine = vm.billOfOperationLines.find(p => p.generatedId == billOfOperationLineGeneratedId);
+
+                if (billOfOperationLine.billOfOperationLineDetails != null) {
+
+                    //check for duplicate item
+                    var duplicateItem = false;
+                    var multiTypes = false;
+                    var qty = 0;
+                    var pct = 0;
+
+                    billOfOperationLine.billOfOperationLineDetails.forEach(function (s) {
+                        if (s.productId == productId)
+                            duplicateItem = true;
+
+                        if (s.typeEnum != typeEnum)
+                            multiTypes = true;
+                        else {
+                            if (typeEnum == 2)
+                                pct += s.allocatedPct
+                        }
+                    });
+
+                    if (duplicateItem) {
+                        toastr.error("product already added.");
+                        return;
+                    }
+
+                    if (multiTypes) {
+                        toastr.error("Cannot allocate mix mode. Please select the correct allocation method.");
+                        return;
+                    }
+
+                    if (typeEnum == 2) {
+                        if ((pct > 100)) {
+                            toastr.error("Percentage cannot exceed 100. Please enter a valid percentage for quantity field.");
+                            return;
+                        }
+
+                        quantity = parseInt(maxQty * allocatedPct / 100);
+                    }
+
+                }
+
+                $("#btnAddDetailLine").attr("disabled", "disabled");
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/" + productId,
+                    method: "GET",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        let line = {
+                            generatedId: generateUUID(),
+                            billOfOperationLineGeneratedId,
+                            productId,
+                            typeEnum,
+                            quantity,
+                            allocatedPct,
+                            modifiedUserId
+                        };
+
+                        line.productName = result.productDescription;
+                        line.unitOfMeasureId = result.defaultUnitOfMeasureId;
+                        line.unitOfMeasure = result.defaultUOM;
+
+                        billOfOperationLine.billOfOperationLineDetails.push(line);
+                        bindLineDetailsGrid(billOfOperationLine.billOfOperationLineDetails);
+
+                        $("#txtQuantity").val("0");
+                        $("#txtPercentage").val("0");
+                        $("#cmbProduct").val("").trigger("change");
+                        $("#cmbUOM").val("").trigger("change");
+
+                        $("#btnAddDetailLine").removeAttr("disabled");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                        $("#btnAddDetailLine").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function removeSecondaryMachine() {
+                let billOfOperationLineId = parseInt($("#lineId").val());
+                let action = "Delete Secondary Machine";
+
+                let line = {
+                    billOfOperationLineId,
+                    action
+                };
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                });
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The secondary machine will be deleted!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: apiUrl + "Manufacturing/BillOfOperationLines",
+                            method: "PUT",
+                            data: JSON.stringify(line),
+                            contentType: "application/json; charset=utf-8",
+                            success: function () {
+                                let line = vm.billOfOperationLines.find(p => p.generatedId == billOfOperationLineId);
+                                line.secondaryMachineId = null;
+                                line.secondaryMachineName = null;
+                                line.secondaryStandardRate = null;
+                                line.secondaryLabourRate = null;
+                                line.secondaryStandardDuration = null;
+                                line.secondaryHandlingTime = null;
+
+                                linesGrid.refresh();
+                                $('#lineModal').modal('hide');
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                                $("#btnAddLine").removeAttr("disabled");
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                });
+            }
+
+            function bindLinesGrid() {
+                linesGrid = $("#linesContainer").dxDataGrid({
+                    dataSource: vm.billOfOperationLines,
+                    key: "generatedId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "sequenceNo",
+                            sortOrder: "asc",
+                            sortIndex: 1,
+                            width: 100
+                        },
+                        {
+                            dataField: "machineCode",
+                            caption: "Process/Machine Code",
+                            width: 100
+                        },
+                        {
+                            dataField: "machineName",
+                            caption: "Process/Machine",
+                            width: 200
+                        },
+                        {
+                            dataField: "standardDuration",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "handlingTime",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "standardRate",
+                            caption: "Std Machine Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "labourRate",
+                            caption: "Std Labour Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "cumWeight",
+                            caption: "Cum Weight (Kg)",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryMachineName",
+                            caption: "Secondary Process/Machine",
+                            width: 200
+                        },
+                        {
+                            dataField: "secondaryStandardDuration",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryHandlingTime",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryStandardRate",
+                            caption: "Secondary Std Machine Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "secondaryLabourRate",
+                            caption: "Secondary Std Labour Rate",
+                            format: "#,##0.00",
+                            width: 100
+                        },
+                        {
+                            dataField: "generatedId",
+                            caption: "Actions",
+                            width: 100,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-arrow-left",
+                                    type: "normal",
+                                    hint: "Add Detail Line",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    text: "",
+                                    onClick: function (e) {
+                                        showLineDetailsModal(options.data);
+                                    }
+                                }).appendTo(container);
+
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-bars",
+                                    type: "normal",
+                                    hint: "Add Secondary Machine",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    text: "",
+                                    onClick: function (e) {
+                                        showLineModal(options.data);
+                                    }
+                                }).appendTo(container);
+
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Remove",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        removeLine(options.data.generatedId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindLineDetailsGrid(billOfOperationLineDetails) {
+                lineDetailsGrid = $("#lineDetailsContainer").dxDataGrid({
+                    dataSource: billOfOperationLineDetails,
+                    key: "generatedId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "productName",
+                            caption: "Component",
+                            width: 150
+                        },
+                        {
+                            dataField: "unitOfMeasure",
+                            caption: "UOM",
+                            width: 70
+                        },
+                        {
+                            dataField: "quantity",
+                            format: "#,##0",
+                            width: 70
+                        },
+                        {
+                            dataField: "allocatedPct",
+                            format: "#,##0.00",
+                            width: 80
+                        },
+                        {
+                            dataField: "generatedId",
+                            caption: "Remove",
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    hint: "Remove",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        removeLineDetail(options.data);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    ],
+                    wordWrapEnabled: true,
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: false
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            function bindBOOProductList(categoryEnum) {
+                $("#cmbBOOProduct").empty();
+                $("#cmbBOOProduct").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/GetFinishedGoodsShortList/Company/" + defaultCompanyId + "/Category/" + categoryEnum,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbBOOProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbBOOProduct").val(vm.productId).trigger("change");
+                    }
+                });
+            }
+
+            function bindMachineList() {
+                $("#cmbMachine").empty();
+                $("#cmbMachine").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Machines/ShortList/" + defaultCompanyId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbMachine").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindBOMList() {
+                let productId = parseInt($("#cmbBOOProduct").val());
+
+                if (isNaN(productId))
+                    return;
+
+                $("#cmbBOM").empty();
+                $("#cmbBOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfMaterials/ShortList/" + defaultCompanyId + "/Product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbBOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText)
+                    },
+                    complete: function () {
+                        if (@ViewBag.Id > 0)
+                            $("#cmbBOM").val(vm.billOfMaterialId).trigger("change");
+                    }
+
+                });
+            }
+
+            $("#cmbMachine").change(function () {
+                getMachineDetails();
+            });
+
+            function getMachineDetails() {
+                let machineId = parseInt($("#cmbMachine").val());
+
+                if (isNaN(machineId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/Machines/Single/" + machineId,
+                    method: "GET",
+                    success: function (result) {
+                        $("#txtStandardRate").val(result.standardRate);
+                        $("#txtLabourRate").val(result.labourRate);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindProductList() {
+                $("#cmbProduct").empty();
+                $("#cmbProduct").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                let billOfMaterialId = parseInt($("#cmbBOM").val());
+
+                if (isNaN(billOfMaterialId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/GetRawMaterialsByBOMShortList/Company/" + defaultCompanyId + "/BOM/" + billOfMaterialId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbProduct").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            $("#cmbProduct").change(function () {
+                getProductDetails();
+                getMaxAllocatableQtyDetails();
+
+            });
+
+            function getProductDetails() {
+                let productId = parseInt($("#cmbProduct").val());
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/Products/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        bindUOMList(result.defaultUnitOfMeasureId);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getMaxAllocatableQtyDetails() {
+
+                let billOfMaterialId = parseInt($("#cmbBOM").val());
+                let productId = parseInt($("#cmbProduct").val());
+
+                if (isNaN(billOfMaterialId))
+                    return;
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfMaterialLines/GetRawMaterialsByBOM/" + billOfMaterialId + "/Product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $("#txtMaxQty").val(result.quantity);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function bindUOMList(defaultUnitOfMeasureId) {
+                let productId = parseInt($("#cmbProduct").val());
+
+                $("#cmbUOM").empty();
+                $("#cmbUOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (defaultUnitOfMeasureId)
+                            $("#cmbUOM").val(defaultUnitOfMeasureId).change();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+            function removeLine(generatedId) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        var indexToRemove = -1;
+                        $.each(vm.billOfOperationLines, function (index, item) {
+                            if (item.generatedId == generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            vm.billOfOperationLines.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+
+                            linesGrid.refresh();
+                        }
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            function removeLineDetail(lineDetail) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Are you sure?',
+                    text: "The line will be removed!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.value) {
+                        let billOfOperationLine = vm.billOfOperationLines.find(p => p.generatedId == lineDetail.billOfOperationLineGeneratedId);
+
+                        var indexToRemove = -1;
+                        $.each(billOfOperationLine.billOfOperationLineDetails, function (index, item) {
+                            if (item.generatedId == lineDetail.generatedId) {
+                                indexToRemove = index;
+                            }
+                        });
+
+                        if (indexToRemove > -1) {
+                            billOfOperationLine.billOfOperationLineDetails.splice(indexToRemove, 1);
+                            toastr.success("Line removed.");
+
+                            lineDetailsGrid.refresh();
+                        }
+
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                    }
+                })
+            }
+
+            function clearFields() {
+                $("#txtSequence").val("1");
+                $("#cmbMachine").val("").trigger("change");
+                $("#txtStandardDuration").val("0");
+                $("#txtHandlingTime").val("0");
+                $("#txtStandardRate").val("0");
+                $("#txtLabourRate").val("0");
+                $("#lineId").val("0");
+            }
+
+            function saveFormData() {
+                let boodescription = $("#txtDescription").val();
+                let categoryEnum = parseInt($("#cmbCategory").val());
+                let productId = parseInt($("#cmbBOOProduct").val());
+                let billOfMaterialId = parseInt($("#cmbBOM").val());
+                let modifiedUserId = loggedInUserId;
+                let companyId = defaultCompanyId;
+
+                if (isNaN(categoryEnum)) {
+                    toastr.error("Please select a category.");
+                    return;
+                }
+                if (boodescription.length == 0) {
+                    toastr.error("Please enter a valid description.");
+                    return;
+                }
+                if (isNaN(productId)) {
+                    toastr.error("Please select a product.");
+                    return;
+                }
+
+                if (isNaN(billOfMaterialId)) {
+                    toastr.error("Please select a valid bill of material.");
+                    return;
+                }
+
+                $("#btnSave").attr("disabled", "disabled");
+
+                vm.billOfOperationId = billOfOperationId;
+                vm.boodescription = boodescription;
+                vm.categoryEnum = categoryEnum;
+                vm.productId = productId;
+                vm.billOfMaterialId = billOfMaterialId;
+                vm.modifiedUserId = modifiedUserId;
+                vm.companyId = companyId;
+
+                console.log(JSON.stringify(vm));
+
+                $.ajax({
+                    url: apiUrl + "Manufacturing/BillOfOperations",
+                    method: "POST",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Record saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "BillOfOperations")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnSave").removeAttr("disabled");
+                    }
+                });
+            }
+        });
+
+        $('#txtQuantity').TouchSpin({
+                buttondown_class: 'btn btn-secondary',
+                buttonup_class: 'btn btn-secondary',
+                verticalbuttons: true,
+                verticalup: '<i class="la la-angle-up"></i>',
+                verticaldown: '<i class="la la-angle-down"></i>',
+                min: 0,
+                max: 9999999999999999999
+            });
+    </script>
+}

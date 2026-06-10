@@ -1,0 +1,128 @@
+﻿@{
+    ViewBag.Title = "All Companies";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Administration
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__body">
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="tab-content">
+                                <div id="openTab" class="tab-pane fade show active">
+                                    <div id="gridContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function () {
+        let companyData = []; // Define the global variable for company data
+
+        // Function to apply header styling
+        function applyHeaderStyling() {
+            $(".dx-datagrid-headers").css({
+                "background-color": "",
+                "color": ""
+            });
+
+            $(".dx-header-row > td").css({
+                "background-color": "#5867DD",
+                "color": "white",
+                "font-weight": "bold"
+            });
+        }
+
+        // Function to load company data using the new endpoint
+        function loadCompanyData() {
+            return $.ajax({
+                url: apiUrl +"Administration/Companies",
+                method: "GET",
+                success: function (result) {
+                    if (result && result.data) {
+                        companyData = result.data;
+                        console.log(result);
+                    } else {
+                        companyData = [];
+                        console.log("No data returned or unexpected format");
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.log("Error loading company data:", jqXHR.responseText);
+                    toastr.error("Failed to load company data");
+                    companyData = [];
+                }
+            });
+        }
+
+        function bindDataGrid() {
+            let $gridContainer = $("#gridContainer");
+
+            if ($gridContainer.hasClass("dx-widget")) {
+                let gridInstance = $gridContainer.dxDataGrid("instance");
+                if (gridInstance) {
+                    gridInstance.option("dataSource", companyData);
+                    applyHeaderStyling(); // Apply styling when data changes
+                    return;
+                }
+            }
+
+            $gridContainer.dxDataGrid({
+                dataSource: companyData,
+                keyExpr: "companyId", // Using appropriate case for property name
+                selection: { mode: "multiple", showCheckBoxesMode: "always" },
+                columns: [
+                    { type: "selection", width: 50 },
+                    { dataField: "companyCode", caption: "Company Code" },
+                    { dataField: "companyName", caption: "Company Name" },
+                    { dataField: "creationDate", caption: "Creation Date", dataType: "date", format: "yyyy-MM-dd" },
+                    // Add more columns as needed based on your company model
+                  
+                ],
+                paging: { pageSize: 10 },
+                filterRow: { visible: true },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                onContentReady: function () {
+                    applyHeaderStyling(); // Apply styling when grid is ready
+                }
+            });
+        }
+
+        // Initialize with company data
+        loadCompanyData().then(function () {
+            bindDataGrid();
+        });
+    });
+</script>

@@ -1,0 +1,447 @@
+﻿﻿
+@{
+    ViewBag.Title = "New Item";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "ProductList")' class="kt-subheader__breadcrumbs-link">
+                        Items
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Items Information
+                            </h3>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="productForm">
+                        <div class="kt-portlet__body">
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="productDescription">Description </label> <span class="require">*</span>
+                                    <input type="text" class="form-control form-control-sm" id="productDescription" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label for="categoryName">Category </label> <span class="require">*</span>
+                                    <select class="form-control  kt-select2 form-control-sm" id="categoryId">
+                                        <option value="">Select an option</option>
+                                        <option value="1">Finished Goods</option>
+                                        <option value="2">Semi-Finished Goods</option>
+                                        <option value="3">Consumables</option>
+                                        <option value="4">Scrap</option>
+                                        <option value="5">Other</option>
+                                        <option value="6">Service (Non Inventory)</option>
+                                        <option value="8">Raw Materials</option>
+                                        <option value="9">Repair - Boiler</option>
+                                        <option value="10">Repair & maintenance - Mixing</option>
+                                        <option value="11">Repair - Moulds</option>
+                                        <option value="12">Repair - Press Line 1</option>
+                                        <option value="13">Repair - Press Line 2</option>
+                                        <option value="14">Repair - Press Line 3</option>
+                                        <option value="15">Repair - Press Line 4</option>
+                                        <option value="16">Repair - Press 5</option>
+                                        <option value="17">Repair - Press 6</option>
+                                        <option value="18">Repair - Press 7</option>
+                                        <option value="19">Repair - Consumables</option>
+                                        <option value="20">Repair - Forklift</option>
+                                        <option value="21">Repair - Lab Equipment</option>
+                                        <option value="22">Repair - Services</option>
+                                        <option value="23">Repair - Tyre</option>
+                                        <option value="24">Repair & Maintenance - Building</option>
+                                        <option value="25">Repair & Maintenance - Office</option>
+                                        <option value="26">Repair & Maintenance - Motor V</option>
+                                        <option value="27">Welfare</option>
+                                        <option value="28">Consultation Fees</option>
+                                        <option value="29">Travelling - Local</option>
+                                        <option value="30">Courier Charges</option>
+                                        <option value="31">Transport (Forklift Hiring)</option>
+                                        <option value="32">Transport (Vehicle Hiring)</option>
+                                        <option value="33">Contract Labour charges</option>
+                                        <option value="34">Factory Maintenance</option>
+                                        <option value="35">Packing Material</option>
+                                        <option value="36">Engineering Item - Stock</option>
+                                        <option value="37">General Items - Stocks</option>
+                                        <option value="38">Lubricants & Others</option>
+                                        <option value="39">Marketing Expenses</option>
+                                        <option value="40">Production Consumables</option>
+                                        <option value="41">Vehicle Tyres</option>
+                                        <option value="42">Finished Goods - PVC</option>
+                                        <option value="43">Finished Goods - Agro Horse</option>
+                                        <option value="44">Finished Goods - Water Tank</option>
+                                        <option value="45">Finished Goods - Net</option>
+                                        <option value="46">Finished Goods - Skim Coat</option>
+                                        <option value="47">Finished Goods - Clear Horse</option>
+                                        <option value="48">Finished Goods - Fittings</option>
+                                        <option value="49">Finished Goods - Braided Hose</option>
+                                        <option value="50">Finished Goods - Solvent Cement</option>
+                                        <option value="51">Conveyor Belt</option>
+                                        <option value="52">Electrical</option>
+                                        <option value="53">Electrical - Brush</option>
+                                        <option value="54">Electrical - Bulbs</option>
+                                        <option value="55">Electrical - Cable</option>
+                                        <option value="56">Electrical - Contactor</option>
+                                        <option value="57">Electrical - Ferrule</option>
+                                        <option value="58">Electrical - Fuse</option>
+                                        <option value="59">Electrical - Lug</option>
+                                        <option value="60">Electrical - Power Supply</option>
+                                        <option value="61">Electrical - Relay</option>
+                                        <option value="62">Electrical - Sensors</option>
+                                        <option value="63">Electrical - Sleave</option>
+                                        <option value="64">Electrical - Switches</option>
+                                        <option value="65">Electronic - Computer Parts</option>
+                                        <option value="66">Electronic - Plc</option>
+                                        <option value="67">Hydraulic</option>
+                                        <option value="68">Hydraulic - Nipel</option>
+                                        <option value="69">Hydraulic - Seal</option>
+                                        <option value="70">Hydraulic - Valve</option>
+                                        <option value="71">Lubricants</option>
+                                        <option value="72">Lubricants - Rubber Logs</option>
+                                        <option value="73">Mechanical - Bearing</option>
+                                        <option value="74">Mechanical - GI</option>
+                                        <option value="75">Mechanical - PVC</option>
+                                        <option value="76">Mechanical - Steam</option>
+                                        <option value="77">Mechanical - Welded</option>
+                                        <option value="78">Nut & Bolt</option>
+                                        <option value="79">Pneumatic</option>
+                                        <option value="80">Repair - Press Line 5</option>
+                                        <option value="81">Repair - Press Line 6</option>
+                                        <option value="82">Repair - Press Line 7</option>
+                                        <option value="83">Repair - Mixing Dept</option>
+                                        <option value="84">Repair - Office Equipment</option>
+                                        <option value="85">Stationery</option>
+                                        <option value="86">Travelling</option>
+                                        <option value="87">Vehicle Repair</option>
+                                        <option value="88">Building</option>
+                                        <option value="89">Furniture</option>
+                                        <option value="90">Office Equipment</option>
+                                        <option value="91">Computer</option>
+                                        <option value="92">Motor Vehicle</option>
+                                        <option value="93">Warehouse Building</option>
+                                        <option value="94">Plant & Machinery</option>
+                                        <option value="95">Tools & Equipment</option>
+                                        <option value="96">Other-Factory Maintenance</option>
+                                        <option value="97">Other-Machinery Maintenance</option>
+                                        <option value="98">Other-Vehicle Maintenance</option>
+                                        <option value="99">Other-Office/Computer Maintenance</option>
+                                        <option value="100">Engineering Consumables</option>
+                                        <option value="101">Repair - Extruder Machine-1</option>
+                                        <option value="102">Repair - Extruder Machine-2</option>
+                                        <option value="103">Repair - Extruder Machine-3</option>
+                                        <option value="104">Repair - Extruder Machine-4</option>
+                                        <option value="105">Repair - Extruder Machine-5</option>
+                                        <option value="106">Repair - Extruder Machine-6</option>
+                                        <option value="107">Repair - Extruder Machine-7</option>
+                                        <option value="108">Repair - Extruder Machine-8</option>
+                                        <option value="109">Repair - Extruder Machine-9</option>
+                                        <option value="110">Repair - Extruder Machine-10</option>
+                                        <option value="111">Repair - Extruder Machine-11</option>
+                                        <option value="112">Repair - Extruder Machine-12</option>
+                                        <option value="113">Printing and Stationary (Non-Inventory)</option>
+                                        <option value="114">Repair, Maintanance and Service-Motor Vehicle (Non-Inventory)</option>
+                                        <option value="115">Repair, Maintanance and Service-Machinary (Non-Inventory)</option>
+                                        <option value="116">Repair and Maintanance-Building (Non-Inventory)</option>
+                                        <option value="117">Repair and Maintanance-Office (Non-Inventory)</option>
+                                        <option value="118">Repair and Maintanance-Electrical (Non-Inventory)</option>
+                                        <option value="119">Repair and Maintanance-Other (Non-Inventory)</option>
+                                        <option value="120">Packing Materials (Non-Inventory)</option>
+                                        <option value="121">Fuel & Lub Oil- Motor Vehicle (Non-Inventory)</option>
+                                        <option value="122">Other Consumable Items  (Non-Inventory)</option>
+                                        <option value="123">Repair - Extruder Machine-1  (Non-Inventory)</option>
+                                        <option value="124">Repair - Extruder Machine-2  (Non-Inventory)</option>
+                                        <option value="125">Repair - Extruder Machine-3  (Non-Inventory)</option>
+                                        <option value="126">Repair - Extruder Machine-4  (Non-Inventory)</option>
+                                        <option value="127">Repair - Extruder Machine-5  (Non-Inventory)</option>
+                                        <option value="128">Repair - Extruder Machine-6  (Non-Inventory)</option>
+                                        <option value="129">Repair - Extruder Machine-7  (Non-Inventory)</option>
+                                        <option value="130">Repair - Extruder Machine-8  (Non-Inventory)</option>
+                                        <option value="131">Repair - Extruder Machine-9  (Non-Inventory)</option>
+                                        <option value="132">Repair - Extruder Machine-10 (Non-Inventory)</option>
+                                        <option value="133">Repair - Extruder Machine-11 (Non-Inventory)</option>
+                                        <option value="134">Repair - Extruder Machine-12 (Non-Inventory)</option>
+                                        <option value="135">Fuel & Lub Oil- Generator (Non-Inventory)</option>
+                                        <option value="136">Welfare (Non-Inventory)</option>
+                                        <option value="137">Finished Goods - Compounds</option>
+                                        <option value="138">Factory Maintenance - Inventory</option>
+                                        <option value="139">Lab Equipment (Asset)</option>
+                                        <option value="140">LabExpenses (Inventory)</option>
+                                        <option value="141">LabExpenses (NonInventory)</option>
+                                        <option value="142">Voucher</option>
+                                        <option value="143">Solvant Filling Machine</option>
+                                        <option value="144">PVC Thread Cutting Machine</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <button type="button" id="btnCancel" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+@section scripts{
+
+    <script>
+            $(function () {
+
+                //let vm = {
+                //    categoryId: 0,
+                //    productDescription: "",
+
+                //    companyId: null,
+                //    defaultUnitOfMeasureId: null,
+                //    categoryId: null,
+                //    licenseTypeEnum: null,
+                //    productHierarchyId1: null,
+                //    productHierarchyId2: null,
+                //    productHierarchyId3: null,
+                //    productHierarchyId4: null,
+                //    productHierarchyId5: null,
+                //    productHierarchyId6: null,
+                //    brandId: null,
+                //    productTypeId: null,
+                //    categoryEnum: null,
+                //    costingMethodEnum: null,
+                //    movementMethodEnum: null,
+                //    serialBatchCheckEnum: null,
+                //    stockManagementMethodEnum: null,
+                //    natureEnum: null,
+                //    defaultWarehouseId: null,
+                //    maximumLevel: null,
+                //    safetyLevel: null,
+                //    reorderLevel: null,
+                //    reorderQuantity: null,
+                //    bufferStock: null,
+                //    leadDays: null,
+                //    tolerance: null,
+                //    creationDate: null,
+                //    createdUserId: null,
+                //    modifiedUserId: null,
+                //    expiryDate: null,
+                //    transferQuantity: null,
+                //    balanceQuantity: null,
+                //    lastPurchasePrice: null,
+                //    averageWeight: null,
+                //};
+
+                const selectedProductId = @ViewBag.SelectedProductId;
+
+                let newProductId = 0;
+                //let productId = $("#hiddenProductId").val();
+                // console.log($("#hiddenProductId").val());
+                if (selectedProductId != undefined || selectedProductId > 0) {
+                    newProductId = selectedProductId;
+                }
+
+                let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+                const modifiedUserId = parseInt($("#hiddenUserId").val());
+
+                    $("#btnSave").click(function () {
+                        saveFormData();
+                    });
+
+                    $("#btnCancel").click(function () {
+                        $("#productForm")[0].reset();
+                    });
+
+                    function saveFormData() {
+                        let categoryId = parseInt($("#categoryId").val());
+                        let productDescription = $("#productDescription").val();
+
+                        let productId = parseInt(selectedProductId) || 0;
+               
+                        let productCode = $("#hiddenProductCode").val(); // Default product code
+
+                        //if (newProductId > 0) {
+                        //    productId = newProductId;
+                        //}
+
+                        let supplierProducts = [];
+                        let companyId = defaultCompanyId || 0;
+                        let licenseTypeEnum = 0;
+
+                    
+                        let defaultUnitOfMeasureId = parseInt($("#pUnit").val()) || 1; // Default UOM
+                        let secondoryUnitOfMeasureId = parseInt($("#cmbSecondaryUOM").val()) || 2;
+                        let costingMethodEnum = parseInt($("#cmbCostingMethod").val()) || 1; // Default costing method
+                        let productHierarchyId1 = parseInt($("#cmbLevel1").val()) || 2;
+                        let productHierarchyId2 = parseInt($("#cmbLevel2").val()) || 2;
+                        let productHierarchyId3 = parseInt($("#cmbLevel3").val()) || 2;
+                        let productHierarchyId4 = parseInt($("#cmbLevel4").val()) || 2;
+                        let productHierarchyId5 = parseInt($("#cmbLevel5").val()) || 2;
+                        let productHierarchyId6 = parseInt($("#cmbLevel6").val()) || 2;
+                        let movementMethodEnum = parseInt($("#cmbMovementMethod").val()) || 1; // Default movement method
+                        let natureEnum = parseInt($("#cmbNature").val()) || 1; // Default nature
+                        let defaultWarehouseId = parseInt($("#cmbDefaultWarehouse").val()) || 2;
+                        let maximumLevel = parseInt($("#txtMaximumLevel").val()) || 100; // Default max level
+                        let safetyLevel = parseInt($("#txtSafetyLevel").val()) || 50; // Default safety level
+                        let reorderLevel = parseInt($("#pSelling").val()) || 20; // Default reorder level
+                        let reorderQuantity = parseInt($("#reorderQty").val()) || 10; // Default reorder quantity
+                        let bufferStock = parseInt($("#bufferStock").val()) || 5; // Default buffer stock
+                        let leadDays = parseInt($("#pItemsType").val()) || 7; // Default lead days
+                        let tolerance = parseFloat($("#txtToleranceForGRN").val()) || 0.1; // Default tolerance
+                        let hsCode = $("#txtHSCode").val() || "0000"; // Default HS Code
+                        let registrationName = $("#txtRegistrationName").val() || "Default Registration";
+                        let isGrnquality = $("#chkGRNQualityCheck").is(':checked') || false;
+                        let isManufacturedProduct = $("#manufacturedNo").is(':checked') || false;
+                        let brandId = parseInt($("#cmbBrand").val()) || 2;
+                        let productTypeId = parseInt($("#cmbProductType").val()) || 2;
+                        let creationDate = $("#hiddenCreationDate").val() || new Date().toISOString();
+                        let suppliers = $("#pSupplier").val() || "No supplier";
+                        let extendedDescription = $("#txtExtendedDescription").val() || "Default Extended Description";
+                        let averageWeight = parseFloat($("#pCost").val()) || 2; // Default weight
+                        let serialBatchCheckEnum = 2;
+                        let categoryEnum = parseInt($("#pCategory").val()) || 2;
+                        let isLicensed = $("#chkLicenseCheck").is(':checked');
+                        let isRegistered = $("#chkRegisteredProduct").is(':checked');
+                        let isNonLicenced = $("#chkNonLicenceProduct").is(':checked');
+                        let nextLotNumber = 2;
+                        let submittedDate = $("#hiddenSubmittedDate").val() || new Date().toISOString();
+                        let expiryDate = $("#hiddenExpiryDate").val() || new Date().toISOString();
+                        let createdUserId = 3;
+                        let modifiedUserId =3;
+                        let tempId = 2;
+                        let modifiedDate = $("#hiddenModifiedDate").val() || new Date().toISOString();
+
+
+                        if (isLicensed) licenseTypeEnum = 1;
+                        if (isRegistered) licenseTypeEnum = 2;
+                        if (isNonLicenced) licenseTypeEnum = 3;
+                        if (isLicensed && isRegistered) licenseTypeEnum = 4;
+
+                        let stockManagementMethodEnum = parseInt($("#cmbStockManagementMethod").val()) || 1;
+                        //let erpCode = null;
+
+                        $("#btnSave").attr("disabled", "disabled");
+
+                        let product = {
+                            productId,
+                            companyId,
+                            categoryEnum,
+                            productDescription,
+                            productCode,
+                            defaultUnitOfMeasureId,
+                            secondoryUnitOfMeasureId,
+                            costingMethodEnum,
+                            serialBatchCheckEnum,
+                            productHierarchyId1,
+                            productHierarchyId2,
+                            productHierarchyId3,
+                            productHierarchyId4,
+                            productHierarchyId5,
+                            productHierarchyId6,
+                            movementMethodEnum,
+                            brandId,
+                            productTypeId,
+                            defaultWarehouseId,
+                            stockManagementMethodEnum,
+                            natureEnum,
+                            maximumLevel,
+                            safetyLevel,
+                            reorderLevel,
+                            reorderQuantity,
+                            bufferStock,
+                            leadDays,
+                            tolerance,
+                            hsCode,
+                            isGrnquality,
+                            isManufacturedProduct,
+                            creationDate,
+                            modifiedUserId,
+                            supplierProducts,
+                            categoryId,
+                            extendedDescription,
+                            //erpCode,
+                            registrationName,
+                            licenseTypeEnum,
+                            averageWeight,
+                            nextLotNumber,
+                            submittedDate,
+                            expiryDate,
+                            createdUserId,
+                            tempId,
+                            modifiedDate
+                        }
+
+                        //vm.categoryId = categoryId;
+                        //vm.productDescription = productDescription;
+
+                        console.log("product", product);
+
+                    $.ajax({
+                        url: apiUrl + "Inventory/Products",
+                        method: "POST",
+                        data: JSON.stringify(product),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (result) {
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Record saved!",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-primary",
+                                "onClose": function (e) {
+                                    window.location = "@Url.Action("Index", "ProductList")";
+                                }
+                            });
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            swal.fire({
+                                "title": "Error",
+                                "text": jqXHR.responseText,
+                                "type": "error",
+                                "confirmButtonClass": "btn btn-primary",
+                                "onClose": function (e) {
+                                }
+                            });
+
+                            $("#btnSave").removeAttr("disabled");
+                        }
+                    });
+                }
+
+                });
+    </script>
+}

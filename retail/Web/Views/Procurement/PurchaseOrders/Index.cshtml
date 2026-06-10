@@ -1,0 +1,1820 @@
+﻿@model Web.Models.TransactionDocumentViewModel
+@{
+    ViewBag.Title = "Supplier PO Listing";
+}
+
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <!--<div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">-->
+                    @*<span class="kt-portlet__head-icon">
+                        <i class="kt-font-brand flaticon2-line-chart"></i>
+                    </span>*@
+                    <!--<h3 class="kt-portlet__head-title">
+                        Manage your @ViewBag.Title
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">-->
+                        @*<div class="kt-portlet__head-actions">
+                            <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                <i class="la la-plus"></i>
+                                New Record
+                            </button>
+                        </div>*@
+                    <!--</div>
+                </div>
+            </div>-->
+
+            <div class="kt-portlet__body">
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label for="" class="form-control-label">Supplier</label>
+                        <select id="cmbSupplier" class="form-control form-control-sm kt-select2">
+                            <option value="All">Select an option</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-6">
+                        <label>Outlet</label>
+                        <select id="cmbDepartment" class="form-control form-control-sm kt-select2">
+                            <option value="All">Select an option</option>
+                        </select>
+                    </div>
+                </div>
+                @*<div class="form-group row">*@
+                <div class="form-group row">
+                    <div class="col-lg-6">
+                        <label>Date-From</label>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="dateFrom" />
+                    </div>
+                    <div class="col-lg-6">
+                        <label>Date-To</label>
+                        <input type="text" class="form-control form-control-sm js-datepicker" id="dateTo" />
+                    </div>
+                </div>
+                <!--<div class="col-lg-5 col-md-9 col-sm-9 input-group">
+                <div class='input-group pull-right reportrange' id='kt_daterangepicker_6'>
+                    <input type='text' class="form-control" readonly placeholder="Select date range" />
+                    <div class="input-group-append">
+                        <span class="input-group-text"><i class="la la-calendar-check-o"></i></span>
+                    </div>
+                </div>
+            </div>-->
+                <!-- /input-group -->
+                @*<div class="col-md-3">
+                        <button type="button" id="btnView" class="btn btn-primary">View</button>
+                    </div>
+                </div>*@
+
+                <!--begin: Datatable -->
+                @*<div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>*@
+
+                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                    <div class="row">
+                        <!-- Tabs Navigation -->
+                        <ul class="nav nav-tabs d-flex w-50" id="prTabs">
+                            <li class="nav-item flex-grow-1 text-center">
+                                <a class="nav-link active" data-toggle="tab" href="#openTab">Open</a>
+                            </li>
+                            <li class="nav-item flex-grow-1 text-center">
+                                <a class="nav-link" data-toggle="tab" href="#acceptedTab">Accepted</a>
+                            </li>
+                            <li class="nav-item flex-grow-1 text-center">
+                                <a class="nav-link" data-toggle="tab" href="#rejectedTab">Rejected</a>
+                            </li>
+                            <li class="nav-item flex-grow-1 text-center">
+                                <a class="nav-link" data-toggle="tab" href="#sentTab">Sent</a>
+                            </li>
+                        </ul>
+
+                        <div class="col-md-3">
+                            <button type="button" id="btnView" class="btn btn-primary">View</button>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="tab-content">
+                                <div id="openTab" class="tab-pane fade show active">
+                                    <div id="gridContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--end: Datatable -->
+                @*</div>*@
+            </div>
+        </div>
+
+        <!--begin::LineModal-->
+        <!--<div class="modal fade" id="UpdateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formCompanyModalLabel">Update Purchase Order</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="cmbStatus" class="form-control-label">Status </label> <span class="require">*</span>
+                            <select class="form-control form-control-sm kt-select2" id="cmbStatus">
+                                <option value="">Select an option</option>
+                                <option value="3">Shipped</option>
+                                <option value="4">Reached Port</option>
+                                <option value="7">Closed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Expected Date </label> <span class="require">*</span>
+                            <input type="text" class="form-control form-control-sm js-datepicker" id="deExpectedDate" readonly />
+                        </div>
+                        <input type="hidden" id="purchaseOrderId" value="0" />
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>-->
+        <!--end::Modal-->
+        <!--begin::UploadModal-->
+        <!--<div class="modal fade" id="uploadModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadModalLabel">Document Upload </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+                @using (Html.BeginForm("UploadDocumentSave", "PurchaseOrders", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="modal-body">
+
+                        <div class="row" id="dvUploadMessage">
+                            @{
+                                if (ViewBag.Error == "1")
+                                {
+                                    <div class="alert alert-danger" role="alert">
+                                        Error! @ViewBag.Message
+                                    </div>
+                                }
+                                else if (ViewBag.Error == "0")
+                                {
+                                    <div class="alert alert-success" role="alert">
+                                        Uploaded successfully.
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                @Html.TextBoxFor(model => model.Files, "", new { type = "file", multiple = "multiple", @class = "form-control" })
+                                @Html.HiddenFor(model => model.TransactionId)
+                                @Html.HiddenFor(model => model.CompanyId)
+                                @Html.HiddenFor(model => model.CreatedUserId)
+
+                                <p class="help-block">user can upload single/ multiple files </p>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="docGridContainer" class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" class="btn btn-primary" value="Upload" />
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>-->
+        <!--end::Modal-->
+
+        @section scripts{
+            <!--<script>
+
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+
+            let client = '@System.Configuration.ConfigurationManager.AppSettings["Client"]';
+            let simahAsia = @Html.Raw(Json.Encode(ViewBag.SimahAsia));
+            let sesdermaLaboratories = @Html.Raw(Json.Encode(ViewBag.SesdermaLaboratories));
+
+
+            var docGrid = null;
+
+            $("#CompanyId").val(defaultCompanyId);
+            $("#CreatedUserId").val(loggedInUserId);
+
+            if (@ViewBag.Error.ToString() == "0" || @ViewBag.Error.ToString() == "1") {
+                $("#dvUploadMessage").show();
+                bindDocGrid();
+                $('#uploadModal').modal('show');
+            }
+
+            function showUploadModal(data) {
+                $("#TransactionId").val(data.data.purchaseOrderId);
+                $("#dvUploadMessage").hide();
+
+                bindDocGrid();
+
+                $('#uploadModal').modal('show');
+            }
+
+            // predefined ranges
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            let startDateString = start.format("YYYY-MM-DD");
+            let endDateString = end.format("YYYY-MM-DD");
+
+            $('.reportrange').daterangepicker({
+                buttonClasses: ' btn',
+                applyClass: 'btn-primary',
+                cancelClass: 'btn-secondary',
+
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, function (start, end, label) {
+                $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+                startDateString = start.format("YYYY-MM-DD");
+                endDateString = end.format("YYYY-MM-DD");
+            });
+            $('.reportrange .form-control').val(start.format('YYYY-MM-DD') + ' ~ ' + end.format('YYYY-MM-DD'));
+
+            bindDataGrid();
+
+            $("#btnView").on("click", function () {
+                bindDataGrid();
+            });
+
+            function bindDataGrid() {
+                var dataGrid = $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/PurchaseOrders?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDateString + "&endDate=" + endDateString + "&typeEnum=1",
+                    key: "purchaseOrderId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "docNumber",
+                            width: 100,
+                        },
+                        {
+                            dataField: "docDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100
+                        },
+                        {
+                            dataField: "refDocNumber",
+                            width: 100,
+                        },
+                        {
+                            dataField: "supplierName",
+                            width: 250
+                        },
+                        {
+                            dataField: "versionNo",
+                            width: 70,
+                        },
+                        {
+                            dataField: "netValue",
+                            format: "#,##0.0000",
+                            width: 100
+                        },
+                        {
+                            dataField: "taxValueTotal",
+                            caption: "Tax Value",
+                            format: "#,##0.0000",
+                             width: 100
+                        },
+                        {
+                            dataField: "finalValue",
+                            format: "#,##0.0000",
+                             width: 100
+                        },
+                        {
+                            dataField: "statusName",
+                            caption: "Status",
+                            width: 150,
+                            alignment: "center",
+                            cellTemplate: function (container, options) {
+                                var html = "";
+
+                                if (options.data.statusEnum != null) {
+                                    var status = {
+                                        1: { 'title': 'New', 'class': 'kt-badge--warning' },
+                                        2: { 'title': 'Submitted', 'class': ' kt-badge--info' },
+                                        3: { 'title': 'Shipped', 'class': ' kt-badge--primary' },
+                                        4: { 'title': 'Reached Port', 'class': ' kt-badge--brand' },
+                                        5: { 'title': 'Cancelled', 'class': ' kt-badge--danger' },
+                                        6: { 'title': 'Converted', 'class': 'kt-badge--brand' },
+                                        7: { 'title': 'Closed', 'class': 'kt-badge--success' },
+                                        8: { 'title': 'Reversed', 'class': 'kt-badge--dark' },
+                                        9: { 'title': 'Confirmed', 'class': 'kt-badge--brand' },
+                                        10: { 'title': 'Pending Approval', 'class': 'kt-badge--brand' },
+                                        11: { 'title': 'Approved', 'class': 'kt-badge--success' },
+                                        12: { 'title': 'Rejected', 'class': 'kt-badge--dark' },
+                                    };
+
+                                    var html = '<span class="kt-badge ' + status[options.data.statusEnum].class + ' kt-badge--inline kt-badge--pill">' + status[options.data.statusEnum].title + '</span>'
+                                }
+                                else {
+                                    html = "";
+                                }
+
+                                container.html(html);
+                            }
+                        },
+                        {
+                            dataField: "expiryDate",
+                            caption: "Actions",
+                            width: 220,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+
+                                if (canUpdate && options.data.statusEnum != 8) {
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "fa fa-upload",
+                                        type: "normal",
+                                        hint: "Upload",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            showUploadModal(options);
+
+                                        }
+                                    }).appendTo(container);
+                                }
+
+                                if (options.data.statusEnum == 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "PurchaseOrders")/" + options.data.purchaseOrderId;
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 6 || options.data.statusEnum == 3 || options.data.statusEnum == 4 || options.data.statusEnum == 9) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-life-ring",
+                                            type: "normal",
+                                            hint: "Update Status",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                showUpdateModal(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 3 || options.data.statusEnum == 4 || options.data.statusEnum == 6 || options.data.statusEnum == 9) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-rotate-right",
+                                            type: "normal",
+                                            hint: "Convert to GRN",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                convertToGRN(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (client != clientsEnum.Sothys && options.data.statusEnum == 6 || options.data.statusEnum == 9 || options.data.statusEnum == 3 || options.data.statusEnum == 4) {
+
+                                    $("<div class='ml-2'/>").dxButton({
+                                        icon: "la la-print",
+                                        stylingMode: "contained",
+                                        type: "default",
+                                        hint: "Print Receipt",
+                                        elementAttr: {
+                                            class: "btn btn-xs"
+                                        },
+                                        onClick: function (e) {
+                                            printFinalReceipt(options.data.purchaseOrderId, options.data.supplierCode);
+                                        }
+                                    }).appendTo(container);
+                                }
+                                if (options.data.statusEnum == 2) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Send for Approval",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                sendForApproval(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 11) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-check",
+                                            type: "normal",
+                                            hint: "Confirm",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                updateStatus(options.data.purchaseOrderId, 9);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum < 3 || options.data.statusEnum == 12) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-copy",
+                                            type: "normal",
+                                            hint: "Create a new version",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                copyPurchaseOrder(options.data, e.component);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum == 1) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-arrow-right",
+                                            type: "normal",
+                                            hint: "Submit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                submitPurchaseOrder(options.data.purchaseOrderId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-remove",
+                                            type: "normal",
+                                            hint: "Cancel",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                cancelPurchaseOrder(options.data.purchaseOrderId);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum > 1 && options.data.statusEnum != 5) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("Edit", "PurchaseOrders")/" + options.data.purchaseOrderId
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                                if (options.data.statusEnum != 1 && options.data.statusEnum != 5 && options.data.statusEnum != 8) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-backward",
+                                            type: "normal",
+                                            hint: "Reverse",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                reverse(options.data.purchaseOrderId, 8);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+        //                        if (client == clientsEnum.Sothys) {
+                                //	if (canUpdate) {
+                                //		$("<div class='ml-2'/>").dxButton({
+                                //			icon: "la la-copy",
+                                //			type: "normal",
+        //                                    hint: "Print Receipt",
+                                //			elementAttr: {
+                                //				class: "btn btn-xs"
+                                //			},
+        //                                    onClick: function (e) {
+        //                                        printFinalReceipt(options.data.purchaseOrderId, options.data.supplierCode);
+                                //			}
+                                //		}).appendTo(container);
+                                //	}
+                                //}
+                                //if (client == clientsEnum.Sothys && options.data.supplierCode == simahAsia) {
+                                //	if (canUpdate) {
+                                //		$("<div class='ml-2'/>").dxButton({
+                                //			icon: "la la-copy",
+                                //			type: "normal",
+                                //			hint: "Download PO",
+                                //			elementAttr: {
+                                //				class: "btn btn-xs"
+                                //			},
+        //                                    onClick: function (e) {
+        //                                        printPurchaseOrder_SimahAsia(options.data.purchaseOrderId);
+                                //			}
+                                //		}).appendTo(container);
+                                //	}
+        //                        }
+                            }
+                        },
+                        {
+                            dataField: "submittedDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100,
+                        },
+
+                        {
+                            dataField: "expectedDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100,
+                        },
+                        {
+                            dataField: "expiryDate",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            width: 100,
+                        },-->
+            @*{
+                dataField: "expiryDate",
+                caption: "Actions",
+                width: 100,
+                allowSorting: false,
+                allowFiltering: false,
+                cellTemplate: function (container, options) {
+                    console.log(options.data.purchaseOrderId);
+
+                    let actions = "";
+                    if (options.data.statusEnum < 4) {
+                        actions = "<a class='dropdown-item' href='@Url.Action("Edit", "PurchaseOrders")/" + options.data.purchaseOrderId + "'><i class='la la-edit'></i> Edit Details</a>";
+                    }
+                    if (options.data.statusEnum == 1) {
+                        actions += "<a class='dropdown-item js-copy' href='javascript:(0)' onclick='copyPurchaseOrder(" + options.data + ")'><i class='la la-leaf'></i>Copy</a>";
+                    }
+                    var html = `<span class="dropdown">
+                                    <a href="#" class="btn btn-sm btn-clean btn-icon btn-icon-md" data-toggle="dropdown" aria-expanded="true">
+                                      <i class="la la-ellipsis-h"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        ` + actions + `
+                                    </div>
+                                </span>`;
+
+                    container.html(html);
+                }
+            },*@
+
+            <!--],
+                wordWrapEnabled: true,
+                masterDetail: {
+                    enabled: true,
+                    template: function (container, options) {
+                        $("<div>")
+                            .dxDataGrid({
+                                dataSource: apiUrl + "Procurement/PurchaseOrderLines/" + options.key.purchaseOrderId + "/company/" + defaultCompanyId,
+                                allowColumnReordering: true,
+                                allowColumnResizing: true,
+                                columnAutoWidth: true,
+                                rowAlternationEnabled: true,
+                                showRowLines: true,
+                                showBorders: true,
+                                onContentReady: function () {
+                                    $(".dx-datagrid-table").addClass("table");
+                                    $(".dx-header-row").addClass("table-active");
+                                },
+                                columns: [
+                                    {
+                                        dataField: "refDocNumber",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "productName",
+                                        width: 200,
+                                    },
+                                    {
+                                        dataField: "baseUnitOfMeasureName",
+                                        caption: "Default UOM",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "docUnitOfMeasureName",
+                                        caption: "Requested UOM",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "quantity",
+                                        format: "#,##0.###",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "qcPassedQuantity",
+                                        caption: "Shipment Passed Qty",
+                                        format: "#,##0.###",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "price",
+                                        format: "#,##0.0000",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "netValue",
+                                        format: "#,##0.0000",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "taxValue",
+                                        format: "#,##0.0000",
+                                        width: 100
+                                    },
+                                    {
+                                        dataField: "remarks",
+                                        width: 100,
+                                    },
+                                    {
+                                        dataField: "warrantyPeriod",
+                                        width: 100,
+                                    }
+                                ],
+                                paging: {
+                                    pageSize: 10
+                                },
+                                pager: {
+                                    showPageSizeSelector: true,
+                                    allowedPageSizes: [10, 20],
+                                    showInfo: true
+                                },
+                                groupPanel: {
+                                    visible: true
+                                },
+                                searchPanel: {
+                                    visible: false
+                                },
+                                filterRow: {
+                                    visible: true
+                                },
+                            }).appendTo(container);
+                    }
+                },
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "PurchaseOrders",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10,
+                    enabled: true
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onExporting: function (e) {
+                    e.component.beginUpdate();
+                    e.component.columnOption("expiryDate", "visible", false); //hide column no need to be exported
+
+                },
+                onExported: function (e) {
+                    e.component.columnOption("expiryDate", "visible", true);
+                    e.component.endUpdate();
+                }
+            }).dxDataGrid("instance");
+        }
+
+        $("#btnSave").on("click", function () {
+            updatePurchaseOrder();
+        });
+
+        function showUpdateModal(purchaseOrderData) {
+            $("#formCompanyModalLabel").text("Update Purchase Order - " + purchaseOrderData.docNumber);
+            $('#deExpectedDate').datepicker('update', getCurrentDate());
+            $("#purchaseOrderId").val(purchaseOrderData.purchaseOrderId);
+
+            $('#UpdateModal').modal('show');
+        }
+
+
+        function reverse(purchaseOrderId, statusEnum) {
+            let modifiedUserId = loggedInUserId;
+            let action = "reverse";
+
+            let model = {
+                action,
+                purchaseOrderId,
+                statusEnum,
+                modifiedUserId
+            };
+
+            $.ajax({
+                url: apiUrl + "Procurement/purchaseOrders",
+                method: "PUT",
+                data: JSON.stringify(model),
+                contentType: "application/json; charset=utf-8",
+                success: function () {
+                    toastr.success("Status updated.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDataGrid();
+                }
+            });
+        }
+
+        function updateStatus(purchaseOrderId, statusEnum) {
+            let modifiedUserId = loggedInUserId;
+            let action = "update status";
+
+            let model = {
+                action,
+                purchaseOrderId,
+                statusEnum,
+                modifiedUserId
+            };
+
+            $.ajax({
+                url: apiUrl + "Procurement/purchaseOrders",
+                method: "PUT",
+                data: JSON.stringify(model),
+                contentType: "application/json; charset=utf-8",
+                success: function () {
+                    toastr.success("Status updated.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDataGrid();
+                }
+            });
+        }
+
+        function updatePurchaseOrder() {
+            let purchaseOrderId = parseInt($("#purchaseOrderId").val());
+            let statusEnum = parseInt($("#cmbStatus").val());
+            let expectedDate = $("#deExpectedDate").val();
+            let modifiedUserId = loggedInUserId;
+            let action = "update status";
+
+            if (!statusEnum) {
+                toastr.error("Please select a status");
+                return;
+            }
+
+            let model = {
+                action,
+                purchaseOrderId,
+                statusEnum,
+                expectedDate,
+                modifiedUserId
+            };
+
+            $.ajax({
+                url: apiUrl + "Procurement/purchaseOrders",
+                method: "PUT",
+                data: JSON.stringify(model),
+                contentType: "application/json; charset=utf-8",
+                success: function () {
+                    toastr.success("Record updated.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDataGrid();
+                    $('#UpdateModal').modal('hide');
+                }
+            });
+        }
+
+        function cancelPurchaseOrder(purchaseOrderId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The purchase order will be cancelled!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: apiUrl + "Procurement/purchaseOrders/" + purchaseOrderId + "/User/" + loggedInUserId,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Record cancelled.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function sendForApproval(rowData) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The record will be sent for approval!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    rowData.modifiedUserId = loggedInUserId;
+                    rowData.action = "send for approval";
+
+                    $.ajax({
+                        url: apiUrl + "Procurement/purchaseOrders",
+                        method: "PUT",
+                        data: JSON.stringify(rowData),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record sent for approval.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function submitPurchaseOrder(purchaseOrderId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The purchase order will be submitted!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    let vm = {
+                        purchaseOrderId: purchaseOrderId,
+                        modifiedUserId: loggedInUserId,
+                        action: "submit"
+                    };
+
+                    $.ajax({
+                        url: apiUrl + "Procurement/purchaseOrders",
+                        method: "PUT",
+                        data: JSON.stringify(vm),
+                        contentType: "application/json; charset=utf-8",
+                        success: function () {
+                            toastr.success("Record submitted.");
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function copyPurchaseOrder(purchaseOrderData, button) {
+            purchaseOrderData.action = "copy";
+            purchaseOrderData.modifiedUserId = loggedInUserId;
+
+            $.ajax({
+                url: apiUrl + "Procurement/PurchaseOrders",
+                method: "PUT",
+                data: JSON.stringify(purchaseOrderData),
+                contentType: "application/json; charset=utf-8",
+                success: function () {
+                    toastr.success("Purchase order has been copied to a new version.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDataGrid();
+                }
+            });
+        }
+
+        function convertToGRN(purchaseOrderData) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            });
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The purchase order will be converted to a GRN!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    purchaseOrderData.action = 'convert to grn';
+                    purchaseOrderData.companyId = defaultCompanyId;
+                    purchaseOrderData.modifiedUserId = loggedInUserId;
+
+                    $.ajax({
+                        url: apiUrl + "Procurement/purchaseOrders",
+                        method: "PUT",
+                        data: JSON.stringify(purchaseOrderData),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (grnId) {
+                            swal.fire({
+                                "title": "Success",
+                                "text": "Purchase order has been converted to a GRN.",
+                                "type": "success",
+                                "confirmButtonClass": "btn btn-secondary",
+                                "onClose": function (e) {
+                                    window.location = "@Url.Action("Edit", "GRNS")/" + grnId;
+                                }
+                            });
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            toastr.error(jqXHR.responseText);
+                        },
+                        complete: function () {
+                            bindDataGrid();
+                        }
+                    });
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        function bindDocGrid() {
+            let id = $("#TransactionId").val();
+
+            docGrid = $("#docGridContainer").dxDataGrid({
+                dataSource: apiUrl + "Common/DocumentUpload/TransactionDocs/1/company/" + defaultCompanyId + "/" + id,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "fileName"
+                    },
+                    {
+                        dataField: "transactionDocumentId",
+                        caption: "Download",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            $('<a>Download</a>')
+                                .attr('href', "/assets/transRefDocs/" + options.data.fileName)
+                                .attr('target', '_blank')
+                                .appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "transactionDocumentId",
+                        caption: "Actions",
+                        width: 100,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            $("<div class='ml-2'/>").dxButton({
+                                icon: "la la-remove",
+                                type: "normal",
+                                hint: "Delete",
+                                elementAttr: {
+                                    class: "btn btn-xs"
+                                },
+                                onClick: function (e) {
+                                    deleteDoc(options.data.transactionDocumentId);
+                                }
+                            }).appendTo(container);
+                        }
+                    }
+                ],
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: false
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: false
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+        }
+
+        function deleteDoc(docId) {
+            $.ajax({
+                url: apiUrl + "Common/DocumentUpload/" + docId,
+                method: "DELETE",
+                success: function () {
+                    toastr.success("Document Deleted.");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseJSON.exceptionMessage);
+                },
+                complete: function () {
+                    docGrid.refresh();
+                }
+            });
+        }
+
+        function printFinalReceipt(id, supplierCode) {
+            window.open("@Url.Action("PrintFinalReceiptPreview", "PurchaseOrders")?id=" + id + "&supplierCode=" + supplierCode, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+        }-->
+            @*function printPurchaseOrder_SimahAsia(id) {
+                window.open("@Url.Action("PrintPurchaseOrder_SimahAsia", "PurchaseOrders")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }
+
+            function printPurchaseOrder_SesdermaLaboratories(id) {
+                window.open("@Url.Action("PrintPurchaseOrder_SesdermaLaboratories", "PurchaseOrders")/" + id, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=500,width=1000,height=800");
+            }*@
+
+            <!--});
+
+
+        </script>-->
+            </div>
+        </div>
+<script>
+                $(function () {
+
+                    // Initialize with empty array while we load real data
+                    let realData = [];
+
+                    // Initialize date pickers with today's date as default
+                    $(".js-datepicker").datepicker({
+                        format: 'yyyy-mm-dd',
+                        autoclose: true,
+                        todayHighlight: true,
+                        clearBtn: false,  // Remove the clear button
+                        forceParse: false // Don't force parsing of input value
+                    }).on('hide', function (e) {
+                        // If the input is empty after hiding, restore the default value
+                        if (!$(this).val()) {
+                            if (this.id === 'dateFrom') {
+                                $(this).val(moment("2020-01-01").format("YYYY-MM-DD"));
+                            } else if (this.id === 'dateTo') {
+                                $(this).val(moment().format("YYYY-MM-DD"));
+                            }
+                        }
+
+                        // Validate date range after any date change
+                        validateDateRange();
+                    });
+
+                    bindSupplierList();
+                    bindDepartmentList();
+
+                    // Set default dates (today)
+                    $("#dateFrom").val(moment("2020-01-01").format("YYYY-MM-DD"));
+                    $("#dateTo").val(moment().format("YYYY-MM-DD"));
+
+                    // Function to validate date range
+                    function validateDateRange() {
+                        let startDate = moment($("#dateFrom").val());
+                        let endDate = moment($("#dateTo").val());
+
+                        if (startDate.isValid() && endDate.isValid() && startDate.isAfter(endDate)) {
+                            // Show error message
+                            toastr.error("'Date From' cannot be after 'Date To'. Dates have been swapped.");
+
+                            // Swap the dates
+                            $("#dateFrom").val(endDate.format("YYYY-MM-DD"));
+                            $("#dateTo").val(startDate.format("YYYY-MM-DD"));
+                        }
+                    }
+
+                    // Function to load data from API with date filtering
+                    function loadRealData(statusFilter = "Open") {
+                        let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+                        let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+
+                        // Get dates from inputs or use today as default
+                        let startDate = $("#dateFrom").val() || moment("2020-01-01").format("YYYY-MM-DD");
+                        let endDate = $("#dateTo").val() || moment().format("YYYY-MM-DD");
+
+                        // Validate dates before making the request
+                        validateDateRange();
+
+                        return $.ajax({
+                            url: apiUrl + "Procurement/PurchaseOrders?companyId=" + defaultCompanyId + "&userId=" + loggedInUserId + "&startDate=" + startDate + "&endDate=" + endDate + "&typeEnum=1",
+                            method: "GET",
+                            success: function (result) {
+                                // Map the API response
+                                //console.log("Result:", result);
+                                realData = result.map(item => {
+                                    return {
+                                        purchaseOrderId: item.purchaseOrderId,
+                                        companyId: item.companyId,
+                                        docNumber: item.docNumber,
+                                        docDate: moment(item.docDate).format("YYYY-MM-DD"),
+                                        time: moment(item.creationDate).format("hh:mm A"),
+                                        supplier: item.supplierName,
+                                        grossTotal: item.netValue,
+                                        vat: item.taxValueTotal,
+                                        netTotal: item.finalValue,
+                                        status: item.statusEnum,
+                                        statusName: item.statusName,
+                                        typeEnum: item.typeEnum,
+                                        departmentId: item.departmentId
+                                    };
+                                });
+                                //console.log("Mapped:", realData);
+                                 //Filter data based on status
+                                const statusMap = {
+                                    1: "Open",
+                                    10: "Open",
+                                    2: "Approved",
+                                    3: "Sent",
+                                    4: "Sent",
+                                    7: "Sent",
+                                    6: "Approved",
+                                    9: "Approved",
+                                    5: "Rejected",
+                                    11: "Approved",
+                                    12: "Rejected",
+                                    8: "Rejected"
+                                };
+
+                                realData = realData.filter(item => {
+                                    const mappedStatus = statusMap[item.status] || item.status;
+                                    //console.log("mapped status: ", mappedStatus);
+                                    return mappedStatus.toLowerCase() == statusFilter.toLowerCase();
+                                });
+                            },
+                            error: function (e) {
+                                console.log("Error loading data:", e.responseText);
+                                realData = [];
+                            }
+                        });
+                    }
+
+                    $("#btnView").on("click", function () {
+                        // Validate dates before loading data
+                        validateDateRange();
+                        applyFilters();
+                    });
+
+                    if ($("#gridContainer").length === 0) {
+                        console.error("gridContainer element is missing from the DOM.");
+                    } else {
+                        console.log("gridContainer element found.");
+                    }
+
+                    function bindDataGrid() {
+                        let $gridContainer = $("#gridContainer");
+
+                        if ($gridContainer.hasClass("dx-widget")) {
+                            let gridInstance = $gridContainer.dxDataGrid("instance");
+                            if (gridInstance) {
+                                gridInstance.option("dataSource", realData);
+                                applyHeaderStyling(); // Apply styling when data changes
+                                return;
+                            }
+                        }
+
+                        console.log("Initializing dxDataGrid");
+                        $gridContainer.dxDataGrid({
+                            dataSource: realData,
+                            keyExpr: "purchaseOrderId",
+                            selection: { mode: "multiple", showCheckBoxesMode: "always" },
+                            columns: [
+                                { type: "selection", width: 50 },
+                                { dataField: "docNumber", caption: "PO Number" },
+                                { dataField: "docDate", dataType: "date", caption: "Date", format: "yyyy-MM-dd" },
+                                { dataField: "time", caption: "Time" },
+                                //{ dataField: "departmentId", caption: "Outlet" },
+                                { dataField: "supplier", caption: "Supplier" },
+                                { dataField: "grossTotal", caption: "Gross Total", format: "#,##0.00", },
+                                { dataField: "vat", caption: "VAT", format: "#,##0.00", },
+                                { dataField: "netTotal", caption: "Net Total", format: "#,##0.00", },
+                                //{ dataField: "action", caption: "Actions" }
+                                {
+                                    dataField: "expiryDate",
+                                    caption: "Actions",
+                                    width: 220,
+                                    allowSorting: false,
+                                    allowFiltering: false,
+                                    cellTemplate: function (container, options) {
+
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-bars",
+                                            type: "normal",
+                                            hint: "Details",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                window.location = "@Url.Action("View", "PurchaseOrders")/" + options.data.purchaseOrderId + "?actionType=view";
+                                            }
+                                        }).appendTo(container);
+
+                                        if (options.data.status == 1 || options.data.status == 10) {
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-edit",
+                                                type: "normal",
+                                                hint: "Edit",
+                                                elementAttr: { class: "btn btn-xs" },
+                                                onClick: function (e) {
+                                                    window.location = "@Url.Action("Edit", "PurchaseOrders")/" + options.data.purchaseOrderId
+                                                }
+                                            }).appendTo(container);
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-forward",
+                                                type: "normal",
+                                                hint: "Approve/Reject",
+                                                elementAttr: { class: "btn btn-xs" },
+                                                onClick: function (e) {
+                                                    window.location = "@Url.Action("ApproveReject", "PurchaseOrders")/" + options.data.purchaseOrderId + "?actionType=approve";
+                                                 }
+                                                }).appendTo(container);
+                                        }
+
+                                        if (options.data.status == 2 || options.data.status == 6 || options.data.status == 9 || options.data.status == 11) {
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-backward",
+                                                type: "normal",
+                                                hint: "Reverse",
+                                                elementAttr: { class: "btn btn-xs" },
+                                                onClick: function (e) {
+                                                    updateStatus(options.data.purchaseOrderId, 1);
+                                                }
+                                            }).appendTo(container);
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-arrow-right",
+                                                type: "normal",
+                                                hint: "Send",
+                                                elementAttr: { class: "btn btn-xs" },
+                                                onClick: function (e) {
+                                                    updateStatus(options.data.purchaseOrderId, 3)
+                                                }
+                                            }).appendTo(container);
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-rotate-right",
+                                                type: "normal",
+                                                hint: "Convert to GRN",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    convertToGRN(options.data);
+                                                }
+                                            }).appendTo(container);
+
+
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-print",
+                                                stylingMode: "contained",
+                                                type: "default",
+                                                hint: "Print Receipt",
+                                                elementAttr: {
+                                                    class: "btn btn-xs"
+                                                },
+                                                onClick: function (e) {
+                                                    window.location = "@Url.Action("Print", "PurchaseOrders")/" + options.data.purchaseOrderId + "?actionType=print";
+                                                }
+                                            }).appendTo(container);
+
+                                        }
+
+                                        if (options.data.status == 5 || options.data.status == 8 || options.data.status == 12) {
+                                            $("<div class='ml-2'/>").dxButton({
+                                                icon: "la la-backward",
+                                                type: "normal",
+                                                hint: "Reverse",
+                                                elementAttr: { class: "btn btn-xs" },
+                                                onClick: function (e) {
+                                                    updateStatus(options.data.purchaseOrderId, 1);
+                                                }
+                                            }).appendTo(container);
+                                        }
+                                    }
+                                }
+                            ],
+                            paging: { pageSize: 10 },
+                            //searchPanel: { visible: true },
+                            filterRow: { visible: true },
+                            showBorders: true,
+                            rowAlternationEnabled: true,
+                            onSelectionChanged: function (e) {
+                                let selectedRows = e.selectedRowsData;
+                                console.log("Selected Rows:", selectedRows);
+                            },
+                            onContentReady: function () {
+                                applyHeaderStyling();
+                            }
+
+                        });
+
+                        let gridInstance = $gridContainer.dxDataGrid("instance");
+                        //console.log("Grid Instance after init:", gridInstance);
+
+                        applyHeaderStyling(); // Apply header styling on initial load
+                    }
+
+
+
+                    // Function to apply header styles
+                    function applyHeaderStyling() {
+
+                        $(".dx-datagrid-headers").css({
+                            "background-color": "",
+                            "color": ""
+                        });
+
+                        $(".dx-header-row > td").css({
+                            "background-color": "#5867DD",
+                            "color": "white",
+                            "font-weight": "bold"
+                        });
+
+                    }
+
+                    // Initialize with "Open" status
+                    //bindDataGrid("Open");
+
+                    // Function to update tab styles
+                    function updateTabStyles() {
+
+                        $("#prTabs .nav-link").each(function () {
+                            if ($(this).hasClass("active")) {
+                                $(this).css({
+                                    "background-color": "white",
+                                    "color": "blue",
+                                    "border": "1px solid blue",
+
+                                });
+                            } else {
+                                $(this).css({
+                                    "background-color": "gray",
+                                    "color": "black",
+                                    "border": "1px solid #ccc",
+
+                                });
+                            }
+                        });
+                    }
+
+                    // Initialize with "Open" status
+                    //bindDataGrid("Open");
+                    //updateTabStyles(); // Apply styles on page load
+                    // Event Listener for Tab Clicks
+
+                    // Initialize with "Open" status and today's date
+                    loadRealData("Open").then(function () {
+                        filterDataByComboBoxes();
+                        bindDataGrid();
+                        updateTabStyles(); // Apply initial tab styles
+                    });
+
+                    // Tab click handler
+                    $("#prTabs .nav-link").on("click", function () {
+                        $("#prTabs .nav-link").removeClass("active");
+                        $(this).addClass("active");
+                        updateTabStyles(); // Update styles when tab changes
+                        applyFilters();
+                    });
+
+                    // Function to apply all filters (date, status, prType, outlet)
+                    function applyFilters() {
+                        let activeTab = $("#prTabs .nav-link.active").text().trim();
+                        let statusFilter = (activeTab === "Open") ? "Open" :
+                            (activeTab === "Accepted") ? "Approved" :
+                                (activeTab === "Rejected") ? "Rejected" : "Sent";
+
+                        loadRealData(statusFilter).then(function () {
+                            // Apply additional filters after loading data
+                            filterDataByComboBoxes();
+                            bindDataGrid();
+                        });
+                    }
+
+                    // Function to filter data based on combo box selections
+                    function filterDataByComboBoxes() {
+                        let supFilter = $("#cmbSupplier").val();
+                        let outletFilter = $("#cmbDepartment").val();
+
+                        if (supFilter !== "All") {
+                            console.log("supFilter: ", supFilter);
+                            realData = realData.filter(item => item.supplier == supFilter);
+                        }
+
+                        if (outletFilter !== "All") {
+                            console.log("outletFilter: ", outletFilter);
+                            realData = realData.filter(item => item.companyId == outletFilter);
+                        }
+                    }
+
+                    function bindSupplierList() {
+
+                        let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+                        //let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+                        $.ajax({
+                            url: apiUrl + "Procurement/Supplier/ShortList/Company/" + defaultCompanyId,
+                            method: "GET",
+                            success: function (result) {
+
+                                $.each(result, function (index, item) {
+                                    //console.log("sup:",item.description.substring(10));
+                                    $("#cmbSupplier").append(
+                                        $("<option></option>").val(item.description.substring(10)).html(item.description)
+                                    );
+                                });
+
+                                //$("#cmbSupplier").val(vm.supplierId || "").trigger("change");
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error("Error at supplier binding");
+                            }
+                        });
+                    }
+
+                    function bindDepartmentList() {
+                        let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+
+                        //$("#cmbDepartment").empty();
+                        //$("#cmbDepartment").append(
+                        //    $("<option></option>").val("All").html("All")
+                        //);
+
+                        $.ajax({
+                            url: apiUrl + "Administration/Companies",
+                            method: "GET",
+                            success: function (result) {
+                                console.log("Comps:", result);
+                                $.each(result.data, function (index, item) {
+                                    $("#cmbDepartment").append(
+                                        $("<option></option>").val(item.companyId).html(item.companyName)
+                                    );
+                                });
+
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                toastr.error(jqXHR.responseText);
+                                toastr.error("Error at Binding Departments");
+                            }
+                        });
+                    }
+
+                    function convertToGRN(purchaseOrderData) {
+                        console.log("PO Data: ", purchaseOrderData);
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: 'btn btn-success',
+            cancelButton: 'btn btn-danger'
+        },
+        buttonsStyling: false
+    });
+
+    swalWithBootstrapButtons.fire({
+        title: 'Are you sure?',
+        text: "The purchase order will be converted to a GRN!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.value) {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            purchaseOrderData.action = 'convert to grn';
+            purchaseOrderData.companyId = defaultCompanyId;
+            purchaseOrderData.modifiedUserId = loggedInUserId;
+
+            // Add validation before AJAX call
+            if (!purchaseOrderData.purchaseOrderId || !purchaseOrderData.modifiedUserId) {
+                toastr.error("Purchase Order ID or Modified User ID is missing!");
+                return;
+            }
+
+            $.ajax({
+                url: apiUrl + "Procurement/purchaseOrders",
+                method: "PUT",
+                data: JSON.stringify(purchaseOrderData),
+                contentType: "application/json; charset=utf-8",
+                success: function (grnId) {
+                    swal.fire({
+                        "title": "Success",
+                        "text": "Purchase order has been converted to a GRN.",
+                        "type": "success",
+                        "confirmButtonClass": "btn btn-secondary",
+                        "onClose": function (e) {
+                            window.location = "@Url.Action("Edit", "GRNS")/" + grnId;
+                        }
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error("Error at Convert GRN");
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDataGrid();
+                }
+            });
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+        }
+    });
+                    }
+
+                    function reverse(purchaseOrderId, statusEnum) {
+                        console.log("reverse() called", purchaseOrderId, statusEnum);
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-success',
+                                cancelButton: 'btn btn-danger'
+                            },
+                            buttonsStyling: false
+                        });
+
+                        swalWithBootstrapButtons.fire({
+                            title: 'Confirm Reversal',
+                            text: "Are you sure you want to reverse this purchase order?",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes, reverse it!',
+                            cancelButtonText: 'No, cancel!',
+                            reverseButtons: true
+                        }).then((result) => {
+                            console.log("🧪 Swal result:", result);
+                            if (result.value) {
+                                let loggedInUserId = parseInt($("#hiddenUserId").val());
+                                console.log("Logged in user ID:", loggedInUserId);
+                                let modifiedUserId = loggedInUserId;
+                                let action = "reverse";
+
+                                let model = {
+                                    action,
+                                    purchaseOrderId,
+                                    statusEnum,
+                                    modifiedUserId
+                                };
+
+                                console.log("Reverse hapenning");
+
+                                $.ajax({
+                                    url: apiUrl + "Procurement/purchaseOrders",
+                                    method: "PUT",
+                                    data: JSON.stringify(model),
+                                    contentType: "application/json; charset=utf-8",
+                                    success: function () {
+                                        toastr.success("Purchase order reversed successfully.");
+                                    },
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        toastr.error(jqXHR.responseText || "Error occurred while reversing purchase order");
+                                    },
+                                    complete: function () {
+                                        loadRealData("Open").then(function () {
+                                            // Apply additional filters after loading data
+                                            filterDataByComboBoxes();
+                                            bindDataGrid();
+                                        });
+                                    }
+                                });
+                            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                                toastr.info('Reversal cancelled');
+                            }
+                        });
+                    }
+
+                    function updateStatus(purchaseOrderId, statusEnum) {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-success',
+                                cancelButton: 'btn btn-danger'
+                            },
+                            buttonsStyling: false
+                        });
+
+                        let statusMessage;
+                        switch (statusEnum) {
+                            case 1:
+                                statusMessage = "Are you sure you want to reverse this purchase order?";
+                                break;
+                            case 3:
+                                statusMessage = "Are you sure you want to send this purchase order?";
+                                break;
+                            default:
+                                statusMessage = "Are you sure you want to update the status of this purchase order?";
+                        }
+
+                        swalWithBootstrapButtons.fire({
+                            title: 'Confirm Status Update',
+                            text: statusMessage,
+                            icon: 'question',
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes, update it!',
+                            cancelButtonText: 'No, cancel!',
+                            reverseButtons: true
+                        }).then((result) => {
+                            if (result.value) {
+                                let loggedInUserId = parseInt($("#hiddenUserId").val());
+                                console.log("Logged in user ID:", loggedInUserId);
+                                let modifiedUserId = loggedInUserId;
+                                let action = "update status";
+
+                                let model = {
+                                    action,
+                                    purchaseOrderId,
+                                    statusEnum,
+                                    modifiedUserId
+                                };
+
+                                $.ajax({
+                                    url: apiUrl + "Procurement/purchaseOrders",
+                                    method: "PUT",
+                                    data: JSON.stringify(model),
+                                    contentType: "application/json; charset=utf-8",
+                                    success: function () {
+                                        toastr.success("Status updated successfully.");
+                                    },
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        toastr.error(jqXHR.responseText || "Error occurred while updating status");
+                                    },
+                                    complete: function () {
+                                        applyFilters();
+                                        //loadRealData("Open").then(function () {
+                                        //    // Apply additional filters after loading data
+                                        //    filterDataByComboBoxes();
+                                        //    bindDataGrid();
+                                        //    updateTabStyles();
+                                        //});
+                                    }
+                                });
+                            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                                toastr.info('Status update cancelled');
+                            }
+                        });
+                    }
+
+                });
+
+</script>
+
+        }

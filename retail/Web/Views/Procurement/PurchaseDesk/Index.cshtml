@@ -1,0 +1,551 @@
+﻿
+@{
+    ViewBag.Title = "Purchase Desk";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Procurement
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-portlet kt-portlet--mobile mt-3">
+            <div class="kt-portlet__head kt-portlet__head--lg">
+                <div class="kt-portlet__head-label">
+                    @*<span class="kt-portlet__head-icon">
+                            <i class="kt-font-brand flaticon2-line-chart"></i>
+                        </span>*@
+                    <h3 class="kt-portlet__head-title">
+                        Create Quotations or Purchase/Service Orders
+                    </h3>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-wrapper">
+                        <div class="kt-portlet__head-actions">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Select PRN Lines</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <div class="col-sm-12">
+                            <div id="gridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Select Suppliers</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <div class="col-sm-12">
+                            <div id="supplierGridContainer" class=""></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kt-section">
+                    <div class="kt-section__info"><h5>Select a function</h5></div>
+                    <div class="kt-section__content kt-section__content--solid">
+                        <button type="button" class="btn btn-primary" id="btnNormalQuotation">Create Normal Quotation</button>
+                        <button type="button" class="btn btn-warning" id="btnServiceQuotation">Create Service Quotation</button>
+                        <button type="button" class="btn btn-success" id="btnPurchaseOrder">Create Purchase Order</button>
+                        <button type="button" class="btn btn-info" id="btnServiceOrder">Create Service Order</button>
+                        <button type="button" class="btn btn-dark" id="btnPRNClose">PRN Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            let defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+
+            let quotationList = [];
+            let selectedPRNLines = [];
+            let selectedSuppliers = [];
+            let productIds = [];
+
+            bindSuppliersGrid();
+
+            var dataGrid = $("#gridContainer").dxDataGrid({
+                dataSource: apiUrl + "Procurement/PurchaseReqNoteLines/Submitted/" + defaultCompanyId,
+                key: "purchaseRequisitionNoteLineId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "docNumber",
+                        caption: "PRN Number",
+                        sortOrder: "desc",
+                        sortIndex: 1
+                    },
+                    {
+                        dataField: "docDate",
+                        caption: "Document Date",
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "expectedDeliveryDate",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        dataField: "productCode",
+                    },
+                    {
+                        dataField: "productName",
+                    },
+                    {
+                        dataField: "quantity",
+                        format: "#,##0.###"
+                    },
+                    {
+                        dataField: "remarks",
+                    },
+                    {
+                        dataField: "submittedDate",
+                        caption: "PRN Submitted Date",
+                        dataType: "date",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        dataField: "productCategory"
+                    }
+                ],
+                selection: {
+                    mode: "multiple",
+                    showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Submitted_PRN_Lines",
+                    allowExportSelectedData: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                onSelectionChanged: function (info) {
+                    //console.log(info.selectedRowKeys);
+                    selectedPRNLines = info.selectedRowKeys;
+
+                    bindSuppliersGrid();
+                }
+            }).dxDataGrid("instance");
+
+            function bindSuppliersGrid() {
+                productIds = [];
+
+                $.each(selectedPRNLines, function (index, item) {
+                    productIds.push(item.productId);
+                });
+
+                productIds.push(0); //add zero for initial supplier grid initialization
+                if (productIds.length > 1)
+                    productIds.pop(); //remove zero when prn lines are selected
+
+                var supplierdataGrid = $("#supplierGridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Procurement/Supplier/Company/" + defaultCompanyId + "/Products/" + productIds,
+                    key: "supplierId",
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "isQualified",
+                            caption: "Qualified",
+                            width: 60,
+                            sortOrder: "desc",
+                            sortIndex: 1
+                        },
+                        {
+                            dataField: "supplierCode",
+                        },
+                        {
+                            dataField: "supplierName",
+                            caption: "Supplier Description"
+                        },
+                        {
+                            dataField: "category",
+                            dataType: "string",
+                            //caption: "Category",
+                            //cellTemplate: function (container, options) {
+
+                            //    var categoryType = options.value == 1 ? "Qualified" :
+                            //        options.value == 2 ? "General" :
+                            //            options.value == 3 ? "Sub-Contractors" : "";
+
+                            //    $('<span>').text(categoryType).appendTo(container);
+                            //}
+                        },
+                        {
+                            dataField: "country",
+                        },
+                        {
+                            dataField: "billingCurrency",
+                        },
+                        {
+                            dataField: "creditPeriod",
+                        },
+                        {
+                            dataField: "creditLimit",
+                        },
+                        {
+                            dataField: "supplierGroup",
+                        },
+                        {
+                            dataField: "supplierType",
+                        }
+                    ],
+                    onSelectionChanged: function (info) {
+                        selectedSuppliers = info.selectedRowKeys;
+                    },
+                    selection: {
+                        mode: "multiple",
+                        showCheckBoxesMode: "always" // selecting row only by clicking on the select checkbox
+                    },
+                    "export": {
+                        enabled: false,
+                        fileName: "Suppliers",
+                        allowExportSelectedData: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+                }).dxDataGrid("instance");
+            }
+
+            $("#btnNormalQuotation").click(function () {
+                if (selectedPRNLines.length == 0) {
+                    toastr.error("Please select PRN lines.")
+                    return;
+                }
+                if (selectedSuppliers.length == 0) {
+                    toastr.error("Please select suppliers.")
+                    return;
+                }
+
+                saveQuotation(1);
+            });
+
+            $("#btnServiceQuotation").click(function () {
+                if (selectedPRNLines.length == 0) {
+                    toastr.error("Please select PRN lines.")
+                    return;
+                }
+                if (selectedSuppliers.length == 0) {
+                    toastr.error("Please select suppliers.")
+                    return;
+                }
+
+                saveQuotation(2);
+            });
+
+            $("#btnPurchaseOrder").click(function () {
+                if (selectedPRNLines.length == 0) {
+                    toastr.error("Please select PRN lines.")
+                    return;
+                }
+                if (selectedSuppliers.length == 0) {
+                    toastr.error("Please select suppliers.")
+                    return;
+                }
+                if (selectedSuppliers.length > 1) {
+                    toastr.error("Please select one supplier.")
+                    return;
+                 }
+
+                 savePurchaseOrder(1);
+             });
+
+            $("#btnServiceOrder").click(function () {
+                if (selectedPRNLines.length == 0) {
+                    toastr.error("Please select PRN lines.")
+                    return;
+                }
+                if (selectedSuppliers.length == 0) {
+                    toastr.error("Please select suppliers.")
+                    return;
+                }
+                if (selectedSuppliers.length > 1) {
+                    toastr.error("Please select one supplier.")
+                    return;
+                 }
+
+                 savePurchaseOrder(2);
+             });
+
+            $("#btnPRNClose").click(function () {
+                if (selectedPRNLines.length == 0) {
+                    toastr.error("Please select PRN lines.")
+                    return;
+                }
+                
+                savePRNLineClosedDate();
+            });
+
+            function saveQuotation(type) {
+                quotationList = [];
+
+                $("#btnNormalQuotation").attr("disabled", "disabled");
+                $("#btnServiceQuotation").attr("disabled", "disabled");
+
+                $.each(selectedSuppliers, function (index, supplier) {
+                    let quotation = {
+                        companyId: defaultCompanyId,
+                        typeEnum: type,
+                        grossValueTotal: 0,
+                        lineDiscTotal: 0,
+                        docDiscValue: 0,
+                        taxValueTotal: 0,
+                        netValue: 0,
+                        finalValue: 0,
+                        supplierId: supplier.supplierId,
+                        modifiedUserId: loggedInUserId,
+                        quotationLines: []
+                    };
+
+                    $.each(selectedPRNLines, function (index, prnLine) {
+                        let quotationLine = {
+                            purchaseRequisitionNoteLineId: prnLine.purchaseRequisitionNoteLineId,
+                            productId: prnLine.productId,
+                            baseUnitOfMeasureId: prnLine.baseUnitOfMeasureId,
+                            docUnitOfMeasureId: prnLine.docUnitOfMeasureId,
+                            quantity: prnLine.quantity,
+                            targetRate: prnLine.price,
+                            discountValue: 0,
+                            grossValue: 0,
+                            taxValue: 0,
+                            netValue: 0,
+                            warrantyPeriod: prnLine.warrantyPeriod,
+                            remarks: prnLine.remarks,
+                            createdUserId: loggedInUserId,
+                            modifiedUserId: loggedInUserId
+                        };
+
+                        quotation.quotationLines.push(quotationLine);
+                    });
+
+                    quotationList.push(quotation);
+                });
+
+                $.ajax({
+                    url: apiUrl + "Procurement/Quotations/Generate",
+                    method: "POST",
+                    data: JSON.stringify(quotationList),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Quotations saved!",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                window.location = "@Url.Action("Index", "Quotations")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnNormalQuotation").removeAttr("disabled");
+                        $("#btnServiceQuotation").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function savePurchaseOrder(type) {
+                $("#btnPurchaseOrder").attr("disabled", "disabled");
+                $("#btnServiceOrder").attr("disabled", "disabled");
+
+                let purchsaeOrder = {
+                    companyId: defaultCompanyId,
+                    supplierId: selectedSuppliers[0].supplierId,
+                    typeEnum: type,
+                    modifiedUserId: loggedInUserId,
+                    action: "generate",
+                    purchaseOrderLines: []
+                };
+
+                $.each(selectedPRNLines, function (index, prnLine) {
+                    let purchaseOrderLine = {
+                        purchaseRequisitionNoteLineId: prnLine.purchaseRequisitionNoteLineId,
+                        productId: prnLine.productId,
+                        baseUnitOfMeasureId: prnLine.baseUnitOfMeasureId,
+                        docUnitOfMeasureId: prnLine.docUnitOfMeasureId,
+                        quantity: prnLine.quantity,
+                        targetRate: prnLine.price,
+                        warrantyPeriod: prnLine.warrantyPeriod,
+                        remarks: prnLine.remarks,
+                        createdUserId: loggedInUserId,
+                        modifiedUserId: loggedInUserId
+                    };
+
+                    purchsaeOrder.purchaseOrderLines.push(purchaseOrderLine);
+                });
+
+                $.ajax({
+                    url: apiUrl + "Procurement/PurchaseOrders",
+                    method: "POST",
+                    data: JSON.stringify(purchsaeOrder),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        let displayText = "Purchase Order saved!";
+                        if (type == 2)
+                            displayText = "Service order saved!";
+
+                        swal.fire({
+                            "title": "Success",
+                            "text": displayText,
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                if (type == 1)
+                                    window.location = "@Url.Action("Index", "PurchaseOrders")";
+                                else
+                                    window.location = "@Url.Action("Index", "ServiceOrders")";
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                            }
+                        });
+
+                        $("#btnPurchaseOrder").removeAttr("disabled");
+                        $("#btnServiceOrder").removeAttr("disabled");
+                    }
+                });
+            }
+
+            function savePRNLineClosedDate() {
+                $("#btnPurchaseOrder").attr("disabled", "disabled");
+                $("#btnServiceOrder").attr("disabled", "disabled");
+
+                let vm = {
+                    integerList: [],
+                    parameterOne: loggedInUserId,
+                    action: "update closed date",
+                };
+
+                $.each(selectedPRNLines, function (index, prnLine) {
+                    vm.integerList.push(prnLine.purchaseRequisitionNoteLineId);
+                });
+
+                
+
+                $.ajax({
+                    url: apiUrl + `Procurement/PurchaseReqNoteLines/Update`,
+                    method: "PUT",
+                    data: JSON.stringify(vm),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        swal.fire({
+                            "title": "Success",
+                            "text": "Records updated",
+                            "type": "success",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                dataGrid.refresh();
+
+                                $("#btnPurchaseOrder").removeAttr("disabled");
+                                $("#btnServiceOrder").removeAttr("disabled");
+                            }
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        swal.fire({
+                            "title": "Error",
+                            "text": jqXHR.responseText,
+                            "type": "error",
+                            "confirmButtonClass": "btn btn-secondary",
+                            "onClose": function (e) {
+                                $("#btnPurchaseOrder").removeAttr("disabled");
+                                $("#btnServiceOrder").removeAttr("disabled");
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+}

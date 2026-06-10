@@ -1,0 +1,991 @@
+﻿<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "StockTransferReceipts")' class="kt-subheader__breadcrumbs-link">
+                        Stock Transfer Receipts
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <!--begin::Accordion-->
+        <div class="accordion accordion-solid accordion-toggle-svg" id="accordionExample8">
+            <div class="card">
+                <div class="card-header" id="headingOne8">
+                    <div class="card-title" data-toggle="collapse" data-target="#collapseOne8" aria-expanded="true" aria-controls="collapseOne8">
+                        Stock Transfer Receipt Header Details <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 24 0 24 24 0 24" />
+                                <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                                <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999) " />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div id="collapseOne8" class="collapse show" aria-labelledby="headingOne8" data-parent="#accordionExample8">
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-lg-6" id="dvCode">
+                                <label>Doc Number </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm" id="txtCode" disabled />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Request Date </label> <span class="require">*</span>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="deDocDate" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Transfer Order </label> <span class="require">*</span>
+                                <select id="cmbTransferOrder" class="form-control form-control-sm kt-select2" disabled>
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Post Date </label>
+                                <input type="text" class="form-control form-control-sm js-datepicker" id="dePostDate" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>From  Warehouse</label>
+                                <select id="cmbFromWarehouse" class="form-control form-control-sm kt-select2" disabled>
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>To  Warehouse </label>
+                                <select id="cmbToWarehouse" class="form-control form-control-sm kt-select2" disabled>
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>Description </label>
+                                <input type="text" class="form-control form-control-sm" id="txtDescription" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label>Vehicle Details </label>
+                                <input type="text" class="form-control form-control-sm" id="txtVehicleDetails" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label for="cmbDepartment" class="form-control-label">Department </label>
+                                <select class="form-control form-control-sm kt-select2" id="cmbDepartment">
+                                    <option value="">Select an option</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input id="hiddenId" value="0" type="hidden" />
+                        <input id="hiddenCreationDate" type="hidden" />
+                        <input id="hiddenCreatedUserId" value="0" type="hidden" />
+                        <input id="hiddenProductNature" value="0" type="hidden" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end::Accordion-->
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                Stock Transfer Receipt Line Details
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-wrapper">
+                                <div class="kt-portlet__head-actions">
+                                    @*<button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNewLine">
+                                            <i class="la la-plus"></i>
+                                            Add Stock Transfer Receipt Line
+                                        </button>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--begin::Form-->
+                    <form class="kt-form" id="form">
+                        <div class="kt-portlet__body">
+                            <div id="linesContainer"></div>
+                        </div>
+                        <div class="kt-portlet__foot">
+                            <div class="kt-form__actions">
+                                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                                <a href="@Url.Action("Index", "StockTransferReceipts")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Content -->
+</div>
+
+<!--begin::LineModal-->
+<div class="modal fade" id="lineModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formCompanyModalLabel">Edit Line</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <div class="form-group row">
+                            <label for="cmbProduct" class="form-control-label">Product</label>
+                            <select class="form-control form-control-sm kt-select2" id="cmbProduct" disabled>
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <label for="cmbUOM" class="form-control-label">Unit Of Measure</label>
+                            <select class="form-control form-control-sm kt-select2" id="cmbUOM" disabled>
+                                <option value="">Select an option</option>
+                            </select>
+                        </div>
+                        <div class="form-group row">
+                            <label>Transfer Quantity</label>
+                            <input type="number" id="txtTransferQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                        </div>
+                        <div class="form-group row">
+                            <label>Balance Quantity</label>
+                            <input type="number" id="txtBalanceQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                        </div>
+                        <div class="form-group row">
+                            <label>Receiving Quantity</label>
+                            <input type="text" id="txtReceivingQty" min="0" value="0" class="form-control form-control-sm bootstrap-touchspin-vertical-btn">
+                        </div>
+                        <div>
+                            <label>On Hand Quantity</label>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>From Warehouse</label>
+                                <input type="number" id="txtOnHandFromQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>To Warehouse</label>
+                                <input type="number" id="txtOnHandToQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                            </div>
+                        </div>
+                        <div>
+                            <label>Allocated Quantity</label>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <label>From Warehouse</label>
+                                <input type="number" id="txtAllocatedFromQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                            </div>
+                            <div class="col-lg-6">
+                                <label>To Warehouse</label>
+                                <input type="number" id="txtAllocatedToQty" min="0" value="0" class="form-control form-control-sm" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group row">                             
+                                <label>Transfer Cost</label>
+                                <input type="number" id="txtTransferCost" min="0" value="0" class="form-control form-control-sm">
+                            </div>
+                            <input type="hidden" id="hiddenGeneratedId" value="0" />
+                            <input type="hidden" id="hiddenStockTransferReceiptLineId" value="0" />
+                        </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" id="btnAddLine" class="btn btn-primary">Save Line</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+    $(function () {
+        let vm = {
+            stockTransferReceiptId: 0,
+            stockTransferReceiptLines: []
+        };
+
+        const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+        const loggedInUserId = parseInt($("#hiddenUserId").val());
+        const loggedInEmployeeId = parseInt($("#hiddenEmployeeId").val());
+        const stockTransferReceiptId = @ViewBag.Id;
+        let readOnly = true;
+        let linesGrid = null;
+        let userDept = 0;
+        let backDateEnabledUserIds = [@ViewBag.BackDateEnabledUserIds];
+
+        if (stockTransferReceiptId > 0)
+            initModel();
+        else {
+            $('#deDocDate').datepicker('update', getCurrentDate());
+            $('#dePostDate').datepicker('update', getCurrentDate());
+            bindTransferOrderList();
+            bindLinesGrid();
+            bindUserDepartment();
+        }
+
+        $("#btnSave").click(function () {
+            saveFormData();
+        });
+
+        $("#btnNewLine").on("click", function () {
+            clearFields();
+            $('#lineModal').modal('show');
+        });
+
+        $("#cmbTransferOrder").change(function () {
+            getTransferOrderDetails();
+        });
+
+        $("#cmbProduct").change(function () {
+            let currentIndex = vm.stockTransferReceiptLines.findIndex(strl => strl.stockTransferReceiptLineId == $("#hiddenStockTransferReceiptLineId").val());
+
+            if (currentIndex == -1)
+                return;
+
+            console.log(vm.stockTransferReceiptLines[currentIndex]);
+
+            bindUOMList(vm.stockTransferReceiptLines[currentIndex].docUnitOfMeasureId || "");
+            //getProductDetails();
+        });
+
+        $("#btnAddLine").click(function () {
+            addLine();
+        });
+
+        function initModel() {
+            $.ajax({
+                url: apiUrl + "Inventory/StockTransferReceipts/Single/" + stockTransferReceiptId,
+                method: "GET",
+                success: function (result) {
+                    vm = result;
+                    getLineData(false);
+
+                    readOnly = vm.statusEnum != 1;
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getLineData(isRefresh) {
+            $.ajax({
+                url: apiUrl + `Inventory/StockTransferReceiptLines/${stockTransferReceiptId}/company/${defaultCompanyId}`,
+                method: "GET",
+                success: function (result) {
+                    vm.stockTransferReceiptLines = result;
+
+                    if (isRefresh) { //lines grid update
+                        bindLinesGrid();
+                    }
+                    else
+                        bindControls();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindControls() {
+            $("#txtCode").val(vm.docNumber);
+            $('#deDocDate').datepicker('update', getFormattedDate(vm.docDate));
+            $('#dePostDate').datepicker('update', getFormattedDate(vm.docDate));
+            $("#txtDescription").val(vm.remarks);
+            $("#txtVehicleDetails").val(vm.vehicleDetails);
+
+            if (!backDateEnabledUserIds.includes(loggedInUserId))
+                $("#deDocDate").attr("disabled", true);
+            else
+                $("#deDocDate").removeAttr("disabled", true);
+
+            if (readOnly)
+                $("#btnSave").hide();
+
+            bindTransferOrderList();
+            bindLinesGrid();
+            bindUserDepartment();
+        }
+
+        function bindLinesGrid() {
+            linesGrid = $("#linesContainer").dxDataGrid({
+                dataSource: vm.stockTransferReceiptLines,
+                key: "generatedId",
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                onContentReady: function () {
+                    $(".dx-datagrid-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                columns: [
+                    {
+                        dataField: "productName",
+                        caption: "Product Name",
+                        width: 200
+                    },
+                    {
+                        dataField: "baseUnitOfMeasureName",
+                        caption: "Default UOM",
+                        width: 100,
+                    },
+                    {
+                        dataField: "docUnitOfMeasureName",
+                        caption: "Requested UOM",
+                        width: 100,
+                    },
+                    {
+                        dataField: "transferQuantity",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "balanceQuantity",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "quantity",
+                        caption: "Receiving Quantity",
+                        format: "#,##0",
+                        width: 80,
+                    },
+                    {
+                        dataField: "onHandFromWHQuantity",
+                        caption: "On Hand Quantity(From Warehouse)",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "onHandToWHQuantity",
+                        caption: "On Hand Quantity(To Warehouse)",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "allocatedFromWHQuantity",
+                        caption: "Allocated Quantity (From Warehouse)",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "allocatedToWHQuantity",
+                        caption: "Allocated Quantity (To Warehouse)",
+                        format: "#,##0",
+                        width: 100,
+                    },
+                    {
+                        dataField: "serialNumber",
+                        caption: "Serial Number",
+                        width: 150
+                    },
+                    {
+                        dataField: "batchNumber",
+                        caption: "Batch Number",
+                        width: 150
+                    },
+                    {
+                        dataField: "unitCost",
+                        format: "#,##0.00",
+                        width: 100
+                    },
+                    {
+                        dataField: "transferCost",
+                        caption: "Transfer Cost",
+                        format: "#,##0.00",
+                        width: 100,
+                    },
+                    {
+                        dataField: "generatedId",
+                        caption: "Actions",
+                        width: 80,
+                        allowSorting: false,
+                        allowFiltering: false,
+                        cellTemplate: function (container, options) {
+                            if (vm.statusEnum == 1) {
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-edit",
+                                    type: "normal",
+                                    readOnly: readOnly,
+                                    hint: "Edit",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        $("#hiddenStockTransferReceiptLineId").val(options.data.stockTransferReceiptLineId);
+                                        $("#cmbProduct").val(options.data.productId).change();
+                                        $("#txtTransferQty").val(options.data.transferQuantity);
+                                        $("#txtReceivingQty").val(options.data.quantity);
+                                        $("#txtTransferCost").val(options.data.transferCost);
+                                        $("#txtOnHandFromQty").val(options.data.onHandFromWHQuantity);
+                                        $("#txtOnHandToQty").val(options.data.onHandToWHQuantity);
+                                        $("#txtAllocatedFromQty").val(options.data.allocatedFromWHQuantity);
+                                        $("#txtAllocatedToQty").val(options.data.allocatedToWHQuantity);
+                                        $("#txtTransferQty").val(options.data.transferQuantity);
+                                        $("#txtBalanceQty").val(options.data.balanceQuantity);
+
+                                        $('#lineModal').modal('show');
+                                    }
+                                }).appendTo(container);
+
+                                $("<div class='ml-2'/>").dxButton({
+                                    icon: "la la-remove",
+                                    type: "normal",
+                                    readOnly: readOnly,
+                                    hint: "Remove",
+                                    elementAttr: {
+                                        class: "btn btn-xs"
+                                    },
+                                    onClick: function (e) {
+                                        removeLine(options.data.stockTransferReceiptLineId);
+                                    }
+                                }).appendTo(container);
+                            }
+                        }
+                    }
+                ],
+                wordWrapEnabled: true,
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 20],
+                    showInfo: true
+                },
+                groupPanel: {
+                    visible: true
+                },
+                searchPanel: {
+                    visible: false
+                },
+                filterRow: {
+                    visible: true
+                },
+                showBorders: true,
+                rowAlternationEnabled: true,
+                showRowLines: true
+            }).dxDataGrid("instance");
+        }
+
+        function addLine() {
+            let stockTransferReceiptLineId = parseInt($("#hiddenStockTransferReceiptLineId").val());
+            let productId = parseInt($("#cmbProduct").val());
+            let unitOfMeasureId = parseInt($("#cmbUOM").val());
+            let transferQuantity = parseInt($("#txtTransferQty").val());
+            let balanceQuantity = parseInt($("#txtBalanceQty").val());
+            let quantity = parseInt($("#txtReceivingQty").val());
+            let onHandFromWHQuantity = parseInt($("#txtOnHandFromQty").val());
+            let onHandToWHQuantity = parseInt($("#txtOnHandToQty").val());
+            let allocatedFromWHQuantity = parseInt($("#txtAllocatedFromQty").val());
+            let allocatedToWHQuantity = parseInt($("#txtAllocatedToQty").val());
+            let cost = parseFloat($("#txtTransferCost").val());
+            let modifiedUserId = loggedInUserId;
+
+            if (isNaN(productId)) {
+                toastr.error("Please select a product.");
+                return;
+            }
+            if (isNaN(unitOfMeasureId)) {
+                toastr.error("Please select a unit of measure.");
+                return;
+            }
+            if (isNaN(quantity)) {
+                toastr.error("Please enter a valid receiving quantity.");
+                return;
+            }
+            if (quantity > transferQuantity) {
+                toastr.error("Receiving quantity cannot exceed the transfer quantity. please enter a valid receiving quantity.");
+                return;
+            }
+            if (!cost || cost < 0) {
+               cost = 0;                 
+            }
+
+            let currentIndex = vm.stockTransferReceiptLines.findIndex(strl => strl.stockTransferReceiptLineId == stockTransferReceiptLineId);
+
+            if (currentIndex == -1)
+                return;
+
+            let stockTransferReceiptLine = vm.stockTransferReceiptLines[currentIndex];
+
+            stockTransferReceiptLine.quantity = quantity;
+            stockTransferReceiptLine.cost = cost;
+
+            $('#lineModal').modal('hide');
+            linesGrid.refresh();
+
+            balanceQuantity = transferQuantity - quantity;
+
+            //check for duplicate item
+            //var duplicateItem = false;
+            //vm.stockTransferReceiptLines.forEach(function (s) {
+            //    if (s.productId == productId)
+            //        duplicateItem = true;
+            //});
+
+            //if (duplicateItem) {
+            //    toastr.error("Product already added.");
+            //    return;
+            //}
+
+           // $("#btnAddLine").attr("disabled", "disabled");
+
+            //let line = {
+            //    productId,
+            //    unitOfMeasureId,
+            //    transferQuantity,
+            //    balanceQuantity,
+            //    onHandFromWHQuantity,
+            //    onHandToWHQuantity,
+            //    allocatedFromWHQuantity,
+            //    allocatedToWHQuantity,
+            //    quantity,
+            //    cost,
+            //    modifiedUserId
+            //};
+
+            //$.ajax({
+            //    url: apiUrl + 'Inventory/StockTransferReceiptLines',
+            //    method: 'POST',
+            //    data: JSON.stringify(line),
+            //    contentType: "application/json; charset=utf-8",
+            //    success: function (result) {
+            //        result.generatedId = generateUUID();
+            //        vm.stockTransferReceiptLines.push(result);
+            //        linesGrid.refresh();
+            //        clearFields();
+
+            //        $("#btnAddLine").removeAttr("disabled");
+            //        $('#lineModal').modal('hide');
+
+            //    },
+            //    error: function (jqXHR, textStatus, errorThrown) {
+            //        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+            //    }
+            //});
+        }
+
+        function saveFormData() {
+            let transferOrderId = parseInt($("#cmbTransferOrder").val());
+            let fromWarehouseId = parseInt($("#cmbFromWarehouse").val());
+            let toWarehouseId = parseInt($("#cmbToWarehouse").val());
+            let docDate = $("#deDocDate").val();
+            let postDate = $("#dePostDate").val();
+            let remarks = $("#txtDescription").val();
+            let vehicleDetails = $("#txtVehicleDetails").val();
+            let modifiedUserId = loggedInUserId;
+            let companyId = defaultCompanyId;
+            let departmentId = parseInt($("#cmbDepartment").val());
+
+            if (isNaN(transferOrderId)) {
+                toastr.error("Please select a transfer order.");
+                return;
+            }
+            if (vm.stockTransferReceiptLines.length == 0) {
+                toastr.error("There are no lines to save.");
+                return;
+            }
+
+            $("#btnSave").attr("disabled", "disabled");
+
+            vm.stockTransferReceiptId = stockTransferReceiptId;
+            vm.stockTransferId = transferOrderId;
+            vm.companyId = companyId;
+            vm.fromWarehouseId = fromWarehouseId;
+            vm.toWarehouseId = toWarehouseId;
+            vm.vehicleDetails = vehicleDetails;
+            vm.docDate = docDate;
+            vm.remarks = remarks;
+            vm.postDate = postDate;
+            vm.modifiedUserId = modifiedUserId;
+            vm.departmentId = departmentId;
+
+            $.ajax({
+                url: apiUrl + "Inventory/StockTransferReceipts",
+                method: "POST",
+                data: JSON.stringify(vm),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    swal.fire({
+                        "title": "Success",
+                        "text": "Record saved!",
+                        "type": "success",
+                        "confirmButtonClass": "btn btn-secondary",
+                        "onClose": function (e) {
+                            window.location = "@Url.Action("Index", "StockTransferReceipts")";
+                        }
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    swal.fire({
+                        "title": "Error",
+                        "text": jqXHR.responseText,
+                        "type": "error",
+                        "confirmButtonClass": "btn btn-secondary",
+                        "onClose": function (e) {
+                        }
+                    });
+
+                    $("#btnSave").removeAttr("disabled");
+                }
+            });
+        }
+
+        function removeLine(stockTransferReceiptLineId) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Are you sure?',
+                text: "The stock transfer receipt line will be removed!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, cancel!',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    var indexToRemove = vm.stockTransferReceiptLines.findIndex(strl => strl.stockTransferReceiptLineId == stockTransferReceiptLineId);
+
+                    if (indexToRemove > -1) {
+                        vm.stockTransferReceiptLines.splice(indexToRemove, 1);
+                        toastr.success("Line removed.");
+
+                        linesGrid.refresh();
+                    }
+                } else if (result.dismiss === Swal.DismissReason.cancel) {
+                }
+            });
+        }
+
+        // #region bind dropdowns
+
+        function bindUserDepartment() {
+            $.ajax({
+                url: apiUrl + "Administration/UserDepartments/Assigned/user/" + loggedInUserId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        if (item.isDefault) {
+                            userDept = item.userDepartmentId;
+                        }
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    bindDepartmentList();
+                }
+            });
+        }
+
+        function bindDepartmentList() {
+            $.ajax({
+                url: apiUrl + "Administration/Departments/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result.data, function (index, item) {
+                        $("#cmbDepartment").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                },
+                complete: function () {
+                    if (userDept > 0) {
+                        $("#cmbDepartment").val(userDept).trigger("change");
+                    }
+
+                    if (vm.departmentId > 0) {
+                        $("#cmbDepartment").val(vm.departmentId).trigger("change");
+                    }
+                }
+            });
+        }
+
+        function bindTransferOrderList() {
+            $.ajax({
+                url: apiUrl + "Inventory/StockTransfer/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbTransferOrder").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (vm.stockTransferReceiptId > 0)
+                        $("#cmbTransferOrder").val(vm.stockTransferId).trigger("change");
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindFromWarehouseList(fromWarehouseId) {
+            $("#cmbFromWarehouse").empty();
+                $("#cmbFromWarehouse").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Warehouses/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbFromWarehouse").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                     if (fromWarehouseId > 0)
+                        $("#cmbFromWarehouse").val(fromWarehouseId).trigger("change");
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindToWarehouseList(toWarehouseId) {
+            $("#cmbToWarehouse").empty();
+                $("#cmbToWarehouse").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Warehouses/ShortList/" + defaultCompanyId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbToWarehouse").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+
+                    if (toWarehouseId > 0)
+                        $("#cmbToWarehouse").val(toWarehouseId).trigger("change");
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindProductList() {
+            let transferOrderId = parseInt($("#cmbTransferOrder").val());
+
+            $("#cmbProduct").empty();
+                $("#cmbProduct").append(
+                    $("<option></option>").val("").html("Select an option")
+            );
+
+            $.ajax({
+                url: apiUrl + "Inventory/Products/StockTransfer/" + transferOrderId,
+                method: "GET",
+                success: function (result) {
+                    $.each(result, function (index, item) {
+                        $("#cmbProduct").append(
+                            $("<option></option>").val(item.id).html(item.description)
+                        );
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindUOMList(defaultUnitOfMeasureId) {
+                let productId = parseInt($("#cmbProduct").val());
+
+                $("#cmbUOM").empty();
+                $("#cmbUOM").append(
+                    $("<option></option>").val("").html("Select an option")
+                );
+
+                if (isNaN(productId))
+                    return;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/UnitOfMeasures/ShortList/product/" + productId,
+                    method: "GET",
+                    success: function (result) {
+                        $.each(result, function (index, item) {
+                            $("#cmbUOM").append(
+                                $("<option></option>").val(item.id).html(item.description)
+                            );
+                        });
+
+                        if (defaultUnitOfMeasureId > 0)
+                            $("#cmbUOM").val(defaultUnitOfMeasureId).trigger("change");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseText);
+                    }
+                });
+            }
+
+        function bindFromWarehouseQty() {
+            let productId = $("#cmbProduct").val();
+            let warehouseId = $("#cmbFromWarehouse").val();
+
+            if (!productId || !warehouseId)
+                return;
+
+            $.ajax({
+                url: apiUrl + `Inventory/WarehouseProducts/Warehouse/${warehouseId}/Product/${productId}`,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandFromQty").val(result.onHandQuantity);
+                    $("#txtAllocatedFromQty").val(result.allocatedQuantity);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function bindToWarehouseQty() {
+            let productId = $("#cmbProduct").val();
+            let warehouseId = $("#cmbToWarehouse").val();
+
+            if (!productId || !warehouseId)
+                return;
+
+            $.ajax({
+                url: apiUrl + `Inventory/WarehouseProducts/Warehouse/${warehouseId}/Product/${productId}`,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandToQty").val(result.onHandQuantity);
+                    $("#txtAllocatedToQty").val(result.allocatedQuantity);
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getProductDetails() {
+            let productId = parseInt($("#cmbProduct").val());
+            let transferOrderId = parseInt($("#cmbTransferOrder").val());
+
+            if (isNaN(productId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/Products/" + productId + "/StockTransfer/" + transferOrderId,
+                method: "GET",
+                success: function (result) {
+                    $("#txtOnHandFromQty").val("0");
+                    $("#txtOnHandToQty").val("0");
+                    $("#txtAllocatedFromQty").val("0");
+                    $("#txtAllocatedToQty").val("0");
+                    $("#txtTransferQty").val(result[0].transferQuantity);
+                    $("#txtBalanceQty").val(result[0].balanceQuantity);
+                    bindUOMList(result[0].defaultUnitOfMeasureId);
+                    bindFromWarehouseQty();
+                    bindToWarehouseQty();
+
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        function getTransferOrderDetails() {
+            let transferOrderId = parseInt($("#cmbTransferOrder").val());
+
+            if (isNaN(transferOrderId))
+                return;
+
+            $.ajax({
+                url: apiUrl + "Inventory/StockTransfer/" + transferOrderId,
+                method: "GET",
+                success: function (result) {
+                    bindFromWarehouseList(result.fromWarehouseId);
+                    bindToWarehouseList(result.toWarehouseId);
+                    bindProductList();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    toastr.error(jqXHR.responseText);
+                }
+            });
+        }
+
+        // #endregion
+
+        function clearFields() {
+            $("#cmbProduct").val("").trigger("change");
+            $("#cmbUOM").val("").trigger("change");
+            $("#txtTransferQty").val("0");
+            $("#txtReceivingQty").val("0");
+            $("#txtBalanceQty").val("0");
+            $("#txtOnHandFromQty").val("0");
+            $("#txtOnHandToQty").val("0");
+            $("#txtAllocatedFromQty").val("0");
+            $("#txtAllocatedToQty").val("0");
+            $("#txtTransferCost").val("0");
+            $("#hiddenGeneratedId").val("0");
+        }
+
+        $('#txtReceivingQty').TouchSpin({
+                buttondown_class: 'btn btn-secondary',
+                buttonup_class: 'btn btn-secondary',
+                verticalbuttons: true,
+                verticalup: '<i class="la la-angle-up"></i>',
+                verticaldown: '<i class="la la-angle-down"></i>',
+                min: 0,
+                max: 9999999999999999999
+            });
+    });
+    </script>
+}
+

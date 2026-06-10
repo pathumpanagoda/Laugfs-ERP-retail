@@ -1,0 +1,391 @@
+﻿
+@{
+    ViewBag.Title = "Product Hierarchy";
+}
+
+<div class="kt-content  kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" id="kt_content">
+    <!-- begin:: Subheader -->
+    <div class="kt-subheader   kt-grid__item" id="kt_subheader">
+        <div class="kt-container  kt-container--fluid ">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                </h3>
+                <span class="kt-subheader__separator kt-hidden"></span>
+                <div class="kt-subheader__breadcrumbs">
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a href='@Url.Action("Index", "Home")' class="kt-subheader__breadcrumbs-link">
+                        Home
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <a class="kt-subheader__breadcrumbs-link">
+                        Inventory
+                    </a>
+                    <span class="kt-subheader__breadcrumbs-separator"></span>
+                    <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">@ViewBag.Title</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end:: Subheader -->
+    <!-- begin:: Content -->
+    <div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
+        <div class="kt-grid kt-grid--desktop kt-grid--ver kt-grid--ver-desktop kt-app">
+            <!--Begin:: App Aside-->
+            <div class="kt-grid__item kt-app__toggle kt-app__aside" id="kt_user_profile_aside">
+
+                <div class="kt-portlet kt-portlet--height-fluid-">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">Product Hierarchy</h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div id="tree-list"></div>
+                    </div>
+                </div>
+            </div>
+            <!--End:: App Aside-->
+            <div class="kt-grid__item kt-grid__item--fluid kt-app__content">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="kt-portlet">
+                            <div class="kt-portlet__head kt-portlet__head--lg">
+                                <div class="kt-portlet__head-label">
+                                    <h3 class="kt-portlet__head-title">
+                                        Manage your @ViewBag.Title
+                                    </h3>
+                                </div>
+                                <div class="kt-portlet__head-toolbar">
+                                    <div class="kt-portlet__head-wrapper">
+                                        <div class="kt-portlet__head-actions">
+                                            @{
+                                                if (ViewBag.CanCreate)
+                                                {
+                                                    <button class="btn btn-brand btn-elevate btn-icon-sm" id="btnNew">
+                                                        <i class="la la-plus"></i>
+                                                        New Record
+                                                    </button>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kt-portlet__body">
+                                <!--begin: Datatable -->
+                                <div id="kt_table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="gridContainer" class=""></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--end: Datatable -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formModalLabel">New product hierarchy</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input id="hiddenId" value="0" type="hidden" />
+                    <input id="hiddenParentId" value="0" type="hidden" />
+                    <div class="form-group">
+                        <label for="txtCode" class="form-control-label">Code </label> <span class="require">*</span>
+                        <input type="text" class="form-control form-control-sm" id="txtCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="txtDescription" class="form-control-label">Description </label> <span class="require">*</span>
+                        <textarea class="form-control form-control-sm" id="txtDescription"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+@section scripts{
+    <script>
+        $(function () {
+            let canUpdate = @Json.Encode(ViewBag.CanUpdate);
+            let canDelete = @Json.Encode(ViewBag.CanDelete);
+            let childProductHierarchy = [];
+
+            let loggedInUserId = parseInt($("#hiddenUserId").val());
+            const defaultCompanyId = parseInt($("#hiddenDefaultCompanyId").val());
+            let level = 0;
+            bindGrid();
+            $("#btnNew").prop("disabled", true);
+
+            $("#btnNew").click(function () {
+                clearFields();
+                $('#formModal').modal('show');
+            });
+
+            var dataTree = $("#tree-list").dxTreeList({
+                onContentReady: function () {
+                    $(".dx-treelist-table").addClass("table");
+                    $(".dx-header-row").addClass("table-active");
+                },
+                dataSource: apiUrl + "Inventory/ProductHierarchy/Company/" + defaultCompanyId,
+                keyExpr: "productHierarchyId",
+                parentIdExpr: "parentProductHierarchyId",
+                autoExpandAll: true,
+                searchPanel: {
+                    visible: true
+                },
+                selection: {
+                    mode: "single"
+                },
+                showRowLines: true,
+                showBorders: true,
+                columnAutoWidth: true,
+                wordWrapEnabled: true,
+                columns: [
+                    {
+                        dataField: "code"
+                    },
+                    {
+                        dataField: "description"
+                    },
+                    {
+                        dataField: "levelEnum",
+                        dataType: "text",
+                        visible: false
+                    }
+                ],
+                onSelectionChanged: function (e) {
+                    if (e.selectedRowsData[0]) {
+                        level = e.selectedRowsData[0].levelEnum;
+                        $("#hiddenParentId").val(0);
+                        $("#hiddenParentId").val(e.selectedRowsData[0].productHierarchyId);
+                        $("#btnNew").prop("disabled", false);
+                    } else {
+                        level = 0;
+                        $("#hiddenParentId").val(0);
+                        $("#btnNew").prop("disabled", true);
+                    }
+
+                    bindGrid();
+                }
+            }).dxTreeList("instance");
+
+            $("#btnSave").on("click", function () {
+                let productHierarchyId = parseInt($("#hiddenId").val());
+                let parentProductHierarchyId = parseInt($("#hiddenParentId").val()) || null;
+                let code = $("#txtCode").val();
+                let description = $("#txtDescription").val();
+                let levelEnum= null;
+
+                if (childProductHierarchy.data.length == 0) {
+                    levelEnum = ++level;
+                } else {
+                    levelEnum = level;
+                }
+
+                if (!code) {
+                    toastr.error("Code field cannot be empty.");
+                    return;
+                }
+                if (!description) {
+                    toastr.error("Description field cannot be empty.");
+                    return;
+                }
+                if (levelEnum > 6) {
+                    toastr.error("Categorization level has been exceeded.");
+                    return;
+                }
+
+                let productHierarchy = {
+                    productHierarchyId,
+                    parentProductHierarchyId,
+                    code,
+                    description,
+                    levelEnum
+                };
+
+                saveProductHierarchyData(productHierarchy);
+            });
+
+            function saveProductHierarchyData(productHierarchy) {
+                productHierarchy.modifiedUserId = loggedInUserId;
+                productHierarchy.companyId = defaultCompanyId;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductHierarchy",
+                    method: "POST",
+                    data: JSON.stringify(productHierarchy),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        toastr.success("Product hierarchy saved successfully.");
+                        $('#formModal').modal('hide');
+                        dataTree.refresh();
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                        expandNodes();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function getGridData() {
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductHierarchy/Parent/" + $("#hiddenParentId").val() + "/Company/" + defaultCompanyId,
+                    method: "GET",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        console.log(result);
+                        childProductHierarchy = result;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+
+            function expandNodes() {
+                dataTree.forEachNode(function (node) {
+                    dataTree.expandRow(node.key);
+                });
+            }
+
+            function clearFields() {
+                $("#hiddenId").val(0);
+                $("#txtCode").val("");
+                $("#txtCode").prop("disabled", false);
+                $("#txtDescription").val("");
+                $("#formModalLabel").text("New product hierarchy");
+            }
+
+            function bindGrid() {
+                getGridData();
+
+                $("#gridContainer").dxDataGrid({
+                    dataSource: apiUrl + "Inventory/ProductHierarchy/Parent/" + $("#hiddenParentId").val() + "/Company/" + defaultCompanyId,
+                    allowColumnReordering: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    onContentReady: function () {
+                        $(".dx-datagrid-table").addClass("table");
+                        $(".dx-header-row").addClass("table-active");
+                    },
+                    columns: [
+                        {
+                            dataField: "code",
+                        },
+                        {
+                            dataField: "description",
+                        },
+                        {
+                            dataField: "productHierarchyId",
+                            dataType: "string",
+                            caption: "Action",
+                            width: 80,
+                            allowSorting: false,
+                            allowFiltering: false,
+                            cellTemplate: function (container, options) {
+                                if (!options.data.expiryDate) {
+                                    if (canUpdate) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: "la la-edit",
+                                            type: "normal",
+                                            hint: "Edit",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            text: "",
+                                            onClick: function (e) {
+                                                $("#hiddenId").val(options.value);
+                                                $("#txtCode").val(options.data.code);
+                                                $("#txtCode").prop("disabled", true);
+                                                $("#txtDescription").val(options.data.description);
+                                                $("#formModalLabel").text("Edit product hierarchy");
+                                                $('#formModal').modal('show');
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+
+                                // show toggle activation button excluding highest level
+                                if (options.data.parentProductHierarchyId) {
+                                    if (canDelete) {
+                                        $("<div class='ml-2'/>").dxButton({
+                                            icon: options.data.expiryDate == null ? "la la-remove" : "la la-check",
+                                            type: "normal",
+                                            hint: options.data.expiryDate == null ? "Deactivate" : "Activate",
+                                            elementAttr: {
+                                                class: "btn btn-xs"
+                                            },
+                                            onClick: function (e) {
+                                                toggleActivation(options.data);
+                                            }
+                                        }).appendTo(container);
+                                    }
+                                }
+                            }
+                        }],
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 20],
+                        showInfo: true
+                    },
+                    groupPanel: {
+                        visible: true
+                    },
+                    searchPanel: {
+                        visible: false
+                    },
+                    filterRow: {
+                        visible: true
+                    },
+                    showBorders: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true
+
+                });
+            }
+
+            function toggleActivation(productHierarchy) {
+                productHierarchy.modifiedUserId = loggedInUserId;
+
+                $.ajax({
+                    url: apiUrl + "Inventory/ProductHierarchy",
+                    method: "DELETE",
+                    data: JSON.stringify(productHierarchy),
+                    contentType: "application/json; charset=utf-8",
+                    success: function () {
+                        $("#gridContainer").dxDataGrid("instance").refresh();
+                        toastr.success("Status updated.");
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        toastr.error(jqXHR.responseJSON ? jqXHR.responseJSON.title : jqXHR.responseText);
+                    }
+                });
+            }
+        });
+    </script>
+}

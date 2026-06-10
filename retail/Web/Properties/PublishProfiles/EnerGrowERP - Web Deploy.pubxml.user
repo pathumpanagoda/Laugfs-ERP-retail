@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAJwzLV6x1HEeTRkEn6gjF6gAAAAACAAAAAAAQZgAAAAEAACAAAABk9FbNljNe0eTBTdsifMYDL2fiGCfxcarw56NEZUqOxgAAAAAOgAAAAAIAACAAAABly7NPvKHiw+9r4ia0awHIwn8bE/2s0P/n+GBvSNsGqoAAAADLthl7BoRk8E+UB5ZygfWpGR0O+csdf2sQVedzm/QGxckIzWRORCL33H65fa/aAGxUi/9cZAgoHT3mBByru4lieQQhAPLQIFOP4cwLYBrshiKoFQErGn+jQjUAKyY7tWzigoBTbYysY/6aBVyTP3VAbbPHT7pX1cLWfHORTjZKxkAAAAARAbGUzpHxE+I+q0tVuWXtxTIhpidhIsHH/OQsjz64FHoW+eDw4VINbQ2YCcGdls0t0MZKE10Uiw4LJifQT71s</EncryptedPassword>
+    <History>True|2021-06-10T18:26:44.1185078Z;True|2021-06-10T17:31:37.8101417+05:30;</History>
+  </PropertyGroup>
+</Project>
